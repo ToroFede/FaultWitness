@@ -3,7 +3,7 @@ name: build
 on:
   push:
     tags-ignore: ['v1.0.0-public-preview.1']
-    branches: ['**']
+    branches: ['**', '!release/1.0-platforms.publish']
   pull_request:
 
 permissions:

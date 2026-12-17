@@ -1,6 +1,6 @@
 # FaultWitness 1.0 Preview 1
 
-17 December 2026 · Windows 11 x64 · `v1.0.0-public-preview.1`
+17 December 2026 · Windows 11, Linux and macOS · `v1.0.0-public-preview.1`
 
 See [download and feedback](PREVIEW.md). The public version has a distinct identifier from the earlier internal preview series. The application cannot configure Windows crash capture. The default support summary omits identifiers, software inventory and extended change history. Use the detailed option explicitly when saving a private JSON or ZIP for reanalysis.
 
@@ -77,7 +77,7 @@ Rule database 1.0.0 separates the current correlation policy from earlier histor
 
 Use the [platform matrix](PLATFORMS.md) before selecting an archive. Hardware coverage varies by driver, operating system, access and record retention. Other users' logs, disabled sources and missing timestamps can leave gaps. No automatic symbol retrieval, kernel debugging or stack analysis is provided. Actions on Windows require an explicit local target. A report from another computer does not authorize actions on this one.
 
-The app does not download updates. Use a separately verified full package for each update. Publisher signing, native compatibility beyond Windows x64, performance across displays and testing with assistive technology remain open.
+The app does not download updates. Use a separately verified full package for each update. Publisher signing, field validation across operating systems, performance across displays and testing with assistive technology remain open.
 
 ## Following a problem
 

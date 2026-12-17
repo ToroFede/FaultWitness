@@ -1,0 +1,130 @@
+name: Preview 1 native checks
+on:
+  push:
+    branches: ['release/1.0-platforms.1']
+
+permissions:
+  contents: read
+
+env:
+  SOURCE: 2b2cb261900390cfd407cc7c6ee89c4ec0d48763
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  assemble:
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64]
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: product
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.405
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build the unchanged tagged application
+        working-directory: product
+        shell: pwsh
+        run: ./scripts/Build-DesktopPackages.ps1 -OutputRoot "$env:RUNNER_TEMP/fw/build" -Rid ${{ matrix.rid }}
+      - name: Package current instructions and verify every extracted file
+        shell: pwsh
+        run: python -I control/scripts/validation/prepare-platform.py product "$env:RUNNER_TEMP/fw" ${{ matrix.rid }} "$env:GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-${{ matrix.rid }}
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/fw/verified/*.zip
+            ${{ runner.temp }}/fw/verified/*.tar.gz
+            ${{ runner.temp }}/fw/verified/*.sha256
+
+  native:
+    needs: assemble
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-arm64
+            os: windows-11-arm
+            extension: zip
+          - rid: linux-x64
+            os: ubuntu-24.04
+            extension: tar.gz
+          - rid: linux-arm64
+            os: ubuntu-24.04-arm
+            extension: tar.gz
+          - rid: osx-x64
+            os: macos-15-intel
+            extension: tar.gz
+          - rid: osx-arm64
+            os: macos-15
+            extension: tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      RID: ${{ matrix.rid }}
+      ARCHIVE: FaultWitness-1.0.0-public-preview.1-${{ matrix.rid }}.${{ matrix.extension }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: preview-${{ matrix.rid }}
+          path: ${{ runner.temp }}/payload
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: runner.os != 'Windows'
+        with:
+          python-version: '3.13'
+      - name: Check Linux and macOS archives on the target architecture
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/payload" && shasum -a 256 -c "$ARCHIVE.sha256")
+          python3 -I scripts/validation/test-unix-preview.py --archive "$RUNNER_TEMP/payload/$ARCHIVE" \
+            --rid "$RID" --revision "$SOURCE" --examples "$GITHUB_WORKSPACE/examples"
+      - name: Check the portable application on Windows 11 ARM64
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "payload/$env:ARCHIVE"
+          $hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+          if ((Get-Content -Raw -LiteralPath "$archive.sha256").Trim() -ne "$hash  $env:ARCHIVE") { throw 'Checksum mismatch' }
+          ./scripts/validation/Test-ArmPreview.ps1 -Archive $archive -Revision $env:SOURCE -Examples "$env:GITHUB_WORKSPACE/examples"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.405
+      - name: Test native inventory and synthetic diagnostic providers
+        env:
+          FW_PROBE_RUNNER: ${{ runner.environment }}
+        run: dotnet run --project scripts/validation/NativeProbe -c Release -- ${{ matrix.rid }}
+      - name: Run common test suites
+        shell: pwsh
+        run: |
+          foreach ($suite in 'Core','Rules','Export') {
+            dotnet test "tests/FaultWitness.$suite.Tests" -c Release --logger "trx;LogFileName=$suite.trx" --results-directory "$env:RUNNER_TEMP/results"
+            if ($LASTEXITCODE) { throw "$suite failed" }
+            [xml] $report = Get-Content -LiteralPath "$env:RUNNER_TEMP/results/$suite.trx" -Raw
+            $counts = $report.TestRun.ResultSummary.Counters
+            if ([int]$counts.total -lt 1 -or $counts.passed -ne $counts.total) { throw "Incomplete $suite suite" }
+          }
+      - name: Test Windows readers on ARM64 without exporting host logs
+        if: runner.os == 'Windows'
+        run: dotnet test tests/FaultWitness.Windows.Tests -c Release --filter "FullyQualifiedName!~Evtx_EmptyExportWithImpossibleRecordId_IsReadable"

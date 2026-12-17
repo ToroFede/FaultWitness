@@ -17,7 +17,7 @@ Include the version from Settings, architecture, expected behavior, observed imp
 
 ## Updates and triage
 
-FaultWitness 1.0 Preview 1 is an evaluation release for Windows 11 x64. No maintenance term is promised. There is no automatic updater. Use the complete verified package and preserve the previous profile until migration is checked.
+FaultWitness 1.0 Preview 1 is an evaluation release for Windows 11 x64 with experimental Windows ARM64, macOS and Linux packages. No maintenance term is promised. There is no automatic updater. Use the complete verified package and preserve the previous profile until migration is checked.
 
 For each report, record the affected archive digest, component and version from its inventory, exposure, affected platforms, time of discovery and containment options. Reproduce in isolation, check adjacent versions and architectures, document the fix and add a regression test. Review upstream advisories and the packaged runtime and native binaries as well as NuGet dependencies. Rebuild, verify, test the extracted application and refresh inventories and checksums. Coordinate disclosure privately and publish remediation guidance through the approved distribution channel.
 

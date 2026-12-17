@@ -1,15 +1,24 @@
 ## FaultWitness 1.0 Preview 1
 
-Find out what Windows recorded when an app closed, compare separate crashes and check whether the problem returns after a change. Everything runs locally, without an account or telemetry.
+Find out what was recorded when an app closed, compare separate crashes and check whether the problem returns after a change. Everything runs locally, without an account or telemetry.
 
-**Windows 11 x64 · Portable · Unsigned**
-This preview includes its own runtime. Other platforms are experimental. Administrator access and changes to Windows crash capture settings are outside this preview.
+### Choose a download
+
+| Desktop | Intel or AMD 64-bit | ARM64 |
+| --- | --- | --- |
+| Windows 11 | [Windows x64](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-win-x64.zip) | [Windows Arm](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-win-arm64.zip) |
+| Linux with X11 or XWayland | [Linux x64](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-linux-x64.tar.gz) | [Linux ARM64](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-linux-arm64.tar.gz) |
+| macOS | [Intel Mac](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-osx-x64.tar.gz) | [Apple silicon](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-osx-arm64.tar.gz) |
+
+Each package includes its .NET runtime. The five additional builds are experimental. A hosted desktop test cannot establish compatibility with every display, local security policy or diagnostic source. Linux reads accessible systemd crash records. macOS reads supported crash reports. Windows offers additional event sources, OS change history and reversible settings maintenance.
+
+**No publisher signature.** The macOS bundles have no Developer ID signature or notarization. Windows or macOS may block startup. Keep operating system protections enabled. If a security warning blocks launch, stop.
 
 ### Try it in two minutes
 
-1. Download **FaultWitness-1.0.0-public-preview.1-win-x64.zip** and **SHA256SUMS**. In the download folder, run `Get-FileHash .\FaultWitness-1.0.0-public-preview.1-win-x64.zip -Algorithm SHA256` in PowerShell. Compare the result with the matching line in SHA256SUMS. A matching hash confirms the file contents. It cannot establish the publisher’s identity.
-2. Extract the whole ZIP into a new folder. Open **FaultWitness.exe** at the top level as a standard user. Keep Windows protections enabled. If the file is blocked or the checksum differs, stop.
-3. To explore without a system scan, download **FaultWitness-1.0.0-public-preview.1-examples.zip**, verify its hash in the same way and extract it separately. Press **Ctrl+O** and open **01-renderbench.json**. Compare the two crashes. Then try **02-callback.json** to see how the conclusion changes when the codes differ.
+1. Download your package and [SHA256SUMS-all](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/SHA256SUMS-all). Compare the file’s hash with its line in that list. Use `Get-FileHash <file> -Algorithm SHA256` in PowerShell, `sha256sum <file>` on Linux or `shasum -a 256 <file>` on macOS. A match verifies file contents. It cannot establish the publisher’s identity. The original `SHA256SUMS` covers the Windows x64 ZIP and the examples.
+2. Extract the entire archive to a new folder. Use a standard account. Start **FaultWitness.exe** on Windows, run `./FaultWitness` from the extracted directory on Linux or open **FaultWitness.app** in Finder on macOS. On Unix use `tar -xzf <file>` to retain execution permissions.
+3. To explore without a system scan, download the [examples](https://github.com/ToroFede/FaultWitness/releases/download/v1.0.0-public-preview.1/FaultWitness-1.0.0-public-preview.1-examples.zip), verify the hash and extract them separately. Use **Ctrl+O** or **⌘O** to open **01-renderbench.json**. Compare the crashes. Then try **02-callback.json** to see how the conclusion changes when the codes differ.
 
 A recurring pattern can narrow the investigation. It cannot prove the cause. Short trials, incomplete sources and missing log checks can leave the result open. The default summary omits names, exact times and change history. For private reanalysis, explicitly select a detailed JSON or ZIP. Review anything you share.
 
@@ -25,6 +34,6 @@ Issues are public. Use the invented examples. Keep diagnostic reports, logs, scr
 
 FaultWitness aiuta a ricostruire un arresto, confrontare gli episodi e controllare se il problema ricompare dopo una modifica. Funziona in locale, senza account e senza telemetria.
 
-Scarica il pacchetto **win-x64** per Windows 11 e controllane l’impronta come indicato sopra. Il programma è privo di firma digitale. Mantieni attive le protezioni di Windows. Estrai l’intero archivio in una cartella nuova e apri **FaultWitness.exe** come utente normale. Per provare l’app senza analizzare il tuo computer, estrai a parte gli esempi e apri un file JSON con **Ctrl+O**.
+Scegli il sistema e il processore nella tabella. Verifica l’impronta in **SHA256SUMS-all** e decomprimi l’intero archivio. Apri **FaultWitness.exe** su Windows, **FaultWitness.app** sul Mac o esegui `./FaultWitness` su Linux. Mantieni attive le protezioni di sistema. Le build sono prive di firma dell’editore. macOS può bloccare l’apertura. Windows ARM64, Linux e macOS sono sperimentali.
 
-Puoi rispondere in italiano nei moduli di feedback. Le segnalazioni sono pubbliche. Usa i casi di esempio e tieni privati rapporti, registri e schermate personali.
+Per provare l’app senza analizzare il tuo computer, estrai gli esempi a parte e apri un file JSON con **Ctrl+O** o **⌘O**. Puoi rispondere in italiano nei moduli di feedback. Le segnalazioni sono pubbliche. Usa i casi di esempio e tieni privati rapporti, registri e schermate personali.

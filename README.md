@@ -1,12 +1,12 @@
 # FaultWitness
 
-**1.0 Preview 1 · Windows 11 x64**
+**1.0 Preview 1 · Windows 11, Linux and macOS**
 
 [Download the portable preview](https://github.com/ToroFede/FaultWitness/releases/tag/v1.0.0-public-preview.1) · [Examples and feedback](docs/1.0/PREVIEW.md) · [Privacy](docs/1.0/PRIVACY.md)
 
 An app closed yesterday evening. You remember roughly when, but you never saw an error code. Open **Find a problem**, choose the symptom and select the evening shortcut. FaultWitness looks for incidents near that time. Open a match to see the recorded process, the evidence behind it, any similar occurrences and a check that could narrow the explanation.
 
-FaultWitness runs offline, without an account or telemetry. The first public preview is an unsigned, self-contained Windows 11 x64 download. Other architectures, Linux and macOS are experimental source targets. The preview does not install a service or request elevation.
+FaultWitness runs offline, without an account or telemetry. Every archive includes its runtime. The original Windows 11 x64 download is joined by experimental Windows ARM64, Linux and macOS builds. None carries a publisher signature. The macOS packages are not notarized. The preview does not install a service or request elevation.
 
 ## Finding the next step
 
@@ -20,8 +20,8 @@ Use **Find a tool** (Ctrl+K or ⌘K) to search by task. In System, request the i
 
 ## Quick start
 
-1. Compare the archive with its SHA-256 file. Extract the **whole** archive to a new directory. Keep normal operating system protections enabled.
-2. On Windows, open **FaultWitness.exe** in the top-level folder as a standard user. See [platform requirements](docs/1.0/PLATFORMS.md) for architectures, libraries and launch restrictions.
+1. Compare the archive with its entry in `SHA256SUMS-all`. Extract the **whole** archive to a new directory. Keep normal operating system protections enabled.
+2. On Windows, open **FaultWitness.exe** in the top-level folder as a standard user. On Linux run `./FaultWitness` in the extracted directory. On macOS open **FaultWitness.app**. If the OS blocks launch, stop. See [platform requirements](docs/1.0/PLATFORMS.md) for architectures, libraries and launch restrictions.
 3. Choose **Find a problem** for a remembered time. Set the date, local time and window. The application name is optional. For a broader search, choose a recent period or a custom interval of up to 90 days.
 4. Check the source coverage before drawing conclusions. A gap means there may be records the app could not examine. Open the timeline table for the exact interval and its sources.
 5. Open an incident. Check the facts first, then the interpretation, remaining uncertainty and next step. Press **Esc** to return. Use **Ctrl+F** or **⌘F** to search and **Ctrl+O** or **⌘O** to choose files.

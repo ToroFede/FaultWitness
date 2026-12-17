@@ -1,15 +1,15 @@
 # Desktop platforms
 
-The public download is an unsigned Windows 11 x64 portable build with its own .NET runtime. Other rows describe experimental targets and past checks on internal builds. They are outside the Preview 1 download.
+Each portable package includes its own runtime. The initial Windows x64 build and the additional experimental builds use the same application revision. The newer archives identify the revision of their updated instructions separately in `manifest.json`. Refer to the [release page](https://github.com/ToroFede/FaultWitness/releases/tag/v1.0.0-public-preview.1) for the available downloads and checksums. These builds are unsigned by the publisher. macOS packages are not notarized. Keep platform protections enabled and stop if launch is blocked.
 
-| Target | RID | Diagnostic sources | Desktop backend | Preliminary verification |
+| Target | RID | Diagnostic sources | Desktop backend | Validation scope |
 | --- | --- | --- | --- | --- |
 | Windows 11, Intel or AMD | `win-x64` | System and Application event logs, WER archives, Reliability records, and local dump metadata. SetupAPI and Windows Update event history. | Win32 | Archive assembled, extracted and hash-checked. The extracted x64 launcher and desktop executable completed native startup and synthetic report review in separate profiles. See the validation record for the tested revisions. |
-| Windows 11, ARM64 | `win-arm64` | The Windows providers are included. | Win32 | Cross-published archive extracted and hash-checked. Native startup pending. |
-| Linux, x64 | `linux-x64` | Accessible systemd journal records from `systemd-coredump`. | X11, including XWayland on Wayland desktops | Cross-published archive extracted and hash-checked. Native startup and live collection pending. |
-| Linux, ARM64 | `linux-arm64` | The same journal provider. | X11 or XWayland | Cross-published archive extracted and hash-checked. Native startup and live collection pending. |
-| macOS, Intel | `osx-x64` | Accessible crash reports (`.ips`, type 309) in the user and system `Library/Logs/DiagnosticReports` folders. | Native macOS backend | Cross-published archive extracted and hash-checked. Native startup and live collection pending. |
-| macOS, Apple silicon | `osx-arm64` | The same crash report provider. | Native macOS backend | Cross-published archive extracted and hash-checked. Native startup and live collection pending. |
+| Windows 11, ARM64 | `win-arm64` | The Windows providers are included. | Win32 | Windows 11 ARM64 runner. Check executable architecture, synthetic import, reopen and summary export. |
+| Linux, x64 | `linux-x64` | Accessible systemd journal records from `systemd-coredump`. | X11, including XWayland on Wayland desktops | Ubuntu 24.04 with Xvfb. Check native startup, imports and export. Live journal coverage remains open. |
+| Linux, ARM64 | `linux-arm64` | The same journal provider. | X11 or XWayland | Ubuntu 24.04 with Xvfb. Check native startup, imports and export. Live journal coverage remains open. |
+| macOS, Intel | `osx-x64` | Accessible crash reports (`.ips`, type 309) in the user and system `Library/Logs/DiagnosticReports` folders. | Native macOS backend | macOS 15. Check native startup, LaunchServices, imports and export. Finder quarantine behavior and live collection remain open. |
+| macOS, Apple silicon | `osx-arm64` | The same crash report provider. | Native macOS backend | macOS 15. Check native startup, LaunchServices, imports and export. Finder quarantine behavior and live collection remain open. |
 
 The release validation record identifies the exact build revision, native launches and outstanding tests. FaultWitness uses Avalonia’s default X11 backend on Linux. Native Wayland, CachyOS and SteamOS Desktop have no recorded validation. [Avalonia desktop backends](https://docs.avaloniaui.net/docs/platform-specific-guides/linux)
 
@@ -19,13 +19,13 @@ The release validation record identifies the exact build revision, native launch
 - Linux uses `/usr/bin/journalctl` under the current account and reads selected metadata fields. The journal must be available and readable. File retention, permissions and collection limits can leave gaps. Raw core files are outside the collector’s scope.
 - macOS reads the report’s capture time and selected crash metadata. Unified Log, raw dumps and symbolication are outside the collector’s scope.
 - Linux inventory reads bounded CPU and memory entries under procfs, kernel release and selected sysfs fields for the product, board and firmware. A Device Tree model is a fallback when a DMI product name is unavailable. Kernel memory totals may differ from physically installed RAM. The .NET processor count can reflect process limits.
-- On macOS, named read-only sysctl queries cover the OS build, processor model, core counts, physical memory and hardware model. A failed field stays unavailable or indicates access denial. These partial inventories omit application catalogs, service and startup lists, and per-monitor capabilities. Linux and macOS readers have synthetic parser coverage. Each still needs verification on its native platforms.
+- On macOS, named read-only sysctl queries cover the OS build, processor model, core counts, physical memory and hardware model. A failed field stays unavailable or indicates access denial. These partial inventories omit application catalogs, service and startup lists, and per-monitor capabilities. The native checks require a readable OS build and a positive memory value. Device and vendor coverage varies.
 - Linux and macOS report OS and process architectures. Both support local incident analysis, recurrence, scan history, report export and bounded storage inspection. Native OS change history and reversible settings maintenance are currently Windows-specific.
 - All targets can import supported FaultWitness JSON or ZIP reports, crash `.ips` reports and systemd crash journal JSON Lines (`.jsonl`). Windows can also import supported `.evtx` and `.wer` files. An imported report describes the machine that produced it.
 
 ## Run the archive
 
-1. Compare the archive’s SHA-256 with the line for its filename in `SHA256SUMS` (or its individual `.sha256` file in a local build). On Windows use `Get-FileHash -Algorithm SHA256 -LiteralPath <archive>`. On Linux run `sha256sum -c <archive>.sha256` in the archive directory. On macOS use `shasum -a 256 -c <archive>.sha256`. Checksums verify package bytes. Publisher signing and notarization are separate from archive verification.
+1. Compare the archive’s SHA-256 with the line for its filename in `SHA256SUMS-all` (or its individual `.sha256` file in a local build). On Windows use `Get-FileHash -Algorithm SHA256 -LiteralPath <archive>`. On Linux run `sha256sum <archive>` in the archive directory. On macOS use `shasum -a 256 <archive>`. Checksums verify package bytes. Publisher signing and notarization are separate from archive verification.
 2. Extract the entire ZIP on Windows or tar.gz on Linux and macOS into a fresh local directory. From the extracted `FaultWitness-<version>-<rid>` folder, use the matching entry point.
 
    | Target | Entry point |

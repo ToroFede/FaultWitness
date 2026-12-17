@@ -1,6 +1,6 @@
 # Code signing policy
 
-FaultWitness 1.0 Preview 1 for Windows 11 x64 has no publisher signature. The elevated helper is absent. macOS notarization has not been performed. No signing identity, provider or integration is assumed.
+FaultWitness 1.0 Preview 1 is distributed without a publisher signature on all platforms. The elevated helper is absent. macOS notarization has not been performed. No signing identity, provider or integration is assumed.
 
 ## Desktop release checklist
 
