@@ -16,6 +16,7 @@ internal static class Program
         Console.CancelKeyPress += (_, eventArgs) => { eventArgs.Cancel = true; cancellation.Cancel(); };
         try
         {
+            var privacy = new ExportPrivacyOptions(Detailed: args.Contains("--detailed", StringComparer.Ordinal));
             var now = DateTimeOffset.UtcNow;
             EventBatch batch;
             DateTimeOffset started;
@@ -31,7 +32,15 @@ internal static class Program
                     batch = await new WindowsDiagnosticsProvider().ReadAsync(started, examinedTo, cancellation.Token).ConfigureAwait(false); break;
                 case "import" when args.Length > 1:
                     started = now;
-                    var imported = await WindowsImportService.ImportAsync(args.Skip(1), cancellation.Token).ConfigureAwait(false);
+                    var paths = new List<string>();
+                    for (var index = 1; index < args.Length; index++)
+                    {
+                        if (args[index] == "--detailed") continue;
+                        if (args[index] == "--format") { index++; continue; }
+                        paths.Add(args[index]);
+                    }
+                    if (paths.Count == 0) return Usage();
+                    var imported = await WindowsImportService.ImportAsync(paths, cancellation.Token).ConfigureAwait(false);
                     batch = imported.Batch;
                     foreach (var error in imported.Errors) Console.Error.WriteLine(error);
                     if (imported.Errors.Count > 0 && batch.Events.Count == 0) return 1;
@@ -42,10 +51,11 @@ internal static class Program
                 default: return Usage();
             }
             var result = new IncidentAnalyzer(RuleCatalog.CreateDefault()).Analyze(batch, started, examinedTo, cancellation.Token);
-            if (!string.Equals(args[0], "import", StringComparison.OrdinalIgnoreCase))
+            if (privacy.Detailed && !string.Equals(args[0], "import", StringComparison.OrdinalIgnoreCase))
                 result = await ChangeHistoryEnricher.EnrichAsync(result, [], new WindowsChangeHistoryProvider(), cancellation.Token).ConfigureAwait(false);
             var json = string.Equals(OptionValue(args, "--format"), "json", StringComparison.OrdinalIgnoreCase);
-            Console.WriteLine(json ? ReportExporter.ToJson(result, new ExportPrivacyOptions()) : ReportExporter.ToMarkdown(result, new ExportPrivacyOptions()));
+            Console.WriteLine(json ? ReportExporter.ToJson(result, privacy) :
+                ReportExporter.ToMarkdown(result, privacy));
             return 0;
         }
         catch (OperationCanceledException) { Console.Error.WriteLine("Operation cancelled."); return 130; }
@@ -54,5 +64,11 @@ internal static class Program
 
     private static string? OptionValue(string[] args, string option) { var index = Array.IndexOf(args, option); return index >= 0 && index + 1 < args.Length ? args[index + 1] : null; }
     private static TimeSpan ParseDuration(string value) => value.EndsWith("d", StringComparison.OrdinalIgnoreCase) && int.TryParse(value[..^1], out var days) && days is > 0 and <= 90 ? TimeSpan.FromDays(days) : TimeSpan.FromDays(7);
-    private static int Usage() { Console.Error.WriteLine("faultwitness scan --last 7d | around \"2026-08-28 22:37\" | import <file> | export --format json"); return 2; }
+    private static int Usage()
+    {
+        Console.Error.WriteLine("faultwitness (scan --last 7d | around \"2026-08-28 22:37\" | import <file>... | export) [--format json] [--detailed]");
+        Console.Error.WriteLine("Default output is a minimal summary. Reimport requires --format json --detailed.");
+        Console.Error.WriteLine("Detailed reports may include app names, versions, timestamps, identifiers and change history.");
+        return 2;
+    }
 }

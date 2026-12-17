@@ -1,58 +1,166 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" x:Class="FaultWitness.App.Views.Pages.SettingsView" x:DataType="p:SettingsPresentation" Classes="redesigned">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components"
+             x:Class="FaultWitness.App.Views.Pages.SettingsView" x:DataType="p:SettingsPresentation" Classes="redesigned">
   <ScrollViewer Name="SettingsScroll" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Name="SettingsContent" Spacing="{DynamicResource primitive.space.4}">
+    <Grid Name="SettingsPageRegion">
+    <StackPanel Name="SettingsContent" Width="{Binding Bounds.Width, ElementName=SettingsPageRegion}" MaxWidth="1200" HorizontalAlignment="Left"
+                Spacing="{DynamicResource primitive.space.4}" SizeChanged="SettingsSizeChanged">
       <StackPanel Spacing="{DynamicResource primitive.space.1}">
         <TextBlock Classes="page-title" Text="{Binding Text[Settings]}"/>
         <TextBlock Text="{Binding Text[SettingsPurpose]}"/>
       </StackPanel>
-      <Border Classes="action-surface">
-        <StackPanel Spacing="{DynamicResource primitive.space.3}">
-          <TextBlock Classes="level-one" Text="{Binding Text[General]}"/>
-          <WrapPanel>
-            <StackPanel Name="LanguageSettingField" Width="270" Margin="{DynamicResource UiCommandMargin}" Spacing="{DynamicResource primitive.space.1}">
-              <TextBlock Classes="metadata" Text="{Binding Text[Language]}"/>
-              <ComboBox Name="LanguageSelector" MaxWidth="270" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Language]}" SelectionChanged="LanguageChanged"/>
+
+      <Border Classes="action-surface" Padding="0" ClipToBounds="True">
+        <Grid Name="GeneralLayout" ColumnDefinitions="3*,2*">
+          <StackPanel Margin="20" Spacing="{DynamicResource primitive.space.3}" VerticalAlignment="Center">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Path Width="20" Height="20" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" StrokeLineCap="Round"
+                    Data="M2,5 H6 M12,5 H22 M2,12 H14 M20,12 H22 M2,19 H4 M10,19 H22 M6,5 A3,3 0 1 1 12,5 A3,3 0 1 1 6,5 M14,12 A3,3 0 1 1 20,12 A3,3 0 1 1 14,12 M4,19 A3,3 0 1 1 10,19 A3,3 0 1 1 4,19"/>
+              <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Text[General]}"/>
+            </Grid>
+            <Grid Name="PreferenceFields" ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource primitive.space.4}" RowSpacing="{DynamicResource primitive.space.3}">
+              <StackPanel Name="LanguageSettingField" Spacing="{DynamicResource primitive.space.1}">
+                <TextBlock Classes="row-title" Text="{Binding Text[Language]}"/>
+                <ComboBox Name="LanguageSelector" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Language]}" SelectionChanged="LanguageChanged"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Name="ThemeSettingField" Spacing="{DynamicResource primitive.space.1}">
+                <TextBlock Classes="row-title" Text="{Binding Text[Theme]}"/>
+                <ComboBox Name="ThemeSelector" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Theme]}" SelectionChanged="ThemeChanged"/>
+              </StackPanel>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource AppBorder}" Margin="0,4,0,0"/>
+            <StackPanel Spacing="{DynamicResource primitive.space.1}">
+              <CheckBox Name="ReduceMotionPreference" IsChecked="{Binding ReduceMotion, Mode=OneWay}" IsCheckedChanged="MotionChanged"
+                        HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Text[ReduceMotion]}">
+                <TextBlock Text="{Binding Text[ReduceMotion]}" TextWrapping="Wrap"/>
+              </CheckBox>
+              <CheckBox Name="BackdropPreference" IsChecked="{Binding UseSystemBackdrop, Mode=OneWay}" IsCheckedChanged="BackdropChanged"
+                        HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Text[UseSystemBackdrop]}">
+                <TextBlock Text="{Binding Text[UseSystemBackdrop]}" TextWrapping="Wrap"/>
+              </CheckBox>
             </StackPanel>
-            <StackPanel Name="ThemeSettingField" Width="200" Margin="{DynamicResource UiCommandMargin}" Spacing="{DynamicResource primitive.space.1}">
-              <TextBlock Classes="metadata" Text="{Binding Text[Theme]}"/>
-              <ComboBox Name="ThemeSelector" MaxWidth="200" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Theme]}" SelectionChanged="ThemeChanged"/>
+          </StackPanel>
+
+          <!-- Theme swatch. Every layer uses the same live brushes as its desktop counterpart. -->
+          <Border Name="ThemeIllustration" Grid.Column="1" Background="{DynamicResource AppSurfaceMuted}"
+                  BorderBrush="{DynamicResource AppBorder}" BorderThickness="1,0,0,0" IsHitTestVisible="False"
+                  CornerRadius="0,15,15,0" ClipToBounds="True">
+            <Grid>
+              <Viewbox Stretch="UniformToFill" ClipToBounds="True">
+                <Canvas Width="420" Height="244">
+                  <Ellipse Width="294" Height="294" Canvas.Left="63" Canvas.Top="-25" Fill="{DynamicResource AppAccent}" Opacity="0.055"/>
+                  <Ellipse Width="364" Height="364" Canvas.Left="28" Canvas.Top="-60" Stroke="{DynamicResource AppAccent}" StrokeThickness="1" Opacity="0.18"/>
+                  <Path Data="M-10,187 C59,187 61,61 154,61 C265,61 289,154 430,154 M-10,202 C62,202 68,81 154,81 C265,81 286,171 430,171"
+                        Stroke="{DynamicResource AppAccent}" StrokeThickness="1.8" Opacity="0.32"/>
+                </Canvas>
+              </Viewbox>
+              <Viewbox Stretch="Uniform" Margin="20,16" MaxHeight="202">
+                <Canvas Width="318" Height="192">
+                  <Border Canvas.Left="18" Canvas.Top="12" Width="286" Height="174" CornerRadius="13" Background="{DynamicResource AppAccent}" Opacity="0.14"/>
+                  <Border Canvas.Left="14" Canvas.Top="6" Width="286" Height="174" CornerRadius="12" Background="{DynamicResource AppSurface}"
+                          BorderBrush="{DynamicResource AppBorder}" BorderThickness="1" BoxShadow="{DynamicResource UiCardShadow}"/>
+                  <c:BrandMark Canvas.Left="26" Canvas.Top="18" Width="20" Height="20"/>
+                  <Path Data="M52,26 H76 M52,32 H68" Stroke="{DynamicResource AppText}" StrokeThickness="3" StrokeLineCap="Round"/>
+                  <Path Data="M90,7 V179 M90,36 H299" Stroke="{DynamicResource AppBorder}" StrokeThickness="1"/>
+                  <Path Data="M106,22 H145" Stroke="{DynamicResource AppMuted}" StrokeThickness="4" StrokeLineCap="Round"/>
+                  <Path Data="M267,22 H268 M275,22 H276 M283,22 H284" Stroke="{DynamicResource AppMuted}" StrokeThickness="3.5" StrokeLineCap="Round"/>
+                  <Border Canvas.Left="22" Canvas.Top="49" Width="60" Height="17" CornerRadius="5" Background="{DynamicResource AppSelection}"/>
+                  <Path Data="M30,57 H33 M41,57 H71" Stroke="{DynamicResource AppAccent}" StrokeThickness="3.5" StrokeLineCap="Round"/>
+                  <Path Data="M30,77 H33 M41,77 H67 M30,96 H33 M41,96 H73 M30,115 H33 M41,115 H63 M30,160 H33 M41,160 H68"
+                        Stroke="{DynamicResource AppMuted}" StrokeThickness="3" StrokeLineCap="Round" Opacity="0.65"/>
+                  <Border Canvas.Left="102" Canvas.Top="48" Width="185" Height="79" Background="{DynamicResource AppSurfaceMuted}" CornerRadius="7"/>
+                  <Path Data="M115,68 H275 M115,85 H275 M115,102 H275" Stroke="{DynamicResource AppBorder}" StrokeThickness="1"/>
+                  <Path Data="M115,107 C141,107 149,63 177,63 C207,63 209,96 233,96 C249,96 254,80 275,80"
+                        Stroke="{DynamicResource AppAccent}" StrokeThickness="3.4" StrokeLineCap="Round"/>
+                  <Path Data="M115,115 C145,115 156,78 177,78 C203,78 207,109 233,109 C252,109 256,94 275,94"
+                        Stroke="{DynamicResource AppAccent}" StrokeThickness="2" StrokeLineCap="Round" Opacity="0.42"/>
+                  <Ellipse Canvas.Left="171" Canvas.Top="57" Width="12" Height="12" Stroke="{DynamicResource AppAccent}"
+                           StrokeThickness="3" Fill="{DynamicResource AppSurface}"/>
+                  <Path Data="M106,144 H174 M106,155 H150" Stroke="{DynamicResource AppMuted}" StrokeThickness="4" StrokeLineCap="Round" Opacity="0.65"/>
+                  <Border Canvas.Left="236" Canvas.Top="140" Width="51" Height="18" Background="{DynamicResource AppAccent}" CornerRadius="5"/>
+                </Canvas>
+              </Viewbox>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+
+      <Grid Name="SettingsDetails" ColumnDefinitions="3*,2*" ColumnSpacing="{DynamicResource primitive.space.4}" RowSpacing="{DynamicResource primitive.space.4}">
+        <Border Classes="action-surface" Padding="20">
+          <StackPanel Spacing="{DynamicResource primitive.space.4}" SizeChanged="PolicySizeChanged">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Path Width="20" Height="20" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" Stretch="Uniform" StrokeLineCap="Round"
+                    Data="M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 M12,6 V12 L16,15"/>
+              <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Text[Analysis]}"/>
+            </Grid>
+            <StackPanel Name="PeriodSettingField" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.1}">
+              <TextBlock Classes="row-title" Text="{Binding Text[DefaultAnalysisPeriod]}"/>
+              <ComboBox Name="DefaultPeriod" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[DefaultAnalysisPeriod]}" SelectionChanged="PeriodChanged"/>
             </StackPanel>
-          </WrapPanel>
-          <CheckBox Name="ReduceMotionPreference" IsChecked="{Binding ReduceMotion, Mode=OneWay}" IsCheckedChanged="MotionChanged" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Text[ReduceMotion]}"><TextBlock Text="{Binding Text[ReduceMotion]}" TextWrapping="Wrap"/></CheckBox>
-          <CheckBox Name="BackdropPreference" IsChecked="{Binding UseSystemBackdrop, Mode=OneWay}" IsCheckedChanged="BackdropChanged" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Text[UseSystemBackdrop]}"><TextBlock Text="{Binding Text[UseSystemBackdrop]}" TextWrapping="Wrap"/></CheckBox>
-        </StackPanel>
-      </Border>
-      <Border Classes="action-surface">
-        <StackPanel Spacing="{DynamicResource primitive.space.3}">
-          <TextBlock Classes="level-one" Text="{Binding Text[Analysis]}"/>
-          <StackPanel Name="PeriodSettingField" Width="270" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.1}">
-            <TextBlock Classes="metadata" Text="{Binding Text[DefaultAnalysisPeriod]}"/>
-            <ComboBox Name="DefaultPeriod" MaxWidth="270" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[DefaultAnalysisPeriod]}" SelectionChanged="PeriodChanged"/>
+            <Border Height="1" Background="{DynamicResource AppBorder}"/>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Path Width="20" Height="20" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" Stretch="Uniform" StrokeLineCap="Round"
+                    Data="M12,2 L21,5 V11 Q21,18 12,22 Q3,18 3,11 V5 Z M8,12 L11,15 L16,9"/>
+              <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Text[Privacy]}"/>
+            </Grid>
+            <StackPanel Spacing="{DynamicResource primitive.space.2}">
+              <StackPanel Name="RetentionSettingField" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.1}">
+                <TextBlock Classes="row-title" Text="{Binding Text[HistoryRetention]}"/>
+                <ComboBox Name="RetentionSelector" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[HistoryRetention]}" SelectionChanged="RetentionChanged"/>
+              </StackPanel>
+              <TextBlock Name="RetentionPolicyHelp" Foreground="{DynamicResource AppMuted}" Text="{Binding RetentionHelp}" TextWrapping="Wrap"/>
+              <StackPanel Name="RetentionConfirmation" IsVisible="False" Spacing="{DynamicResource primitive.space.2}">
+                <TextBlock Name="RetentionWarning" TextWrapping="Wrap"/>
+                <WrapPanel>
+                  <Button Name="CancelRetention" Classes="secondary-action" Content="{Binding Text[Cancel]}" Click="CancelRetentionClick"/>
+                  <Button Name="ConfirmRetention" Classes="danger-action state-change-action" Click="ConfirmRetentionClick" Margin="6,0,0,0"/>
+                </WrapPanel>
+              </StackPanel>
+            </StackPanel>
+            <Button Name="ClearData" Classes="danger-action state-change-action" Click="ClearRequested"
+                    AutomationProperties.Name="{Binding Text[ClearData]}" HorizontalAlignment="Left">
+              <TextBlock Text="{Binding Text[ClearData]}" TextWrapping="Wrap"/>
+            </Button>
           </StackPanel>
-        </StackPanel>
-      </Border>
-      <Border Classes="action-surface">
-        <StackPanel Spacing="{DynamicResource primitive.space.3}">
-          <TextBlock Classes="level-one" Text="{Binding Text[Privacy]}"/>
-          <StackPanel Name="RetentionSettingField" Width="270" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.1}">
-            <TextBlock Classes="metadata" Text="{Binding Text[HistoryRetention]}"/>
-            <ComboBox Name="RetentionSelector" MaxWidth="270" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[HistoryRetention]}" SelectionChanged="RetentionChanged"/>
+        </Border>
+        <Border Grid.Column="1" Name="AboutCard" Classes="action-surface" Padding="20">
+          <StackPanel Spacing="{DynamicResource primitive.space.4}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <c:BrandMark Width="30" Height="30"/>
+              <TextBlock Grid.Column="1" VerticalAlignment="Center" Classes="level-one" Text="{Binding Text[About]}"/>
+            </Grid>
+            <StackPanel Spacing="{DynamicResource primitive.space.1}">
+              <TextBlock Classes="row-title" Text="{Binding ReleaseTitle}" TextWrapping="Wrap" ToolTip.Tip="{Binding Release}"/>
+              <Expander Name="BuildDetails" Classes="semantic-disclosure" Header="{Binding Text[PolishUiBuildId]}">
+                <StackPanel Spacing="6">
+                  <TextBox Name="FullBuildId" Text="{Binding FullBuild, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                           FontFamily="{DynamicResource TechnicalFont}" AutomationProperties.Name="{Binding Text[PolishUiBuildId]}"/>
+                  <Button Name="CopyBuildId" Classes="secondary-action" Click="CopyBuildIdClick" HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding Text[PolishUiCopyBuild]}" TextWrapping="Wrap"/>
+                  </Button>
+                  <TextBlock Name="BuildCopyStatus" Classes="metadata" IsVisible="False" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+              </Expander>
+              <TextBlock Text="{Binding RuleVersion}"/>
+              <TextBlock Text="{Binding License}"/>
+              <TextBlock Classes="metadata" Text="{Binding Text[LicenseFiles]}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border Background="{DynamicResource AppSurfaceMuted}" CornerRadius="{DynamicResource UiSurfaceRadius}" Padding="12">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Path Width="17" Height="18" VerticalAlignment="Top" Margin="0,2,0,0" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.8"
+                      Stretch="Uniform" Data="M4,11 H20 V22 H4 Z M7,11 V7 A5,5 0 0 1 17,7 V11 M12,15 V18"/>
+                <TextBlock Grid.Column="1" Text="{Binding Privacy}" TextWrapping="Wrap"/>
+              </Grid>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Path Width="19" Height="16" VerticalAlignment="Top" Margin="0,2,0,0" Stroke="{DynamicResource AppMuted}" StrokeThickness="1.6"
+                    Stretch="Uniform" StrokeLineCap="Round" Data="M1,4 H23 V20 H1 Z M5,9 H6 M9,9 H10 M13,9 H14 M17,9 H18 M7,15 H17"/>
+              <TextBlock Grid.Column="1" Classes="metadata" Text="{Binding KeyboardHelp}" TextWrapping="Wrap"/>
+            </Grid>
           </StackPanel>
-          <TextBlock Text="{Binding RetentionHelp}"/>
-          <Button Name="ClearData" Classes="danger-action state-change-action" Click="ClearRequested" AutomationProperties.Name="{Binding Text[ClearData]}" HorizontalAlignment="Left">
-            <TextBlock Text="{Binding Text[ClearData]}"/>
-          </Button>
-        </StackPanel>
-      </Border>
-      <Border Classes="action-surface">
-        <StackPanel Spacing="{DynamicResource primitive.space.2}">
-          <TextBlock Classes="level-one" Text="{Binding Text[About]}"/>
-          <TextBlock Text="{Binding Release}"/>
-          <TextBlock Text="{Binding RuleVersion}"/>
-          <TextBlock Text="{Binding License}"/>
-          <TextBlock Text="{Binding Privacy}"/>
-        </StackPanel>
-      </Border>
+        </Border>
+      </Grid>
     </StackPanel>
+    </Grid>
   </ScrollViewer>
 </UserControl>

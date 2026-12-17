@@ -2,28 +2,33 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- A cross-publish follows its target RID, never the build host. -->
+    <WindowsDesktop Condition="$(RuntimeIdentifier.StartsWith('win-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows')))">true</WindowsDesktop>
+    <TargetFramework Condition="'$(WindowsDesktop)' == 'true'">net10.0-windows</TargetFramework>
     <AssemblyName>FaultWitness</AssemblyName>
     <RootNamespace>FaultWitness.App</RootNamespace>
     <AssemblyTitle>FaultWitness</AssemblyTitle>
+    <ApplicationIcon Condition="'$(WindowsDesktop)' == 'true'">Assets/FaultWitness.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FaultWitness.Design\FaultWitness.Design.csproj" />
     <ProjectReference Include="..\FaultWitness.Core\FaultWitness.Core.csproj" />
     <ProjectReference Include="..\FaultWitness.Platform\FaultWitness.Platform.csproj" />
-    <ProjectReference Include="..\FaultWitness.Platform.Windows\FaultWitness.Platform.Windows.csproj" />
     <ProjectReference Include="..\FaultWitness.Rules\FaultWitness.Rules.csproj" />
     <ProjectReference Include="..\FaultWitness.Storage\FaultWitness.Storage.csproj" />
     <ProjectReference Include="..\FaultWitness.Export\FaultWitness.Export.csproj" />
     <ProjectReference Include="..\FaultWitness.Localization\FaultWitness.Localization.csproj" />
+    <AvaloniaResource Include="Assets/FaultWitness.png" />
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FaultWitness.ElevatedHelper\FaultWitness.ElevatedHelper.csproj" ReferenceOutputAssembly="false" />
+  <ItemGroup Condition="'$(WindowsDesktop)' == 'true'">
+    <ProjectReference Include="..\FaultWitness.Platform.Windows\FaultWitness.Platform.Windows.csproj" />
   </ItemGroup>
-  <Import Project="HelperPayload.targets" />
+  <ItemGroup>
+    <InternalsVisibleTo Include="FaultWitness.UI.Tests" />
+  </ItemGroup>
 </Project>

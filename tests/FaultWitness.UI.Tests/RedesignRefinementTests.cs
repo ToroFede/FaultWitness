@@ -23,7 +23,8 @@ public sealed class RedesignRefinementTests
         var window = new MainWindow(vm); window.Show();
         try
         {
-            vm.SetResult(SyntheticResults.Create(3)); window.UpdateLayout();
+            vm.SetResult(SyntheticResults.Create(3)); vm.SetDashboardMode(DashboardMode.Advanced); window.UpdateLayout();
+            window.GetVisualDescendants().OfType<HomeView>().Single().FindControl<Expander>("PriorityShortcuts")!.IsExpanded = true; window.UpdateLayout();
             var metric = window.GetVisualDescendants().OfType<MetricCard>().First();
             var bounds = metric.Bounds; var thickness = metric.BorderThickness;
             Assert.True(metric.Focus(NavigationMethod.Tab)); window.UpdateLayout();
@@ -72,14 +73,16 @@ public sealed class RedesignRefinementTests
         var window = new MainWindow(vm); window.Show(); window.Width = width; window.Height = 900;
         try
         {
-            vm.SetResult(SyntheticResults.Create(3)); window.UpdateLayout();
+            vm.SetResult(SyntheticResults.Create(3)); vm.SetDashboardMode(DashboardMode.Advanced); window.UpdateLayout();
             var home = window.GetVisualDescendants().OfType<HomeView>().Single();
-            var hero = home.GetVisualDescendants().OfType<SurfaceCard>().Single();
-            Assert.Equal(new Thickness(16), hero.Padding);
+            home.FindControl<Expander>("PriorityShortcuts")!.IsExpanded = true; window.UpdateLayout();
+            var summary = home.FindControl<Grid>("HomeSummary");
+            Assert.NotNull(summary);
+            Assert.Equal(3, summary.Children.Count);
             Assert.All(EntryPoints, name => Assert.True(home.FindControl<Button>(name)!.IsEffectivelyVisible));
             Assert.All(home.GetVisualDescendants().OfType<ScrollViewer>().Where(v => v.Viewport.Width > 0),
                 v => Assert.True(v.Extent.Width <= v.Viewport.Width + 2));
-            if (width == 1280) Assert.True(hero.Bounds.Height < 300);
+            Assert.All(summary.Children.OfType<Control>(), card => Assert.True(card.Bounds.Height > 0));
         }
         finally { window.Close(); }
     }

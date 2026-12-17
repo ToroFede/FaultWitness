@@ -3,7 +3,7 @@
     <StackPanel Name="ExportSupportContent" Spacing="{DynamicResource primitive.space.4}">
       <StackPanel Spacing="{DynamicResource primitive.space.1}">
         <TextBlock Classes="page-title" Text="{Binding Text[Export]}"/>
-        <TextBlock Text="{Binding Text[ExportHelp]}"/>
+        <TextBlock Classes="metadata" Text="{Binding PrivacyNotice}" IsVisible="{Binding HasAnalysis}" TextWrapping="Wrap"/>
       </StackPanel>
       <Border Name="ExportUnavailable" Classes="action-surface" IsVisible="{Binding !HasAnalysis}">
         <StackPanel Spacing="{DynamicResource primitive.space.2}">
@@ -18,21 +18,43 @@
             <ComboBox Name="ExportFormat" MaxWidth="280" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Format]}" SelectionChanged="FormatChanged"/>
           </StackPanel>
           <StackPanel Width="280" Margin="{DynamicResource UiCommandMargin}" Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Classes="metadata" Text="{Binding Text[ShareMinDetail]}"/>
+            <ComboBox Name="ExportDetail" MaxWidth="280" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[ShareMinDetail]}" SelectionChanged="FormatChanged"/>
+          </StackPanel>
+          <StackPanel Width="280" Margin="{DynamicResource UiCommandMargin}" Spacing="{DynamicResource primitive.space.1}">
             <TextBlock Classes="metadata" Text="{Binding Text[Scope]}"/>
             <ComboBox Name="ExportScope" MaxWidth="280" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Text[Scope]}" SelectionChanged="ScopeChanged"/>
           </StackPanel>
         </WrapPanel>
-        <Border Classes="action-surface">
-          <StackPanel Spacing="{DynamicResource primitive.space.2}">
-            <TextBlock Classes="row-title" Text="{Binding Text[RedactionNotice]}"/>
-            <TextBlock Classes="metadata" Text="{Binding Text[BundleContents]}"/>
+        <Border Background="{DynamicResource AppSurfaceMuted}" CornerRadius="10" Padding="14,9">
+          <StackPanel Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[RedactionNotice]}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding BundleNotice}" TextWrapping="Wrap" IsVisible="{Binding ShowBundle}"/>
           </StackPanel>
         </Border>
-        <TextBlock Classes="level-one" Text="{Binding Text[Preview]}"/>
-        <TextBlock Classes="metadata" IsVisible="{Binding HasPreviewNote}" Text="{Binding PreviewNote}"/>
+        <Border Name="ExportFeedbackSurface" Classes="action-surface" IsVisible="False">
+          <StackPanel Name="ExportFeedbackRegion" Spacing="{DynamicResource primitive.space.2}">
+            <TextBlock Name="ExportFeedback"/>
+            <Expander Name="ExportFeedbackDetails" Classes="semantic-disclosure" IsVisible="False"><TextBlock/></Expander>
+          </StackPanel>
+        </Border>
+        <WrapPanel Name="ExportCommands">
+          <Button Name="CopySupport" Classes="secondary-action operation" Click="Copy" AutomationProperties.Name="{Binding CopyLabel}" IsEnabled="{Binding CanExport}" Margin="{DynamicResource UiCommandMargin}">
+            <TextBlock Text="{Binding CopyLabel}"/>
+          </Button>
+          <Button Name="SaveExport" Classes="primary-action operation" Click="Save" AutomationProperties.Name="{Binding Text[SaveExport]}" IsEnabled="{Binding CanExport}" Margin="{DynamicResource UiCommandMargin}">
+            <TextBlock Text="{Binding Text[SaveExport]}"/>
+          </Button>
+        </WrapPanel>
         <Border Classes="action-surface">
-          <Grid>
-            <TextBox Name="ExportPreview" IsVisible="{Binding IsJsonPreview}" Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="360" FontFamily="monospace" AutomationProperties.Name="{Binding Text[Preview]}"/>
+          <StackPanel Spacing="{DynamicResource primitive.space.2}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+              <TextBlock Classes="level-one" Text="{Binding Text[Preview]}"/>
+              <TextBlock Grid.Column="1" Classes="metadata" Text="support-summary.md" IsVisible="{Binding ShowBundle}" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Classes="metadata" IsVisible="{Binding HasPreviewNote}" Text="{Binding PreviewNote}" TextWrapping="Wrap"/>
+            <Border Height="1" Background="{DynamicResource AppBorder}"/>
+            <TextBox Name="ExportPreview" IsVisible="{Binding IsJsonPreview}" Text="{Binding Preview, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="360" FontFamily="{DynamicResource TechnicalFont}" AutomationProperties.Name="{Binding Text[Preview]}"/>
             <ScrollViewer Name="FormattedExportScroll" IsVisible="{Binding !IsJsonPreview}" HorizontalScrollBarVisibility="Disabled" MaxHeight="520" AutomationProperties.Name="{Binding Text[Preview]}">
               <ItemsControl Name="FormattedExportPreview" ItemsSource="{Binding PreviewLines}">
                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="{DynamicResource primitive.space.2}"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
@@ -43,22 +65,12 @@
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
             </ScrollViewer>
-          </Grid>
-        </Border>
-        <Border Name="ExportFeedbackSurface" Classes="action-surface" IsVisible="False">
-          <StackPanel Name="ExportFeedbackRegion" Spacing="{DynamicResource primitive.space.2}">
-            <TextBlock Name="ExportFeedback"/>
-            <Expander Name="ExportFeedbackDetails" Classes="semantic-disclosure" IsVisible="False"><TextBlock/></Expander>
           </StackPanel>
         </Border>
-        <WrapPanel Name="ExportCommands">
-          <Button Name="CopySupport" Classes="secondary-action operation" Click="Copy" AutomationProperties.Name="{Binding Text[CopyForSupport]}" IsEnabled="{Binding CanExport}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[CopyForSupport]}"/>
-          </Button>
-          <Button Name="SaveExport" Classes="secondary-action operation" Click="Save" AutomationProperties.Name="{Binding Text[SaveExport]}" IsEnabled="{Binding CanExport}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[SaveExport]}"/>
-          </Button>
-        </WrapPanel>
+        <Expander Name="StructuredEvents" Classes="semantic-disclosure" Header="events.json" AutomationProperties.Name="events.json" IsVisible="{Binding ShowBundle}">
+          <TextBox Name="BundleRecords" Text="{Binding BundleEvents, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Height="300"
+                   FontFamily="{DynamicResource TechnicalFont}" AcceptsReturn="True" AutomationProperties.Name="events.json"/>
+        </Expander>
       </StackPanel>
     </StackPanel>
   </ScrollViewer>

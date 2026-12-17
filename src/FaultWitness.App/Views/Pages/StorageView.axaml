@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:FaultWitness.App.Presentation" x:Class="FaultWitness.App.Views.Pages.StorageView"
+             x:DataType="p:DiskPresentation" Classes="redesigned">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="{DynamicResource primitive.space.4}">
+      <StackPanel Spacing="{DynamicResource primitive.space.1}">
+        <TextBlock Classes="page-title" Text="{Binding [Storage]}"/>
+      </StackPanel>
+      <Grid Name="StorageChoices" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14" SizeChanged="LayoutChoices">
+        <Border Classes="action-surface" Padding="18" VerticalAlignment="Top">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+              <Border CornerRadius="14" Background="{DynamicResource AppSurfaceMuted}" Padding="14" VerticalAlignment="Center">
+                <Path Width="30" Height="26" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="2"
+                      Data="M2,6 L12,6 L16,10 L32,10 L32,30 L2,30 Z M2,15 L32,15"/>
+              </Border>
+              <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Classes="level-one" Text="{Binding [StorageStart]}"/>
+                <TextBlock Text="{Binding [Guide]}" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Name="Scope" Spacing="{DynamicResource primitive.space.2}">
+              <Button Name="PickButton" Classes="primary-action" Click="Pick">
+                <TextBlock Text="{Binding [Pick]}"/>
+              </Button>
+              <TextBlock Name="PathLabel" TextWrapping="Wrap" Classes="row-title" IsVisible="False"/>
+              <TextBlock Classes="metadata" Text="{Binding [Exclude]}" IsVisible="{Binding #PathLabel.IsVisible}"/>
+              <TextBox Name="Exclusions" IsVisible="{Binding #PathLabel.IsVisible}" AutomationProperties.Name="{Binding [Exclude]}"/>
+            </StackPanel>
+            <Button Name="StartButton" Classes="primary-action" IsVisible="False" IsEnabled="False" Click="Start">
+              <TextBlock Text="{Binding [Start]}"/>
+            </Button>
+            <Button Name="StopButton" Classes="secondary-action" IsVisible="False" Click="Stop">
+              <TextBlock Text="{Binding [Stop]}"/>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Classes="action-surface" Name="VolumeCard" Grid.Row="1" Padding="18" VerticalAlignment="Top">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+              <Border CornerRadius="14" Background="{DynamicResource AppSurfaceMuted}" Padding="14" VerticalAlignment="Center">
+                <Path Width="30" Height="26" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="2"
+                      Data="M1,18 L6,5 L27,5 L32,18 L32,26 L1,26 Z M1,18 L32,18 M6,22 L14,22 M24,22 L27,22"/>
+              </Border>
+              <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Classes="level-one" Text="{Binding [Capacity]}"/>
+                <TextBlock Text="{Binding [CapacityHelp]}" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Grid>
+            <Button Name="VolumeButton" Classes="secondary-action" Click="Volumes">
+              <TextBlock Text="{Binding [Volumes]}"/>
+            </Button>
+            <ItemsControl Name="VolumeList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:DiskRow">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.3}">
+                    <TextBlock Classes="row-title" Text="{Binding Name}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Sizes}"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <StackPanel Spacing="{DynamicResource primitive.space.1}" Name="CountPanel" IsVisible="False">
+        <TextBlock Name="Status" Classes="level-one" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock Name="SizeLabel" Classes="row-title"/>
+        <TextBlock Name="CountLabel" Classes="metadata"/>
+      </StackPanel>
+      <StackPanel Name="Results" Spacing="{DynamicResource primitive.space.2}" IsVisible="False">
+        <TextBlock Classes="level-one" Text="{Binding [Origins]}"/>
+        <ListBox Name="Groups" Classes="semantic-list" AutomationProperties.Name="{Binding [Origins]}" SelectionChanged="ChooseGroup">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="p:DiskGroup">
+              <StackPanel>
+                <TextBlock Classes="row-title" Text="{Binding Title}"/>
+                <ProgressBar Value="{Binding Share}" AutomationProperties.Name="{Binding Title}" Margin="{DynamicResource UiGroupMargin}"/>
+                <TextBlock Classes="metadata" Text="{Binding Sizes}"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="row-title" Text="{Binding [Files]}"/>
+        <ListBox Name="Origins" Classes="semantic-list" MaxHeight="360" AutomationProperties.Name="{Binding [Files]}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="p:DiskRow">
+              <StackPanel>
+                <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                <TextBlock Classes="metadata" Text="{Binding Sizes}"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+      <Expander Classes="semantic-disclosure" Header="{Binding [StorageLimits]}" AutomationProperties.Name="{Binding [StorageLimits]}">
+        <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap"/>
+      </Expander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

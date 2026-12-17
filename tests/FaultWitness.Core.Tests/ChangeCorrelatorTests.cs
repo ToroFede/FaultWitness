@@ -141,6 +141,29 @@ public sealed class ChangeCorrelatorTests
     }
 
     [Fact]
+    public void EarlierWindowsPrefixKeepsFirstObservationWithoutCountingDuplicateTime()
+    {
+        const string signature = "APPLICATION|EXAMPLE.EXE|1.0|CORE.DLL|1.2|C0000005|";
+        const string legacy = "APPLICATION|EXAMPLE.EXE|1.0|CORE.DLL|1.2|0XC0000005|";
+        const IncidentCategory category = IncidentCategory.ApplicationCrash;
+        var current = Incident(category, Onset, signature);
+        var scan = Scan(current);
+        RetainedOccurrence[] sameTime = [
+            new(legacy, category, Onset), new(signature, category, Onset),
+            new(legacy + "OTHER", category, Onset.AddDays(-3)),
+            new(legacy, IncidentCategory.ApplicationHang, Onset.AddDays(-4))];
+        var one = ChangeCorrelator.FirstObservations(scan, sameTime)[current.Id];
+        Assert.False(one.IsRecurring);
+        Assert.Equal(Onset, one.FirstObservedUtc);
+        var previous = new RetainedOccurrence(legacy, category, Onset.AddDays(-1));
+        var history = ChangeCorrelator.FirstObservations(scan, [.. sameTime, previous])[current.Id];
+        Assert.Equal(previous.TimestampUtc, history.FirstObservedUtc);
+        Assert.True(history.IsRecurring);
+        Assert.Equal(FirstObservationBasis.RetainedHistory, history.Basis);
+        Assert.Equal(signature, current.Signature);
+    }
+
+    [Fact]
     public void FirstOccurrenceOnlyKnownInCurrentScan()
     {
         var result = ChangeCorrelator.Attach(Scan(Incident(IncidentCategory.Graphics, Onset, "graphics.signature")), [], new ChangeHistoryBatch([], []));

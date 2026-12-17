@@ -18,7 +18,7 @@ public sealed class SystemLayoutTests
     [InlineData(1008, true)]
     [InlineData(1280, true)]
     [InlineData(1920, true)]
-    public void Inventory_FollowsResponsiveScreenContract(double width, bool twoColumns)
+    public async Task Inventory_FollowsResponsiveScreenContract(double width, bool twoColumns)
     {
         using var vm = new MainViewModel(new TestServices
         {
@@ -31,7 +31,9 @@ public sealed class SystemLayoutTests
         window.Show();
         try
         {
-            vm.Navigate(AppPage.System); window.UpdateLayout();
+            vm.Navigate(AppPage.System);
+            await vm.RefreshInventoryAsync();
+            window.UpdateLayout();
             var inventory = window.GetVisualDescendants().OfType<ItemsControl>().Single(item => item.Name == "SystemInventory");
             var layout = inventory.GetVisualDescendants().OfType<IndependentColumnsPanel>().Single(item => item.Name == "SystemInventoryLayout");
             Assert.Equal(twoColumns ? 2 : 1, layout.Columns);

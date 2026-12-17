@@ -3,7 +3,9 @@
   <StackPanel Spacing="{DynamicResource primitive.space.3}">
     <Border Classes="interpretation-marker" BorderThickness="2,0,0,0" Padding="{DynamicResource UiNavPadding}"><StackPanel Name="AssessmentRegion" Spacing="{DynamicResource primitive.space.1}">
       <TextBlock Classes="level-one" Text="{Binding Text[DetailAssessment]}"/>
-      <ItemsControl ItemsSource="{Binding Interpretations}">
+      <TextBlock Name="DifferentialConclusion" Text="{Binding Decision}" IsVisible="{Binding ShowAssessment}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      <TextBlock Classes="metadata" Text="{Binding Mechanism}" IsVisible="{Binding HasNewMechanism}" TextWrapping="Wrap"/>
+      <ItemsControl ItemsSource="{Binding Interpretations}" IsVisible="{Binding UseFindingInterpretation}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="x:String">
             <TextBlock Text="{Binding}"/>
@@ -21,7 +23,7 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <TextBlock Name="DetailBackgroundProcessGuidance" Text="{Binding Text[BackgroundProcessGuidance]}"/>
+      <TextBlock Name="DetailBackgroundProcessGuidance" Classes="metadata" IsVisible="{Binding !HasComparison}" Text="{Binding Text[BackgroundProcessGuidance]}"/>
     </StackPanel></Border>
   </StackPanel>
   </c:SurfaceCard>

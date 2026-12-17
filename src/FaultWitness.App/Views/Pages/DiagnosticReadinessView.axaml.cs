@@ -10,6 +10,7 @@ public sealed partial class DiagnosticReadinessView : UserControl
 {
     public event Action? RefreshRequested;
     public event Action? InformationRequested;
+    public event Action? ProgramsRequested;
     public event Action? ReadinessRequested;
 
     public DiagnosticReadinessView()
@@ -17,6 +18,7 @@ public sealed partial class DiagnosticReadinessView : UserControl
         AvaloniaXamlLoader.Load(this);
         var navigation = this.FindControl<SystemSubnavigation>("SystemNavigation")!;
         navigation.InformationRequested += () => InformationRequested?.Invoke();
+        navigation.ProgramsRequested += () => ProgramsRequested?.Invoke();
         navigation.ReadinessRequested += () => ReadinessRequested?.Invoke();
     }
 
@@ -27,7 +29,8 @@ public sealed partial class DiagnosticReadinessView : UserControl
         DataContext = presentation;
         presentation.Refresh(source);
         this.FindControl<SystemSubnavigation>("SystemNavigation")!.DataContext = presentation.Text;
-        this.FindControl<SystemSubnavigation>("SystemNavigation")!.Refresh(presentation.Text, readinessSelected: true);
+        this.FindControl<SystemSubnavigation>("SystemNavigation")!.Refresh(presentation.Text, readinessSelected: true,
+            new SystemInventoryLabels(source.Text)["InventoryPrograms"]);
         scroll.Offset = offset;
     }
 

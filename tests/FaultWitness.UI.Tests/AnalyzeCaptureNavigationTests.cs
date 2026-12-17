@@ -16,6 +16,23 @@ namespace FaultWitness.UI.Tests;
 
 public sealed class AnalyzeCaptureNavigationTests
 {
+    [AvaloniaFact]
+    public void PublicDesktopHasNoCaptureServiceOrElevationEntryPoint()
+    {
+        IAppServices services = new DesktopServices(Path.GetTempPath());
+        Assert.Null(services.CreateCaptureWorkflow());
+        var window = Open(new TestServices());
+        try
+        {
+            window.ViewModel.Navigate(AppPage.Analyze);
+            CaptureAxamlTests.Settle(window);
+            var view = Current<AnalyzeView>(window);
+            Assert.False(view.FindControl<Control>("AnalyzeNavigation")!.IsVisible);
+            Assert.True(view.FindControl<ComboBox>("AnalysisMode")!.IsEffectivelyVisible);
+        }
+        finally { window.Close(); }
+    }
+
     [AvaloniaTheory]
     [InlineData(AnalysisMode.Recent)]
     [InlineData(AnalysisMode.Around)]
@@ -125,7 +142,7 @@ public sealed class AnalyzeCaptureNavigationTests
     [InlineData(AppTheme.Dark)]
     public void KeyboardOrderKeepsFocusOnSelectedSubpageThenItsContent(AppTheme theme)
     {
-        var window = Open(new TestServices { Settings = new UserSettings(Language: "en", Theme: theme) });
+        var window = Open(new TestServices { Capture = new CaptureWorkflow(new TrackingCaptureService(), new CaptureAxamlTests.Journal()), Settings = new UserSettings(Language: "en", Theme: theme) });
         try
         {
             window.ViewModel.Navigate(AppPage.Analyze);
@@ -150,7 +167,7 @@ public sealed class AnalyzeCaptureNavigationTests
     [AvaloniaFact]
     public async Task AnalysisBusyCancelOwnershipSurvivesCaptureNavigationWithoutExtraCalls()
     {
-        var services = new TestServices { WaitForCancellation = true };
+        var services = new TestServices { WaitForCancellation = true, Capture = new CaptureWorkflow(new TrackingCaptureService(), new CaptureAxamlTests.Journal()) };
         var window = Open(services);
         Task? running = null;
         try

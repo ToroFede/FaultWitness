@@ -50,12 +50,41 @@ public sealed class HeadlessTests
         finally { window.Close(); }
     }
     [AvaloniaFact]
-    public void LargeExport_PreviewIsBoundedButExportScopeRemainsComplete()
+    public async Task ChangingFormatAndLeavingCancelsStalePreviews()
+    {
+        var window = Open();
+        try
+        {
+            window.ViewModel.SetResult(SyntheticResults.Create(800));
+            window.ViewModel.Navigate(AppPage.Export);
+            var first = window.ExportReady;
+            Find<ComboBox>(window, "ExportFormat").SelectedIndex = (int)ExportFormat.Json;
+            var second = window.ExportReady;
+            Assert.NotSame(first, second);
+            Assert.False(Find<WrapPanel>(window, "ExportCommands").IsEnabled);
+            await Task.WhenAll(first, second);
+            Assert.Contains("Incidents", window.ExportPreview, StringComparison.Ordinal);
+            Assert.DoesNotContain("synthetic-private", window.ExportPreview, StringComparison.Ordinal);
+            Find<ComboBox>(window, "ExportFormat").SelectedIndex = (int)ExportFormat.Summary;
+            var leaving = window.ExportReady;
+            window.ViewModel.Navigate(AppPage.Incidents);
+            await leaving;
+            Assert.Empty(window.ExportPreview);
+            Assert.Equal(AppPage.Incidents, window.ViewModel.Page);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public async Task LargeExport_PreviewIsBoundedButExportScopeRemainsComplete()
     {
         var window = Open();
         try
         {
             window.ViewModel.SetResult(SyntheticResults.Create(1000)); window.ViewModel.Navigate(AppPage.Export);
+            Assert.False(Find<WrapPanel>(window, "ExportCommands").IsEnabled);
+            await window.ExportReady;
+            Assert.True(Find<WrapPanel>(window, "ExportCommands").IsEnabled);
             Assert.Equal(MainWindow.PreviewCharacterLimit, Find<TextBox>(window, "ExportPreview").Text!.Length);
             Assert.True(window.ExportPreview.Length > MainWindow.PreviewCharacterLimit);
             Assert.Equal(1000, window.ViewModel.Result.Incidents.Count);
@@ -123,7 +152,8 @@ public sealed class HeadlessTests
         try
         {
             window.ViewModel.SetResult(SyntheticResults.Create(5000)); window.UpdateLayout();
-            Assert.Equal(2, Find<ListBox>(window, "RecentSignificantList").ItemCount);
+            var groups = Find<ListBox>(window, "RecentSignificantList").Items.OfType<FaultWitness.App.Presentation.HealthGroupPresentation>().ToArray();
+            Assert.Equal(2, groups.Sum(group => group.IncidentCount));
             Assert.Contains("4998", VisibleText(window), StringComparison.Ordinal);
         }
         finally { window.Close(); }
@@ -180,7 +210,7 @@ public sealed class HeadlessTests
         var window = Open();
         try
         {
-            window.ViewModel.SetResult(SyntheticResults.Create(3)); window.ViewModel.Select(window.ViewModel.AllRows.Single(row => row.Priority == AttentionLevel.Attention));
+            window.ViewModel.SetResult(SyntheticResults.Create(3)); window.ViewModel.SetDashboardMode(DashboardMode.Advanced); window.ViewModel.Select(window.ViewModel.AllRows.Single(row => row.Priority == AttentionLevel.Attention));
             window.UpdateLayout(); var text = VisibleText(window);
             Assert.Contains("Observed", text, StringComparison.Ordinal); Assert.Contains("Not observed", text, StringComparison.Ordinal); Assert.Contains("Unknown", text, StringComparison.Ordinal);
             Assert.Contains("Recurring", text, StringComparison.Ordinal); Assert.Contains("Best next step", text, StringComparison.Ordinal);
@@ -319,7 +349,7 @@ public sealed class HeadlessTests
         var stored = new FaultWitness.Storage.StoredScan("scan", result.StartedUtc, result.FinishedUtc, "0.9.1", metadata,
             [new("i", result.StartedUtc, "Graphics", "High", "sig", "{\"Findings\":[]}")]);
         var window = Open(new TestServices { History = [stored] });
-        try { await window.ViewModel.RefreshHistoryAsync(); window.ViewModel.Navigate(AppPage.History); window.UpdateLayout(); var text = VisibleText(window); Assert.Contains("Previous local analyses", text, StringComparison.Ordinal); Assert.Contains("need attention", text, StringComparison.Ordinal); Assert.DoesNotContain("<Event>", text, StringComparison.Ordinal); Assert.NotNull(Find<Button>(window, "SaveHistory")); }
+        try { await window.ViewModel.RefreshHistoryAsync(); window.ViewModel.Navigate(AppPage.History); window.UpdateLayout(); var text = VisibleText(window); Assert.Contains("Previous local analyses", text, StringComparison.Ordinal); Assert.Contains("1 needs attention · 1 worth knowing · 0 background", text, StringComparison.Ordinal); Assert.DoesNotContain("<Event>", text, StringComparison.Ordinal); Assert.NotNull(Find<Button>(window, "SaveHistory")); }
         finally { window.Close(); }
     }
     [AvaloniaFact]

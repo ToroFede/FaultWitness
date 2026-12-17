@@ -1,61 +1,73 @@
 # FaultWitness
 
-FaultWitness **0.9.0-beta.3** is the current public Windows pre-release, with the approved desktop redesign and System layout improvements. See the [beta.3 release notes](docs/release-notes-0.9.0-beta.3.md).
+**1.0 Preview 1 · Windows 11 x64**
 
-FaultWitness helps you review Windows evidence after crashes, unexpected restarts, freezes or recurring instability. It examines supported diagnostic records; it is not a general PC health or maintenance checker.
+[Download the portable preview](https://github.com/ToroFede/FaultWitness/releases/tag/v1.0.0-public-preview.1) · [Examples and feedback](docs/1.0/PREVIEW.md) · [Privacy](docs/1.0/PRIVACY.md)
 
-It distinguishes recorded facts, correlations, interpretations, hypotheses and conclusions the evidence cannot establish. Kernel-Power 41 does not prove a failing power supply, a WHEA record does not prove a defective CPU, and a faulting module name does not establish root cause.
+An app closed yesterday evening. You remember roughly when, but you never saw an error code. Open **Find a problem**, choose the symptom and select the evening shortcut. FaultWitness looks for incidents near that time. Open a match to see the recorded process, the evidence behind it, any similar occurrences and a check that could narrow the explanation.
 
-## Download
+FaultWitness runs offline, without an account or telemetry. The first public preview is an unsigned, self-contained Windows 11 x64 download. Other architectures, Linux and macOS are experimental source targets. The preview does not install a service or request elevation.
 
-**Supported:** Windows 11 on Intel/AMD 64-bit x64 PCs. This is still a beta. Windows ARM64/Snapdragon, Linux and macOS are not supported.
+## Finding the next step
 
-[Download FaultWitness-0.9.0-beta.3-win-x64.zip](https://github.com/ToroFede/FaultWitness/releases/download/v0.9.0-beta.3/FaultWitness-0.9.0-beta.3-win-x64.zip). Verify the archive against **SHA256.txt** on the [beta.3 pre-release page](https://github.com/ToroFede/FaultWitness/releases/tag/v0.9.0-beta.3).
+After a scan, **Guided** highlights an incident and explains what the evidence can support. Open the suggested check to see the sequence or compare crashes. **Technical** keeps individual records, intervals and filters available. A separate application check lets you compare sessions before and after a change. Resume it from Home. Recording and reading local logs are separate choices.
 
-This beta is unsigned. Windows may display Unknown publisher or a SmartScreen warning. A matching SHA-256 verifies package bytes against the published checksum; it does not authenticate the publisher. Keep normal Windows security protections enabled. Trusted signing is planned for a future release.
+If you already changed a setting, choose **Yes, start tracking now**. Keep the current settings. The original crash identifies the problem but provides no record of uneventful use. If you have yet to make the change, begin with a normal trial, check its records and log one change. Repeat only if safe.
+
+Choose **Check trial logs** to select a saved interval and review the sources before granting access. Reading again updates the existing trial. A later report may change the result. A quiet trial alone cannot establish that a change worked.
+
+Use **Find a tool** (Ctrl+K or ⌘K) to search by task. In System, request the inventory when ready. Each device has its own summary. When reviewing an imported report, use its search and export controls to stay within the supplied records.
 
 ## Quick start
 
-1. Extract the entire ZIP into a new folder. Keep `app/` and all its contents beside the root launcher; do not mix versions or run the helper directly.
-2. Open the version folder and double-click **FaultWitness.exe**. No separate .NET installation or administrator privileges are required for normal use.
-3. Open **Analyze → Analyze**. Select 24 hours, 7 days, 30 days, a custom period of **at most 90 days**, or investigate around a known time. The first analysis is read-only.
-4. Review **Incidents** and open a detail. The recorded type, application/process/component where known, timestamp, source and causal limits help explain what Windows recorded.
-5. Use **System → Inventory** for collected system information or **System → Diagnostic Readiness** to inspect source availability and access. Readiness is optional investigation, not a prerequisite health scan.
+1. Compare the archive with its SHA-256 file. Extract the **whole** archive to a new directory. Keep normal operating system protections enabled.
+2. On Windows, open **FaultWitness.exe** in the top-level folder as a standard user. See [platform requirements](docs/1.0/PLATFORMS.md) for architectures, libraries and launch restrictions.
+3. Choose **Find a problem** for a remembered time. Set the date, local time and window. The application name is optional. For a broader search, choose a recent period or a custom interval of up to 90 days.
+4. Check the source coverage before drawing conclusions. A gap means there may be records the app could not examine. Open the timeline table for the exact interval and its sources.
+5. Open an incident. Check the facts first, then the interpretation, remaining uncertainty and next step. Press **Esc** to return. Use **Ctrl+F** or **⌘F** to search and **Ctrl+O** or **⌘O** to choose files.
 
-The clean-root package contains `FaultWitness.exe`, `README.md`, `QUICKSTART.md` and `app/`. The root launcher starts only the fixed `app/FaultWitness.exe`, without elevation. Keep `app/helper/` intact for optional administrator-approved capture operations.
+### Try a separate profile
 
-Windows can record events from applications, services and background processes while you are not actively using the PC. FaultWitness reports the record and does not assume foreground use. Missing process identity is stated explicitly.
+This Windows PowerShell example runs from the extracted folder. The variable applies to the current shell and its children. Close the shell after testing.
 
-A completed quiet analysis shows its analyzed period and whether source coverage was limited. No supported relevant incident in the examined records does **not** prove that no instability occurred. Background context stays distinct from incidents needing attention or worth noting.
+```powershell
+$env:FAULTWITNESS_DATA_DIRECTORY = Join-Path $env:TEMP ("FaultWitness-" + [guid]::NewGuid().ToString("N"))
+.\FaultWitness.exe
+```
 
-## Scope and optional capture
+A separate profile isolates preferences, history and journals. A local analysis still reads the host's available diagnostic sources. To work with a sample, import a trusted synthetic report or pass `--review` followed by its absolute path. The search by time then uses the imported observations. Choose a recent local analysis explicitly to switch back.
 
-Supported sources include System/Application Event Logs, accessible Windows Error Reporting archives, dump artifact metadata, selected inventory and supported driver/Windows Update change history. History, local import/export and runtime language/theme settings are available. Temporal proximity does not establish causation; imported records do not establish facts about the current PC.
+Open a local application crash or hang to follow it over time. Start a guided trial or choose a separate, time-limited observation of a new instance. Record a change, repeat the activity and check the local sources for those intervals. Resume from **History**. A short run or a missing log leaves the outcome open. [What is stored](docs/1.0/PRIVACY.md#following-one-local-problem) · [Trial and upgrade instructions](docs/1.0/RELEASE.md#following-a-problem)
 
-**Analyze → Capture next crash** previews and optionally configures a future Windows Error Reporting mini-dump for one supported desktop executable basename. It does not capture a running process, analyze dump contents or guarantee a dump. Explicit protected operations request UAC approval. Restore and the local Action Journal support recovery. See [capture security and limitations](docs/capture-next-crash-security.md).
+## What to look for
 
-Capture supports ASCII `.exe` basenames in the native Windows registry view. Services, hangs, custom crash reporters, automatic debuggers and WOW64 applications are outside the capture guarantee. Mini-dumps may be insufficient and can contain private process memory; keep raw dumps local.
+- **Overview** highlights the highest-priority recent incident. Technical view adds counts, filters, severity distribution and coverage. Changing the next scan period leaves the displayed observations intact.
+- **Compare both crashes** shows versions, modules and exception codes for compatible Windows records in the same report. A changed version can be compared without assigning a shared cause. A single-incident export keeps its original scope.
+- **Health** groups incidents by family. A recurring signature needs matching evidence across separate occurrences. Multiple records of one crash count once. Expand a row to compare occurrences against the source timeline.
+- **System** presents available configuration and diagnostic readiness. On Windows, request a software inventory when needed. A driver date alone cannot establish when it was installed.
+- **Storage** measures a folder you select. It distinguishes file lengths from allocated blocks and reports omissions. **Maintenance** reviews FaultWitness data. Its only file operation is a reversible rename of a verified duplicate settings file on Windows. The operation frees zero bytes.
 
-## Privacy and export
+## Privacy and exports
 
-No account, telemetry, analytics, automatic upload, cloud processing or background service. Scan summaries, settings and the Action Journal stay under local application data. Raw Event XML is not retained in the scan database.
+Open one incident for a focused summary. Review the content before copying or saving it. The default **Minimal summary** keeps the diagnosis, limits and next check. It omits process names, report identifiers, computer inventory, precise times and update history. The same choice applies to Markdown, HTML, JSON and both files inside a ZIP.
 
-**Export / support** offers privacy-redacted Markdown, HTML, JSON and ZIP bundles. Profile paths, the computer name and IPv4 addresses are redacted by default; raw XML is opt-in and dumps are excluded. Inspect the preview before sharing. Deleting the program folder does not delete history, settings, journals or captured dumps.
+For private reanalysis choose **Detailed report** explicitly, then save JSON or ZIP. These files can contain names, versions, times and other identifying details even with redaction. Avoid posting them in an issue. The command line also requires `--detailed` to opt in.
 
-Diagnostic ZIP import is bounded: at most 64 MiB for the input file, 8 MiB per entry, 16 MiB expanded and 20,000 normalized records. A large exported support bundle can exceed these import limits and be rejected safely; exporting a selected incident can reduce its size. An export is not a complete backup or proof of source coverage.
+See [data and retention](docs/1.0/PRIVACY.md) and [private security reporting](SECURITY.md).
 
-## Screenshots
+## Upgrading and building
 
-These current beta.2 views use clearly illustrative sample records evaluated by the production rules. They contain no real diagnostic payload and do not demonstrate native privileged Capture success.
+Read the [release notes and rollback guide](docs/1.0/RELEASE.md) before opening an existing profile. The self-contained packages include the runtime. Building from source needs the .NET 10 SDK. On Windows, run from a clean checkout.
 
-![Mixed incident types with known and unknown process identity — illustrative sample](docs/images/incidents-beta2.png)
+```powershell
+dotnet restore FaultWitness.slnx --locked-mode -p:NuGetAuditMode=all
+dotnet build FaultWitness.slnx -c Release --no-restore
+./scripts/validation/Test-LocalPreview.ps1 -Run preflight
+./scripts/Build-PublicPreview.ps1
+```
 
-![Application crash identity, provenance and causal limits — illustrative sample](docs/images/incident-detail-beta2.png)
+The last two commands use fresh output directories. For native Unix validation, see the [runner instructions](docs/1.0/PLATFORMS.md). Building all archives from Windows requires PowerShell 7, Python 3.12 or later and MSVC x64. Run `./scripts/Build-DesktopPackages.ps1` with a fresh `-OutputRoot`. Cross-publishing validates the contents. Each platform still needs its own startup and collection checks.
 
-See [beta.2 release notes](docs/release-notes-0.9.0-beta.2.md) for the changes since beta.1. Diagnostic sources can be unavailable, access-denied, truncated or absent. Validate findings against the original Windows records and your timeline before changing hardware or configuration.
+## License
 
-## Development and license
-
-With the .NET 10 SDK: `dotnet restore FaultWitness.slnx`, `dotnet build FaultWitness.slnx`, `dotnet test FaultWitness.slnx`, then `dotnet run --project src/FaultWitness.App`. Official Windows packages also build the native root launcher using Visual Studio C++ Build Tools.
-
-[MIT License](LICENSE) · [third-party notices](THIRD-PARTY-NOTICES.txt) · [code signing policy](docs/code-signing-policy.md) · [private security reporting](SECURITY.md). Do not post raw dumps, exploits or unredacted exports publicly.
+FaultWitness is distributed under the [MIT license](LICENSE). Keep the [third-party notices](THIRD-PARTY-NOTICES.txt), component licenses, dependency inventory and software bill of materials with redistributed packages.

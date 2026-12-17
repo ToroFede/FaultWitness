@@ -63,8 +63,8 @@ public sealed class CommandFeedbackTests
             Assert.Equal(1, services.Saved);
             Assert.Same(services.Result, window.ViewModel.Result);
             Assert.Equal("AnalysisComplete", window.ViewModel.StatusKey);
-            Assert.Equal(AppPage.Home, window.ViewModel.Page);
-            AssertSingleLiveOwner(window, "StatusText");
+            Assert.Equal(around ? AppPage.Analyze : AppPage.Home, window.ViewModel.Page);
+            AssertSingleLiveOwner(window, around ? "AnalyzeFeedback" : "StatusText");
             // Two local calendar days can contain a DST transition (for example2026-10-25).
             var offsetChange = TimeZoneInfo.Local.GetUtcOffset(services.From) - TimeZoneInfo.Local.GetUtcOffset(services.To);
             Assert.Equal(around ? TimeSpan.FromMinutes(10) : TimeSpan.FromDays(2).Subtract(TimeSpan.FromSeconds(1)) + offsetChange, services.To - services.From);
@@ -192,13 +192,15 @@ public sealed class CommandFeedbackTests
     }
 
     [AvaloniaFact]
-    public void ExportPreviewContentDoesNotAddPerLineKeyboardStops()
+    public async Task ExportPreviewContentDoesNotAddPerLineKeyboardStops()
     {
         var window = Open(new TestServices());
         try
         {
             window.ViewModel.SetResult(SyntheticResults.Create(1000));
             window.ViewModel.Navigate(AppPage.Export);
+            await window.ExportReady;
+            window.UpdateLayout();
             var page = Current<ExportSupportView>(window);
             var scope = page.FindControl<ComboBox>("ExportScope")!;
             Assert.True(scope.Focus());

@@ -9,6 +9,16 @@ namespace FaultWitness.UI.Tests;
 public sealed class PersistenceTests
 {
     [Fact]
+    public void ProfileDoesNotFallBackToTheWorkingDirectoryOnFirstLaunch()
+    {
+        var missing = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Assert.Equal(Path.Combine(missing, "FaultWitness"), DesktopServices.DefaultProfile(missing));
+        Assert.False(Directory.Exists(missing));
+        Assert.Throws<InvalidOperationException>(() => DesktopServices.DefaultProfile(""));
+        Assert.Throws<InvalidOperationException>(() => DesktopServices.DefaultProfile("relative"));
+    }
+
+    [Fact]
     public void Settings_RoundTripUsesOnlySuppliedApplicationDirectory()
     {
         var directory = Directory.CreateTempSubdirectory("FaultWitness-test-");
@@ -21,6 +31,27 @@ public sealed class PersistenceTests
             Assert.Single(directory.GetFiles());
         }
         finally { directory.Delete(true); }
+    }
+
+    [Fact]
+    public void DevelopmentDataDirectoryOverride_IsHonoredByDefaultServices()
+    {
+        var previous = Environment.GetEnvironmentVariable(DesktopServices.DataDirectoryOverrideVariable);
+        var directory = Directory.CreateTempSubdirectory("FaultWitness-profile-");
+        try
+        {
+            Environment.SetEnvironmentVariable(DesktopServices.DataDirectoryOverrideVariable, directory.FullName);
+            var service = new DesktopServices();
+            service.SaveSettings(new UserSettings(Language: "en"));
+            Assert.True(File.Exists(Path.Combine(directory.FullName, "settings.json")));
+            Assert.Equal("en", service.LoadSettings().Language);
+            Assert.Single(directory.GetFiles());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(DesktopServices.DataDirectoryOverrideVariable, previous);
+            directory.Delete(true);
+        }
     }
     [Fact]
     public async Task CorruptSettings_FallBackWithoutPreventingStartup()
@@ -39,11 +70,14 @@ public sealed class PersistenceTests
         var directory = Directory.CreateTempSubdirectory("FaultWitness-test-");
         try
         {
-            var path = Path.Combine(directory.FullName, "history.db"); var store = new FaultWitnessStore(path);
-            await store.InitializeAsync(CancellationToken.None);
             var older = SyntheticResults.Create(3);
             var newer = SyntheticResults.Create(2) with { FinishedUtc = older.FinishedUtc.AddDays(10) };
+            var path = Path.Combine(directory.FullName, "history.db");
+            var clock = new HistoryClock(older.FinishedUtc);
+            var store = new FaultWitnessStore(path, clock);
+            await store.InitializeAsync(CancellationToken.None);
             await store.SaveScanAsync(older, "test", CancellationToken.None);
+            clock.Now = newer.FinishedUtc;
             await store.SaveScanAsync(newer, "test", CancellationToken.None);
             await store.PruneAsync(older.FinishedUtc.AddDays(1), CancellationToken.None);
             Assert.Equal(1, await Count(path, "scans")); Assert.Equal(2, await Count(path, "incidents"));

@@ -16,6 +16,9 @@ public static class ChangeCorrelator
         {
             var currentFirst = group.Min(item => item.StartTimeUtc);
             var earlier = history.GetValueOrDefault(group.Key) ?? [];
+            if (LegacyCrashSignature.WithPrefix(group.Key.Category, group.Key.Signature) is { } legacy &&
+                history.TryGetValue((group.Key.Category, legacy), out var prior))
+                earlier = [.. earlier, .. prior];
             var times = group.Select(item => item.StartTimeUtc).Concat(earlier).Distinct().ToArray();
             var first = times.Min();
             // Use the engine's exact pattern identity, with retained exact matches extending available observations.

@@ -170,6 +170,10 @@
       "check": "Observed fact, existing best next step, every distinct interpretation and causal limitation appear in reading order without opening technical disclosures; optional empty sections are omitted"
     },
     {
+      "id": "detail-facts-provenance-and-status",
+      "check": "Normalized application/executable, module and exception code with a bounded meaning appear when recorded; versions, offsets and identifiers stay expandable; UI and Markdown share the same fact, finding, source and coverage projection; each colored status retains a readable label; partial and unavailable coverage remains explicit; export redacts synthetic profile paths"
+    },
+    {
       "id": "detail-lossless-projection",
       "check": "Existing incident identity, action order, all evidence including duplicates and late limiting Unknown items, timeline relations, coverage states, change relevance and occurrence data are retained without independent scoring"
     },

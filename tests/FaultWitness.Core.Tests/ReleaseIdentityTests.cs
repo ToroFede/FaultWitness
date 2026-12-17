@@ -8,12 +8,13 @@ public sealed class ReleaseIdentityTests
     [Fact]
     public void IdentityUsesParseableAssemblyVersionAndInformationalBuild()
     {
-        Assert.Equal("0.9.0-beta.3", ReleaseIdentity.Product);
+        Assert.Equal("1.0.0-public-preview.1", ReleaseIdentity.Product);
+        Assert.Equal("1.0 Preview 1", ReleaseIdentity.Label);
         Assert.Equal("FaultWitness", ReleaseIdentity.Name);
         Assert.True(Version.TryParse(ReleaseIdentity.Assembly, out var assemblyVersion));
-        Assert.Equal(new Version(0, 9, 0, 0), assemblyVersion);
-        Assert.StartsWith("0.9.0-beta.3", ReleaseIdentity.Build, StringComparison.Ordinal);
-        Assert.StartsWith("FaultWitness 0.9.0-beta.3", ReleaseIdentity.Display, StringComparison.Ordinal);
+        Assert.Equal(new Version(1, 0, 0, 0), assemblyVersion);
+        Assert.StartsWith("1.0.0", ReleaseIdentity.Build, StringComparison.Ordinal);
+        Assert.StartsWith("FaultWitness 1.0.0", ReleaseIdentity.Display, StringComparison.Ordinal);
         Assert.Equal(ReleaseIdentity.Build, typeof(ReleaseIdentity).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion);
     }
 

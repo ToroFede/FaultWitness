@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "System.CodeDom": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "h9R3zkggJXXxK5O4tR1Ile66oqBcGrK30HOF4dku4AflxJTU+suDFUIhBNAl39/w1z0868eRs5OOKZlQaIuZ/A=="
+      },
+      "faultwitness.core": {
+        "type": "Project"
+      },
+      "faultwitness.export": {
+        "type": "Project",
+        "dependencies": {
+          "FaultWitness.Core": "[1.0.0-preview.1, )",
+          "FaultWitness.Localization": "[1.0.0-preview.1, )"
+        }
+      },
+      "faultwitness.localization": {
+        "type": "Project"
+      },
+      "faultwitness.platform": {
+        "type": "Project",
+        "dependencies": {
+          "FaultWitness.Core": "[1.0.0-preview.1, )"
+        }
+      },
+      "faultwitness.platform.windows": {
+        "type": "Project",
+        "dependencies": {
+          "FaultWitness.Core": "[1.0.0-preview.1, )",
+          "FaultWitness.Platform": "[1.0.0-preview.1, )",
+          "System.Diagnostics.EventLog": "[10.0.16, )",
+          "System.Management": "[10.0.16, )"
+        }
+      },
+      "faultwitness.rules": {
+        "type": "Project",
+        "dependencies": {
+          "FaultWitness.Core": "[1.0.0-preview.1, )"
+        }
+      },
+      "System.Diagnostics.EventLog": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "GXiV+e8OfUV0IKyZc103jnnL4UR3t8c1iTopRLO5/vrtI7SvtsdLhLwz94GU7fDT1Z+t9slpfqmj8PDunjUTeA=="
+      },
+      "System.Management": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "x6pnKN/1OSWUGo5PHHvu6ataKhHfUmAEZMfjrlvyF7y7bOIdOXhEXDDHOo47LfzS2QMO+sjdghMwr7hjlUTy4Q==",
+        "dependencies": {
+          "System.CodeDom": "10.0.16"
+        }
+      }
+    }
+  }
+}

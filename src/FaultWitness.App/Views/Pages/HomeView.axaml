@@ -1,102 +1,385 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:a="using:FaultWitness.App" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.HomeView" x:DataType="p:HomePresentation" Classes="redesigned">
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
     <StackPanel Name="HomeContent" Spacing="{DynamicResource primitive.space.4}">
-      <c:SurfaceCard Classes="hero-card compact-card">
-        <StackPanel Spacing="{DynamicResource primitive.space.3}">
-      <StackPanel Spacing="{DynamicResource primitive.space.2}">
-        <TextBlock Classes="page-title" Text="{Binding Text[Home]}"/>
-        <TextBlock Text="{Binding Text[HomePurpose]}"/>
-      </StackPanel>
-      <WrapPanel Name="HomeSecondaryActions">
-      <Button Name="PrimaryAnalyze" Classes="primary-action" Click="AnalyzeRecent" AutomationProperties.Name="{Binding PrimaryAction}" HorizontalAlignment="Left" Margin="{DynamicResource UiCommandMargin}">
-        <TextBlock Text="{Binding PrimaryAction}"/>
+      <Button Name="ResumeTrial" Classes="secondary-action" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,10">
+        <StackPanel Spacing="3">
+          <TextBlock Name="ResumeTrialName" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Name="ResumeTrialState" Classes="metadata" TextWrapping="Wrap"/>
+        </StackPanel>
       </Button>
-
-        <Button Name="StartAroundFlow" Classes="subtle-action" Click="AnalyzeAround" AutomationProperties.Name="{Binding Text[AnalyzeCrashFreeze]}" Margin="{DynamicResource UiCommandMargin}">
-          <TextBlock Text="{Binding Text[AnalyzeCrashFreeze]}"/>
-        </Button>
-        <Button Name="StartFilesFlow" Classes="subtle-action" Click="AnalyzeFiles" AutomationProperties.Name="{Binding Text[AnalyzeFiles]}" Margin="{DynamicResource UiCommandMargin}">
-          <TextBlock Text="{Binding Text[AnalyzeFiles]}"/>
-        </Button>
-      </WrapPanel>
-      <StackPanel Spacing="{DynamicResource primitive.space.1}">
-        <TextBlock Text="{Binding Text[ProductScope]}"/>
-        <TextBlock Classes="metadata" Text="{Binding Text[LocalAnalysisOnly]}"/>
-      </StackPanel>
-
-        </StackPanel>
-      </c:SurfaceCard>
-      <Border Name="HomeNoAnalysis" Classes="action-surface" IsVisible="{Binding IsNoAnalysis}">
-        <StackPanel Spacing="{DynamicResource primitive.space.2}">
-          <TextBlock Classes="row-title" Text="{Binding Text[NoAnalysis]}"/>
-          <TextBlock Text="{Binding Text[PrivacyStatement]}"/>
-        </StackPanel>
-      </Border>
-      <StackPanel Name="HomeResults" IsVisible="{Binding HasAnalysis}" Spacing="{DynamicResource primitive.space.3}">
+      <Grid Name="HomeHeader" IsVisible="{Binding HasAnalysis}" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.2}">
         <StackPanel Spacing="{DynamicResource primitive.space.1}">
-          <TextBlock Classes="level-one" Text="{Binding AnalysisTitle}"/>
-          <TextBlock Classes="metadata" Text="{Binding RangeAndOrigin}"/>
-          <TextBlock Classes="metadata" IsVisible="{Binding HasDuration}" Text="{Binding Duration}"/>
+          <TextBlock Classes="page-title" Text="{Binding DashboardPageTitle}"/>
+          <TextBlock Classes="metadata" Text="{Binding RangeAndOrigin}" IsVisible="{Binding HasAnalysis}" TextWrapping="Wrap"/>
         </StackPanel>
-        <Grid Name="HomeSummary" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}" SizeChanged="SummarySizeChanged">
-          <c:MetricCard Name="CountAttention" Grid.Column="0" Classes="summary-metric" Click="ShowAttention" AutomationProperties.Name="{Binding SummaryMetrics[0].AccessibleName}">
-            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="{DynamicResource component.redesign.metricSize}" FontWeight="SemiBold" Text="{Binding SummaryMetrics[0].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[0].Label}"/></StackPanel>
-          </c:MetricCard>
-          <c:MetricCard Name="CountKnowing" Grid.Column="1" Classes="summary-metric" Click="ShowKnowing" AutomationProperties.Name="{Binding SummaryMetrics[1].AccessibleName}">
-            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="{DynamicResource component.redesign.metricSize}" FontWeight="SemiBold" Text="{Binding SummaryMetrics[1].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[1].Label}"/></StackPanel>
-          </c:MetricCard>
-          <c:MetricCard Name="CountBackground" Grid.Column="2" Classes="summary-metric" Click="ShowBackground" AutomationProperties.Name="{Binding SummaryMetrics[2].AccessibleName}">
-            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="{DynamicResource component.redesign.metricSize}" FontWeight="SemiBold" Text="{Binding SummaryMetrics[2].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[2].Label}"/></StackPanel>
-          </c:MetricCard>
+        <WrapPanel Name="HeaderControls" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Border CornerRadius="14" Background="{DynamicResource AppSurface}" BorderBrush="{DynamicResource AppBorder}" BorderThickness="1" Padding="2" VerticalAlignment="Center">
+            <WrapPanel Orientation="Horizontal">
+              <Button Name="DashboardEssential" Classes="subtle-action mode-toggle selected" Click="ShowEssential" AutomationProperties.Name="{Binding Text[DashboardEssential]}"><TextBlock Text="{Binding Text[DashboardEssential]}"/></Button>
+              <Button Name="DashboardAdvanced" Classes="subtle-action mode-toggle" Click="ShowAdvanced" AutomationProperties.Name="{Binding Text[DashboardAdvanced]}"><TextBlock Text="{Binding Text[DashboardAdvanced]}"/></Button>
+            </WrapPanel>
+          </Border>
+          <Button Name="RunDashboardAnalysis" VerticalAlignment="Center" IsVisible="{Binding CanChoosePeriod}" Classes="operation" Classes.secondary-action="{Binding EmphasizeOpenIncident}" Classes.primary-action="{Binding !EmphasizeOpenIncident}" Click="AnalyzeDashboard" AutomationProperties.Name="{Binding AnalyzeRangeLabel}" Margin="8,0,0,0"><TextBlock Text="{Binding AnalyzeRangeLabel}"/></Button>
+        </WrapPanel>
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Name="DashboardRanges" IsVisible="{Binding CanChoosePeriod}" ColumnDefinitions="Auto,*" AutomationProperties.Name="{Binding Text[NextPeriod]}">
+          <TextBlock Classes="metadata" Text="{Binding Text[NextPeriod]}" VerticalAlignment="Center" Margin="0,0,14,6"/>
+          <WrapPanel Name="DashboardRangeChoices" Grid.Column="1">
+            <Button Name="Range24Hours" Classes="subtle-action range-toggle" Click="Select24Hours" AutomationProperties.Name="{Binding Text[DashboardRange1]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[DashboardRange1]}"/></Button>
+            <Button Name="Range7Days" Classes="subtle-action range-toggle selected" Click="Select7Days" AutomationProperties.Name="{Binding Text[DashboardRange7]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[DashboardRange7]}"/></Button>
+            <Button Name="Range30Days" Classes="subtle-action range-toggle" Click="Select30Days" AutomationProperties.Name="{Binding Text[DashboardRange30]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[DashboardRange30]}"/></Button>
+            <Button Name="Range90Days" Classes="subtle-action range-toggle" Click="Select90Days" AutomationProperties.Name="{Binding Text[DashboardRange90]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[DashboardRange90]}"/></Button>
+          </WrapPanel>
         </Grid>
-        <TextBlock Classes="level-one" Text="{Binding Text[RecentSignificant]}"/>
-        <Border Name="QuietResult" Classes="action-surface" IsVisible="{Binding ShowQuietResult}">
+      </Grid>
+
+      <StackPanel Name="HomeResults" IsVisible="{Binding HasAnalysis}" Spacing="{DynamicResource primitive.space.3}">
+        <Border Name="DashboardFilterBar" Background="{DynamicResource AppSelection}" Padding="14,8" CornerRadius="12" IsVisible="{Binding HasFilters}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <StackPanel Spacing="2" VerticalAlignment="Center">
+              <TextBlock Classes="eyebrow" Text="{Binding Text[DashboardScopeFilters]}"/>
+              <TextBlock Text="{Binding FilterSummary}" MaxLines="3" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FilterSummary}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button Name="ClearDashboardFilters" Classes="secondary-action" Grid.Column="1" Click="ClearFilters" VerticalAlignment="Center" AutomationProperties.Name="{Binding Text[ResetFilters]}">
+              <TextBlock Text="{Binding Text[ResetFilters]}"/>
+            </Button>
+          </Grid>
+        </Border>
+        <Border Background="{DynamicResource AppCard}" BorderBrush="{DynamicResource AppBorder}" BorderThickness="1" CornerRadius="14"
+                IsVisible="{Binding IsAdvanced}" Padding="0,10" AutomationProperties.Name="{Binding AdvancedScope}">
+          <Grid Name="DashboardTotals" ColumnDefinitions="*,*,*" IsVisible="{Binding IsAdvanced}">
+            <Grid Grid.Column="0" ColumnDefinitions="Auto,*" Margin="14,0" VerticalAlignment="Center">
+              <Border Name="IncidentCountSymbol" Classes="count-symbol" Width="38" Height="38" CornerRadius="19" Background="{DynamicResource AppSelection}" Margin="0,0,12,0">
+                <Path Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" Data="M2 13 H6 L9 6 L13 18 L16 10 L18 13 H22"/>
+              </Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Classes="metadata" Text="{Binding Text[DashboardIncidentUnit]}"/>
+                <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding DashboardIncidentCount}"/>
+              </StackPanel>
+            </Grid>
+            <Border Grid.Column="1" HorizontalAlignment="Left" Width="1" Background="{DynamicResource AppBorder}" Margin="0,4"/>
+            <Grid Grid.Column="1" ColumnDefinitions="Auto,*" Margin="14,0" VerticalAlignment="Center">
+              <Border Name="FamilyCountSymbol" Classes="count-symbol" Width="38" Height="38" CornerRadius="19" Background="{DynamicResource AppSelection}" Margin="0,0,12,0">
+                <Path Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" Data="M2 8 L12 3 L22 8 L12 13 Z M2 12 L12 17 L22 12 M2 16 L12 21 L22 16"/>
+              </Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Classes="metadata" Text="{Binding Text[HealthFamilies]}"/>
+                <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding DashboardGroupCount}"/>
+              </StackPanel>
+            </Grid>
+            <Border Grid.Column="2" HorizontalAlignment="Left" Width="1" Background="{DynamicResource AppBorder}" Margin="0,4"/>
+            <Grid Grid.Column="2" ColumnDefinitions="Auto,*" Margin="14,0" VerticalAlignment="Center">
+              <Border Name="RecordCountSymbol" Classes="count-symbol" Width="38" Height="38" CornerRadius="19" Background="{DynamicResource AppSelection}" Margin="0,0,12,0">
+                <Path Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" Data="M5 3 H15 L19 7 V21 H5 Z M14 3 V8 H19 M9 12 H15 M9 16 H14"/>
+              </Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Classes="metadata" Text="{Binding Text[HealthRecordCount]}"/>
+                <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding AssociatedRecordCount}"/>
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <Grid Name="DashboardColumns" ColumnDefinitions="3*,2*" RowDefinitions="Auto" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}">
+          <StackPanel Name="DashboardMainColumn" Spacing="{DynamicResource primitive.space.3}">
+            <Border Name="EssentialPriority" IsVisible="{Binding EmphasizeOpenIncident}" CornerRadius="21" Padding="28,22">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0%,10%" EndPoint="100%,70%">
+                  <GradientStop Offset="0" Color="{DynamicResource TraceNightColor}"/>
+                  <GradientStop Offset="0.65" Color="{DynamicResource TraceDeepColor}"/>
+                  <GradientStop Offset="1" Color="{DynamicResource TraceBlueColor}"/>
+                </LinearGradientBrush>
+              </Border.Background>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel Spacing="8">
+                  <WrapPanel>
+                    <TextBlock Classes="eyebrow" Text="{Binding PriorityLabel}" Foreground="{DynamicResource TraceMint}" Margin="0,0,14,0"/>
+                    <TextBlock Classes="metadata" Text="{Binding PriorityTime}" Foreground="{DynamicResource TraceSubtle}"/>
+                  </WrapPanel>
+                  <TextBlock Name="LeadTitle" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource TraceLight}" Text="{Binding PriorityHeadline}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding PriorityProcess}" Foreground="{DynamicResource TraceLight}" IsVisible="{Binding HasPriorityProcess}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding GuideReason}" Foreground="{DynamicResource TraceLight}" TextWrapping="Wrap"/>
+                  <Button Classes="primary-action welcome-action" Name="ReviewPriority" Click="ReviewPriorityClick" Padding="18,10" Margin="0,6,0,0" HorizontalAlignment="Left" AutomationProperties.Name="{Binding GuideAction}">
+                    <TextBlock FontWeight="SemiBold" Text="{Binding GuideAction}"/>
+                  </Button>
+                  <TextBlock Classes="metadata" Text="{Binding GuidedLimit}" Foreground="{DynamicResource TraceSubtle}" IsVisible="{Binding ShowLimit}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Viewbox Name="LeadCurve" Grid.Column="1" Width="184" VerticalAlignment="Center" IsHitTestVisible="False"><c:TracePoint Classes="signature"><c:TracePoint.Resources>
+                    <SolidColorBrush x:Key="AppAccent" Color="{DynamicResource TraceMintColor}"/>
+                    <SolidColorBrush x:Key="AppSurface" Color="{DynamicResource TraceDeepColor}"/>
+                  </c:TracePoint.Resources></c:TracePoint></Viewbox>
+              </Grid>
+            </Border>
+            <TextBlock Classes="level-one" Text="{Binding ObservedSituation}" IsVisible="{Binding EmptyFiltered}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding OtherObservations}" IsVisible="{Binding HasOtherObservations}"/>
+            <Border Classes="action-surface" Name="TrialIntro" IsVisible="{Binding CanBeginTrial}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" RowDefinitions="Auto,Auto" Name="TrialGrid">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="level-one" Text="{Binding TrialTitle}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding TrialHint}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Button Grid.Column="1" Name="CheckChange" HorizontalAlignment="Left" VerticalAlignment="Center" Classes="secondary-action" AutomationProperties.Name="{Binding Text[GuideVerify]}"><TextBlock Text="{Binding Text[GuideVerify]}"/></Button>
+              </Grid>
+            </Border>
+            <StackPanel Name="EssentialIncidents" IsVisible="{Binding HasEssentialDashboardGroups}" Spacing="{DynamicResource primitive.space.2}">
+              <TextBlock Classes="level-one" Text="{Binding ObservedSituation}"/>
+              <ListBox Name="RecentSignificantList" Classes="semantic-list incident-list" ItemsSource="{Binding DashboardGroups}" IsVisible="{Binding HasDashboardGroups}" SelectionChanged="GroupSelected" AutomationProperties.Name="{Binding Text[HealthFamilies]}">
+                <ListBox.ItemTemplate><DataTemplate x:DataType="p:HealthGroupPresentation">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource primitive.space.2}" Margin="12,8" AutomationProperties.Name="{Binding AccessibleName}">
+                    <Grid Width="9" Height="9" VerticalAlignment="Center"><Ellipse Fill="{DynamicResource AppError}" IsVisible="{Binding IsProblem}"/><Ellipse Fill="{DynamicResource AppAttention}" IsVisible="{Binding IsAttention}"/><Ellipse Fill="{DynamicResource AppUnknown}" IsVisible="{Binding IsUnknown}"/><Ellipse Fill="{DynamicResource AppReady}" IsVisible="{Binding IsReady}"/></Grid>
+                    <StackPanel Grid.Column="1" Spacing="2"><TextBlock Classes="row-title" Text="{Binding Title}" TextWrapping="Wrap"/><TextBlock Classes="metadata" Text="{Binding Status}" TextWrapping="Wrap"/></StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center"><TextBlock Text="{Binding IncidentCount}" HorizontalAlignment="Right"/><TextBlock Classes="metadata" Text="{Binding LastOccurrence}"/></StackPanel>
+                  </Grid>
+                </DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+        <Border Name="DashboardTimeline" Classes="action-surface" IsVisible="{Binding ShowTimeline}">
           <StackPanel Spacing="{DynamicResource primitive.space.2}">
-            <TextBlock Classes="row-title" Text="{Binding QuietTitle}"/>
-            <TextBlock IsVisible="{Binding IsBackgroundOnly}" Text="{Binding QuietBackgroundCount}"/>
-            <TextBlock Text="{Binding QuietCaution}"/>
-            <TextBlock Classes="metadata" IsVisible="{Binding HasLimitedCoverage}" Text="{Binding QuietCoverage}"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource primitive.space.2}">
+              <StackPanel Spacing="2" VerticalAlignment="Center">
+                <TextBlock Classes="level-one" Text="{Binding Text[DashboardTimelineTitle]}" TextWrapping="Wrap"/>
+                <TextBlock Classes="eyebrow" Text="{Binding TrendCaption.Scale}" IsVisible="{Binding ShowTimeline}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <Border Grid.Column="1" IsVisible="{Binding ShowTimeline}" Background="{DynamicResource AppSurfaceMuted}" CornerRadius="10" Padding="10,4">
+                <StackPanel VerticalAlignment="Center" MaxWidth="180">
+                  <TextBlock Classes="metadata" Text="{Binding TrendCaption.Unit}" TextAlignment="Right" TextWrapping="Wrap"/>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+                    <TextBlock Classes="row-title" Text="{Binding TrendCaption.Addition}" VerticalAlignment="Center" IsVisible="{Binding TrendCaption.HasAddition}"/>
+                    <TextBlock Text="{Binding TrendCaption.Total}" FontSize="{DynamicResource component.redesign.metricSize}" FontWeight="SemiBold"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <TextBlock Classes="metadata" Text="{Binding TrendWindow}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding TrendDescription}" TextWrapping="Wrap"/>
+            <Grid Height="160">
+              <c:TrendPlot Name="DashboardPlot" Selection="{Binding SelectedTrendBucket}" Buckets="{Binding TrendBuckets}" GridBrush="{DynamicResource AppBorder}" BarBrush="{DynamicResource AppAccent}" ProblemBrush="{DynamicResource AppError}" AttentionBrush="{DynamicResource AppAttention}" LabelBrush="{DynamicResource AppMuted}" IsHitTestVisible="False"/>
+              <ItemsControl Name="DashboardChart" UseLayoutRounding="False" ItemsSource="{Binding TrendBuckets}" Margin="30,0,0,0" AutomationProperties.Name="{Binding Text[DashboardTimelineTitle]}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="8"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:TrendBucketPresentation">
+                  <Button Classes="trend-overlay" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="TrendBucketSelected" AutomationProperties.Name="{Binding AccessibleName}" ToolTip.Tip="{Binding AccessibleName}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <Border Height="160" Background="Transparent"/>
+                  </Button>
+                </DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+            <WrapPanel>
+              <TextBlock Classes="metadata" Text="{Binding Text[DashboardBucketPriority]}" Margin="0,0,12,0"/>
+              <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,12,0"><Ellipse Width="8" Height="8" Fill="{DynamicResource AppError}" VerticalAlignment="Center"/><TextBlock Classes="metadata" Text="{Binding Text[PriorityAttention]}"/></StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,12,0"><Ellipse Width="8" Height="8" Fill="{DynamicResource AppAttention}" VerticalAlignment="Center"/><TextBlock Classes="metadata" Text="{Binding Text[PriorityKnowing]}"/></StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="4"><Ellipse Width="8" Height="8" Fill="{DynamicResource AppAccent}" VerticalAlignment="Center"/><TextBlock Classes="metadata" Text="{Binding Text[PriorityBackground]}"/></StackPanel>
+            </WrapPanel>
+            <Border Name="DashboardTrendInspector" Classes="inset-row" IsVisible="{Binding HasSelectedTrendBucket}">
+              <StackPanel Spacing="{DynamicResource primitive.space.2}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource primitive.space.2}">
+                  <StackPanel Spacing="2"><TextBlock Classes="eyebrow" Text="{Binding Text[DashboardSelectedInterval]}"/><TextBlock Classes="row-title" Text="{Binding SelectedTrendInterval}" TextWrapping="Wrap"/></StackPanel>
+                  <TextBlock Grid.Column="1" Text="{Binding SelectedTrendCount}" FontSize="{DynamicResource component.redesign.metricSize}" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.Name="{Binding SelectedTrendBucket.AccessibleName}"/>
+                </Grid>
+                <TextBlock Text="{Binding SelectedTrendCoverage}" TextWrapping="Wrap"/>
+                <ListBox Name="DashboardTrendRows" Classes="semantic-list incident-list" ItemsSource="{Binding SelectedTrendIncidentRows}" Height="180" IsVisible="{Binding HasSelectedTrendIncidents}" SelectionChanged="IncidentSelected" AutomationProperties.Name="{Binding Text[DashboardSelectedInterval]}">
+                  <ListBox.ItemTemplate><DataTemplate x:DataType="a:IncidentRow"><c:IncidentListRow/></DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+                <Button Name="ViewTrendIncidents" IsVisible="{Binding HasSelectedTrendIncidents}" Classes="subtle-action" Click="OpenTrendIncidents" AutomationProperties.Name="{Binding Text[DashboardViewBucketIncidents]}" HorizontalAlignment="Left"><TextBlock Text="{Binding Text[DashboardViewBucketIncidents]}"/></Button>
+              </StackPanel>
+            </Border>
+            <Expander Name="DashboardDataTable" Classes="semantic-disclosure" Header="{Binding Text[DashboardAccessibleTable]}" AutomationProperties.Name="{Binding Text[DashboardAccessibleTable]}">
+              <StackPanel Spacing="{DynamicResource primitive.space.2}">
+                <ItemsControl ItemsSource="{Binding TrendBuckets}">
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:TrendBucketPresentation"><Button Classes="subtle-action" Click="TrendBucketSelected" AutomationProperties.Name="{Binding AccessibleName}" HorizontalContentAlignment="Stretch"><Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource primitive.space.2}"><TextBlock Text="{Binding Interval}" TextWrapping="Wrap"/><TextBlock Grid.Column="1" Text="{Binding Count}"/><TextBlock Grid.Column="2" Text="{Binding State}"/></Grid></Button></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="eyebrow" Text="{Binding Text[DashboardCoverageLanes]}" Margin="0,8,0,4"/>
+                <ItemsControl ItemsSource="{Binding TrendCoverageLanes}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:TrendCoverageLanePresentation"><TextBlock Text="{Binding AccessibleName}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              </StackPanel>
+            </Expander>
+            <TextBlock Classes="metadata" Text="{Binding RangeCoverageNote}" IsVisible="{Binding HasRangeCoverageNote}" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
-        <ListBox Name="RecentSignificantList" Classes="semantic-list incident-list" ItemsSource="{Binding RecentIncidents}" IsVisible="{Binding HasSignificantIncidents}" SelectionChanged="IncidentSelected" AutomationProperties.Name="{Binding Text[RecentSignificant]}">
-          <ListBox.ItemTemplate>
-            <DataTemplate x:DataType="a:IncidentRow">
-              <c:IncidentListRow/>
-            </DataTemplate>
-          </ListBox.ItemTemplate>
+
+          </StackPanel>
+          <StackPanel IsVisible="{Binding IsAdvanced}" Name="DashboardSideColumn" Grid.Column="1" Spacing="{DynamicResource primitive.space.3}">
+        <Border Name="AdvancedSummary" IsVisible="{Binding IsAdvanced}" Classes="action-surface">
+          <StackPanel Spacing="{DynamicResource primitive.space.2}">
+            <TextBlock Classes="level-one" Text="{Binding Text[DashboardScopeFilters]}"/>
+            <WrapPanel Name="DashboardFilters">
+              <StackPanel Spacing="4" Margin="0,0,12,0"><TextBlock Classes="metadata" Text="{Binding Text[DashboardCategoryFilter]}"/><ComboBox Name="HomeCategoryFilter" ItemsSource="{Binding CategoryOptions}" SelectedIndex="{Binding CategoryIndex}" MinWidth="180" SelectionChanged="CategoryChanged" AutomationProperties.Name="{Binding Text[DashboardCategoryFilter]}"/></StackPanel>
+              <StackPanel Spacing="4"><TextBlock Classes="metadata" Text="{Binding Text[DashboardPriorityFilter]}"/><ComboBox Name="HomePriorityFilter" ItemsSource="{Binding PriorityOptions}" SelectedIndex="{Binding PriorityIndex}" MinWidth="180" SelectionChanged="PriorityChanged" AutomationProperties.Name="{Binding Text[DashboardPriorityFilter]}"/></StackPanel>
+            </WrapPanel>
+            <TextBlock Classes="eyebrow" Text="{Binding Text[DashboardCoverageLanes]}"/>
+            <ItemsControl Name="DashboardCoverageLanes" ItemsSource="{Binding TrendCoverageLanes}">
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:TrendCoverageLanePresentation">
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="{DynamicResource primitive.space.2}" Margin="0,3">
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                  <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}" AutomationProperties.Name="{Binding AccessibleName}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="8"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:TrendCoverageCellPresentation">
+                      <Grid Height="12" Margin="2" ToolTip.Tip="{Binding AccessibleName}" AutomationProperties.Name="{Binding AccessibleName}">
+                        <Border Background="{DynamicResource AppReady}" IsVisible="{Binding IsComplete}" CornerRadius="2"/>
+                        <Border BorderBrush="{DynamicResource AppAttention}" BorderThickness="1" IsVisible="{Binding IsPartial}" CornerRadius="2">
+                          <Grid ColumnDefinitions="*,*"><Border Background="{DynamicResource AppAttention}"/></Grid>
+                        </Border>
+                        <Border BorderBrush="{DynamicResource AppUnknown}" BorderThickness="1" IsVisible="{Binding IsUnknown}" CornerRadius="2"/>
+                      </Grid>
+                    </DataTemplate></ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </Grid>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="eyebrow" Text="{Binding Text[DashboardSeverityDistribution]}" IsVisible="{Binding HasSeverity}"/>
+            <c:SeverityPlot Counts="{Binding SeverityCounts}" Height="10" IsVisible="{Binding HasSeverity}" HighBrush="{DynamicResource AppError}" MediumBrush="{DynamicResource AppAttention}" LowBrush="{DynamicResource AppAccent}" InfoBrush="{DynamicResource AppUnknown}" IsHitTestVisible="False"/>
+            <ItemsControl ItemsSource="{Binding SeverityCounts}" IsVisible="{Binding HasSeverity}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:SeverityCountPresentation"><StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,0" AutomationProperties.Name="{Binding AccessibleName}"><TextBlock Classes="metadata" Text="{Binding Label}"/><TextBlock Classes="metadata" Text="{Binding Count}"/></StackPanel></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+          </StackPanel>
+        </Grid>
+
+        <Border Name="QuietResult" Classes="action-surface" IsVisible="{Binding ShowQuietResult}">
+          <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock Classes="row-title" Text="{Binding QuietTitle}"/><TextBlock IsVisible="{Binding IsBackgroundOnly}" Text="{Binding QuietBackgroundCount}"/><TextBlock Text="{Binding QuietGuide}"/><TextBlock Classes="metadata" Text="{Binding QuietCaution}"/><TextBlock Classes="metadata" Text="{Binding CoverageBrief}" IsVisible="{Binding !HasLimitedCoverage}"/><TextBlock Classes="metadata" IsVisible="{Binding HasLimitedCoverage}" Text="{Binding QuietCoverage}"/></StackPanel>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource primitive.space.2}" IsVisible="{Binding IsAdvanced}">
+          <TextBlock Classes="level-one" Text="{Binding Text[HealthFamilies]}" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Classes="metadata" Text="{Binding Text[DashboardIncidentUnit]}" VerticalAlignment="Center"/>
+        </Grid>
+        <ListBox Name="AdvancedIncidentList" Classes="semantic-list incident-list" ItemsSource="{Binding DashboardGroups}" IsVisible="{Binding HasAdvancedDashboardGroups}" SelectionChanged="GroupSelected" MaxHeight="300" AutomationProperties.Name="{Binding Text[HealthFamilies]}">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.ItemTemplate><DataTemplate x:DataType="p:HealthGroupPresentation"><Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" Margin="12,8" AutomationProperties.Name="{Binding AccessibleName}"><StackPanel><TextBlock Classes="row-title" Text="{Binding Title}"/><TextBlock Classes="metadata" Text="{Binding Status}"/></StackPanel><TextBlock Grid.Column="1" Text="{Binding IncidentCount}"/><TextBlock Grid.Column="2" Classes="metadata" Text="{Binding LastOccurrence}"/></Grid></DataTemplate></ListBox.ItemTemplate>
         </ListBox>
+        <Border Name="AdvancedNoMatches" Classes="action-surface" IsVisible="{Binding ShowAdvancedNoMatches}"><TextBlock Text="{Binding Text[NoFilterMatches]}"/></Border>
+        <Expander Name="PriorityShortcuts" Classes="semantic-disclosure" Header="{Binding Text[DashboardPriorityFilter]}" IsVisible="{Binding IsAdvanced}" AutomationProperties.Name="{Binding Text[DashboardPriorityFilter]}">
+        <Grid Name="HomeSummary" IsVisible="{Binding IsAdvanced}" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}" SizeChanged="SummarySizeChanged">
+          <c:MetricCard Name="CountAttention" Grid.Column="0" Classes="summary-metric" MinHeight="54" Padding="12,8" Click="ShowAttention" AutomationProperties.Name="{Binding SummaryMetrics[0].AccessibleName}">
+            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding SummaryMetrics[0].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[0].Label}"/></StackPanel>
+          </c:MetricCard>
+          <c:MetricCard Name="CountKnowing" Grid.Column="1" Classes="summary-metric" MinHeight="54" Padding="12,8" Click="ShowKnowing" AutomationProperties.Name="{Binding SummaryMetrics[1].AccessibleName}">
+            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding SummaryMetrics[1].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[1].Label}"/></StackPanel>
+          </c:MetricCard>
+          <c:MetricCard Name="CountBackground" Grid.Column="2" Classes="summary-metric" MinHeight="54" Padding="12,8" Click="ShowBackground" AutomationProperties.Name="{Binding SummaryMetrics[2].AccessibleName}">
+            <StackPanel Spacing="{DynamicResource primitive.space.2}"><TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding SummaryMetrics[2].FormattedCount}"/><TextBlock Classes="metadata" Text="{Binding SummaryMetrics[2].Label}"/></StackPanel>
+          </c:MetricCard>
+        </Grid>
+
+        </Expander>
         <WrapPanel Name="HomeResultActions">
-          <Button Name="ViewAllIncidents" Classes="subtle-action" Click="ViewAll" AutomationProperties.Name="{Binding Text[ViewAll]}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[ViewAll]}"/>
-          </Button>
-          <Button Name="OpenHistory" Classes="subtle-action" Click="OpenHistoryClick" AutomationProperties.Name="{Binding Text[OpenHistory]}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[OpenHistory]}"/>
-          </Button>
-          <Button Name="OverviewExport" Classes="subtle-action" Click="OpenExport" AutomationProperties.Name="{Binding Text[Export]}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[Export]}"/>
-          </Button>
+          <Button Name="CheckSources" IsVisible="{Binding CanCheckSources}" Click="ExpandSources" Classes="primary-action" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[CheckSources]}" TextWrapping="Wrap"/></Button>
+          <Button Name="ViewAllIncidents" IsVisible="{Binding CanBrowseResults}" Classes="subtle-action" Click="ViewAll" AutomationProperties.Name="{Binding Text[ViewAll]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[ViewAll]}"/></Button>
+          <Button IsVisible="{Binding IsAdvanced}" Name="HealthPageLink" Classes="subtle-action" Click="OpenHealth" AutomationProperties.Name="{Binding Text[Health]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[Health]}"/></Button>
+          <Button IsVisible="{Binding IsAdvanced}" Name="OpenHistory" Classes="subtle-action" Click="OpenHistoryClick" AutomationProperties.Name="{Binding Text[OpenHistory]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[OpenHistory]}"/></Button>
+          <Button Name="OverviewExport" Classes="subtle-action" Click="OpenExport" AutomationProperties.Name="{Binding Text[Export]}" Margin="{DynamicResource UiCommandMargin}"><TextBlock Text="{Binding Text[Export]}"/></Button>
         </WrapPanel>
+        <TextBlock Classes="metadata" Text="{Binding Text[ProductScope]}" IsVisible="{Binding ShowHomeScope}" TextWrapping="Wrap"/>
         <Expander Name="HomeCoverage" Classes="semantic-disclosure" Header="{Binding Text[SourceCoverage]}" AutomationProperties.Name="{Binding Text[SourceCoverage]}">
-          <ItemsControl ItemsSource="{Binding CoverageRows}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="p:CoverageDetailPresentation">
-                <Expander Classes="semantic-disclosure" AutomationProperties.Name="{Binding Name}">
-                  <Expander.Header>
-                    <Grid ColumnDefinitions="*,Auto">
-                      <TextBlock Classes="row-title" Text="{Binding Name}"/>
-                      <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding State}"/>
-                    </Grid>
-                  </Expander.Header>
-                  <StackPanel Spacing="{DynamicResource primitive.space.1}">
-                    <TextBlock Text="{Binding Help}"/>
-                    <TextBlock Classes="metadata" Text="{Binding Interval}"/>
-                  </StackPanel>
-                </Expander>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
+          <StackPanel>
+          <TextBlock Text="{Binding Text[CheckNoSources]}" TextWrapping="Wrap" IsVisible="{Binding MissingScope}"/>
+          <ItemsControl ItemsSource="{Binding CoverageRows}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:CoverageDetailPresentation">
+            <Expander Classes="semantic-disclosure" AutomationProperties.Name="{Binding Name}"><Expander.Header><Grid ColumnDefinitions="*,Auto"><TextBlock Classes="row-title" Text="{Binding Name}"/><TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding State}"/></Grid></Expander.Header><StackPanel Spacing="{DynamicResource primitive.space.1}"><TextBlock Text="{Binding Help}"/><TextBlock Classes="metadata" Text="{Binding Interval}"/></StackPanel></Expander>
+          </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel>
         </Expander>
       </StackPanel>
+      <Grid IsVisible="{Binding ShowStartActions}" Name="HomeSecondaryActions" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="18" ColumnSpacing="12">
+        <Border Grid.ColumnSpan="2" Name="HomeNoAnalysis" CornerRadius="22" ClipToBounds="True">
+          <Border.Styles><Style Selector="Border#HomeNoAnalysis:not(.inline-action)"><Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,10%" EndPoint="100%,70%">
+              <GradientStop Offset="0" Color="{DynamicResource TraceNightColor}"/>
+              <GradientStop Offset="0.5" Color="{DynamicResource TraceDeepColor}"/>
+              <GradientStop Offset="0.84" Color="{DynamicResource TraceBlueColor}"/>
+              <GradientStop Offset="1" Color="{DynamicResource TraceTealColor}"/>
+            </LinearGradientBrush>
+          </Setter></Style></Border.Styles>
+          <Grid Name="WelcomePanel" ColumnDefinitions="6*,5*" MinHeight="324">
+            <Viewbox Name="WelcomeSymbol" Grid.Column="1" Stretch="UniformToFill" ClipToBounds="True" IsHitTestVisible="False">
+              <Viewbox.OpacityMask>
+                <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                  <GradientStop Offset="0" Color="Transparent"/>
+                  <GradientStop Offset="0.32" Color="{DynamicResource TraceDeepColor}"/>
+                </LinearGradientBrush>
+              </Viewbox.OpacityMask>
+              <Canvas Width="500" Height="360">
+                <Ellipse Canvas.Left="20" Canvas.Top="-50" Width="470" Height="470">
+                  <Ellipse.Fill><RadialGradientBrush>
+                    <GradientStop Offset="0" Color="{DynamicResource TraceMintColor}"/>
+                    <GradientStop Offset="1" Color="Transparent"/>
+                  </RadialGradientBrush></Ellipse.Fill>
+                  <Ellipse.Opacity>0.42</Ellipse.Opacity>
+                </Ellipse>
+                <Path Data="M0,261 C125,261 159,152 286,152 S442,210 524,210" Stroke="{DynamicResource TraceLight}" StrokeThickness="2.6"/>
+                <Path Data="M0,141 C125,93.0 159,123.2 286,126.8 S442,54.0 524,116.4" Stroke="{DynamicResource TraceMint}" Opacity="0.20" StrokeThickness="1"/>
+                <Path Data="M0,151 C125,107.0 159,125.6 286,128.9 S442,67.0 524,124.2" Stroke="{DynamicResource TraceMint}" Opacity="0.23" StrokeThickness="1"/>
+                <Path Data="M0,161 C125,121.0 159,128.0 286,131.0 S442,80.0 524,132.0" Stroke="{DynamicResource TraceMint}" Opacity="0.26" StrokeThickness="1"/>
+                <Path Data="M0,171 C125,135.0 159,130.4 286,133.1 S442,93.0 524,139.8" Stroke="{DynamicResource TraceMint}" Opacity="0.29" StrokeThickness="1"/>
+                <Path Data="M0,181 C125,149.0 159,132.8 286,135.2 S442,106.0 524,147.6" Stroke="{DynamicResource TraceMint}" Opacity="0.32" StrokeThickness="1"/>
+                <Path Data="M0,191 C125,163.0 159,135.2 286,137.3 S442,119.0 524,155.4" Stroke="{DynamicResource TraceMint}" Opacity="0.35" StrokeThickness="1"/>
+                <Path Data="M0,201 C125,177.0 159,137.6 286,139.4 S442,132.0 524,163.2" Stroke="{DynamicResource TraceMint}" Opacity="0.38" StrokeThickness="1"/>
+                <Path Data="M0,211 C125,191.0 159,140.0 286,141.5 S442,145.0 524,171.0" Stroke="{DynamicResource TraceMint}" Opacity="0.41" StrokeThickness="1"/>
+                <Path Data="M0,221 C125,205.0 159,142.4 286,143.6 S442,158.0 524,178.8" Stroke="{DynamicResource TraceMint}" Opacity="0.44" StrokeThickness="1"/>
+                <Path Data="M0,231 C125,219.0 159,144.8 286,145.7 S442,171.0 524,186.6" Stroke="{DynamicResource TraceMint}" Opacity="0.47" StrokeThickness="1"/>
+                <Path Data="M0,241 C125,233.0 159,147.2 286,147.8 S442,184.0 524,194.4" Stroke="{DynamicResource TraceMint}" Opacity="0.50" StrokeThickness="1"/>
+                <Path Data="M0,251 C125,247.0 159,149.6 286,149.9 S442,197.0 524,202.2" Stroke="{DynamicResource TraceMint}" Opacity="0.53" StrokeThickness="1"/>
+                <Path Data="M0,271 C125,275.0 159,154.4 286,154.1 S442,223.0 524,217.8" Stroke="{DynamicResource TraceMint}" Opacity="0.53" StrokeThickness="1"/>
+                <Path Data="M0,281 C125,289.0 159,156.8 286,156.2 S442,236.0 524,225.6" Stroke="{DynamicResource TraceMint}" Opacity="0.50" StrokeThickness="1"/>
+                <Path Data="M0,291 C125,303.0 159,159.2 286,158.3 S442,249.0 524,233.4" Stroke="{DynamicResource TraceMint}" Opacity="0.47" StrokeThickness="1"/>
+                <Path Data="M0,301 C125,317.0 159,161.6 286,160.4 S442,262.0 524,241.2" Stroke="{DynamicResource TraceMint}" Opacity="0.44" StrokeThickness="1"/>
+                <Path Data="M0,311 C125,331.0 159,164.0 286,162.5 S442,275.0 524,249.0" Stroke="{DynamicResource TraceMint}" Opacity="0.41" StrokeThickness="1"/>
+                <Path Data="M0,321 C125,345.0 159,166.4 286,164.6 S442,288.0 524,256.8" Stroke="{DynamicResource TraceMint}" Opacity="0.38" StrokeThickness="1"/>
+                <Path Data="M0,331 C125,359.0 159,168.8 286,166.7 S442,301.0 524,264.6" Stroke="{DynamicResource TraceMint}" Opacity="0.35" StrokeThickness="1"/>
+                <Path Data="M0,341 C125,373.0 159,171.2 286,168.8 S442,314.0 524,272.4" Stroke="{DynamicResource TraceMint}" Opacity="0.32" StrokeThickness="1"/>
+                <Path Data="M0,351 C125,387.0 159,173.6 286,170.9 S442,327.0 524,280.2" Stroke="{DynamicResource TraceMint}" Opacity="0.29" StrokeThickness="1"/>
+                <Path Data="M0,361 C125,401.0 159,176.0 286,173.0 S442,340.0 524,288.0" Stroke="{DynamicResource TraceMint}" Opacity="0.26" StrokeThickness="1"/>
+                <Path Data="M0,371 C125,415.0 159,178.4 286,175.1 S442,353.0 524,295.8" Stroke="{DynamicResource TraceMint}" Opacity="0.23" StrokeThickness="1"/>
+                <Path Data="M0,381 C125,429.0 159,180.8 286,177.2 S442,366.0 524,303.6" Stroke="{DynamicResource TraceMint}" Opacity="0.20" StrokeThickness="1"/>
+                <Ellipse Canvas.Left="102" Canvas.Top="-32" Width="368" Height="368" Stroke="{DynamicResource TraceMint}" StrokeThickness="1" Opacity="0.22"/>
+                <Ellipse Canvas.Left="158" Canvas.Top="24" Width="256" Height="256" Stroke="{DynamicResource TraceMint}" StrokeThickness="1" Opacity="0.33"/>
+                <Ellipse Canvas.Left="205" Canvas.Top="71" Width="162" Height="162" Stroke="{DynamicResource TraceMint}" StrokeThickness="1" Opacity="0.5"/>
+                <Ellipse Canvas.Left="234" Canvas.Top="100" Width="104" Height="104" Stroke="{DynamicResource TraceMint}" StrokeThickness="1" Opacity="0.7"/>
+                <Ellipse Canvas.Left="258" Canvas.Top="124" Width="56" Height="56" Stroke="{DynamicResource TraceLight}" StrokeThickness="4" Fill="{DynamicResource TraceDeep}"/>
+                <Ellipse Canvas.Left="274" Canvas.Top="140" Width="24" Height="24" Fill="{DynamicResource TraceMint}"/>
+                <Ellipse Canvas.Left="167" Canvas.Top="194" Width="9" Height="9" Fill="{DynamicResource TraceLight}"/>
+                <Ellipse Canvas.Left="403" Canvas.Top="94" Width="7" Height="7" Fill="{DynamicResource TraceMint}"/>
+              </Canvas>
+            </Viewbox>
+            <StackPanel Name="WelcomeCopy" VerticalAlignment="Center" Spacing="14" Margin="38,36,14,36">
+              <TextBlock Classes="eyebrow" Text="{Binding Text[NoAnalysis]}" Foreground="{DynamicResource TraceMint}" IsVisible="{Binding IsNoAnalysis}"/>
+              <TextBlock Name="WelcomeHeading" Text="{Binding Text[WelcomeTitle]}" Foreground="{DynamicResource TraceLight}" FontSize="38" LetterSpacing="-0.8" FontWeight="SemiBold" AutomationProperties.HeadingLevel="1" IsVisible="{Binding IsNoAnalysis}"/>
+              <TextBlock Text="{Binding Text[WelcomeIntro]}" Foreground="{DynamicResource TraceSubtle}" FontSize="17" LineHeight="25" MaxWidth="490" HorizontalAlignment="Left" IsVisible="{Binding IsNoAnalysis}"/>
+              <Button Name="StartAroundFlow" Classes="primary-action welcome-action" Click="AnalyzeAround" HorizontalAlignment="Left" AutomationProperties.Name="{Binding Text[FindProblem]}" Padding="20,12" Margin="0,10,0,0">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <Path Data="M14,14 L21,21 M17,10 A7,7 0 1 1 3,10 A7,7 0 1 1 17,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Text[FindProblem]}" VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="level-one" Text="{Binding Text[OtherPaths]}" Margin="0,10,0,0" IsVisible="{Binding IsNoAnalysis}"/>
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" Name="PathColumns" ColumnDefinitions="*,*" ColumnSpacing="16" RowSpacing="12">
+          <Border Name="RecentStartCard" Background="{DynamicResource AppSurface}" CornerRadius="16" Padding="24" BorderBrush="{DynamicResource AppBorder}" BorderThickness="1">
+            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" IsVisible="{Binding IsNoAnalysis}">
+                <Path Data="M12,3 A9,9 0 1 1 12,21 A9,9 0 1 1 12,3 M12,7 L12,12 L16,14" Width="22" Height="22" StrokeThickness="1.7" Stretch="Uniform" Stroke="{DynamicResource AppAccent}"/>
+                <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Text[CheckRecent]}"/>
+              </Grid>
+              <TextBlock Grid.Row="1" Foreground="{DynamicResource AppMuted}" Text="{Binding Text[CheckRecentHelp]}" IsVisible="{Binding IsNoAnalysis}"/>
+              <Button Grid.Row="2" Name="PrimaryAnalyze" Classes="secondary-action" Click="AnalyzeRecent" AutomationProperties.Name="{Binding PrimaryAction}" HorizontalAlignment="Left"><TextBlock Text="{Binding PrimaryAction}"/></Button>
+            </Grid>
+          </Border>
+          <Border Grid.Column="1" Name="ImportStartCard" Background="{DynamicResource AppSurface}" CornerRadius="16" Padding="24" BorderBrush="{DynamicResource AppBorder}" BorderThickness="1">
+            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" IsVisible="{Binding IsNoAnalysis}">
+                <Path Data="M2,6 L9,6 L11,8 L22,8 L22,20 L2,20 Z M12,10 L12,17 M9,14 L12,17 L15,14" Width="23" Height="21" StrokeThickness="1.7" Stretch="Uniform" Stroke="{DynamicResource AppAccent}"/>
+                <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Text[AnalyzeFiles]}"/>
+              </Grid>
+              <TextBlock Grid.Row="1" Foreground="{DynamicResource AppMuted}" Text="{Binding Text[SupportedFormats]}" IsVisible="{Binding IsNoAnalysis}"/>
+              <Button Grid.Row="2" Name="StartFilesFlow" Classes="secondary-action" Click="AnalyzeFiles" AutomationProperties.Name="{Binding Text[AnalyzeFiles]}" HorizontalAlignment="Left"><TextBlock Text="{Binding Text[Browse]}"/></Button>
+            </Grid>
+          </Border>
+        </Grid>
+        <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="4,4" IsVisible="{Binding IsNoAnalysis}">
+          <Path VerticalAlignment="Top" Data="M4,5 L12,2 L20,5 L20,12 Q20,18 12,22 Q4,18 4,12 Z M8,12 L11,15 L16,9" Stroke="{DynamicResource AppMuted}" Width="16" Height="19" Stretch="Uniform" StrokeThickness="1.5"/>
+          <TextBlock Grid.Column="1" Classes="metadata" Text="{Binding Text[PrivacyStatement]}"/>
+        </Grid>
+      </Grid>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

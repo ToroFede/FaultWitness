@@ -26,10 +26,11 @@ internal static class CommandFeedback
             foreach (var name in new[] { "PeriodSelector", "FromDate", "ToDate", "AroundDate", "AroundTime", "AroundWindow" })
                 AutomationProperties.SetHelpText(view.FindControl<Control>(name)!, validation);
             cancel.IsVisible = visible && source.IsBusy;
+            view.FindControl<TextBlock>("ReadingNotice")!.IsVisible = cancel.IsVisible;
             AutomationProperties.SetName(cancel, source.Text.Get("Cancel"));
             ((TextBlock)cancel.Content!).Text = source.Text.Get("Cancel");
             var progress = view.FindControl<ProgressBar>("AnalyzeLocalProgress")!;
-            progress.IsVisible = visible && source.IsBusy && !source.Settings.ReduceMotion;
+            progress.IsVisible = visible && source.IsBusy && !source.MotionReduced;
             AutomationProperties.SetName(progress, source.Text.Get("AnalysisInProgress"));
         }
     }

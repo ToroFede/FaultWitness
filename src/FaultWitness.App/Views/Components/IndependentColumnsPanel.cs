@@ -13,8 +13,10 @@ public sealed class IndependentColumnsPanel : Panel
     public static readonly StyledProperty<double> RowSpacingProperty = AvaloniaProperty.Register<IndependentColumnsPanel, double>(
         nameof(RowSpacing), 0, validate: value => double.IsFinite(value) && value >= 0);
 
-    static IndependentColumnsPanel() => AffectsMeasure<IndependentColumnsPanel>(ColumnsProperty, ColumnSpacingProperty, RowSpacingProperty);
+    public static readonly StyledProperty<bool> UseAttachedColumnProperty = AvaloniaProperty.Register<IndependentColumnsPanel, bool>(nameof(UseAttachedColumn));
+    static IndependentColumnsPanel() => AffectsMeasure<IndependentColumnsPanel>(ColumnsProperty, ColumnSpacingProperty, RowSpacingProperty, UseAttachedColumnProperty);
 
+    public bool UseAttachedColumn { get => GetValue(UseAttachedColumnProperty); set => SetValue(UseAttachedColumnProperty, value); }
     public int Columns { get => GetValue(ColumnsProperty); set => SetValue(ColumnsProperty, value); }
     public double ColumnSpacing { get => GetValue(ColumnSpacingProperty); set => SetValue(ColumnSpacingProperty, value); }
     public double RowSpacing { get => GetValue(RowSpacingProperty); set => SetValue(RowSpacingProperty, value); }
@@ -35,7 +37,7 @@ public sealed class IndependentColumnsPanel : Panel
             var child = Children[i];
             child.Measure(new Size(width, double.PositiveInfinity));
             if (!child.IsVisible) continue;
-            var column = i % columns;
+            var column = UseAttachedColumn ? Math.Clamp(Grid.GetColumn(child), 0, columns - 1) : i % columns;
             heights[column] += (counts[column]++ > 0 ? RowSpacing : 0) + child.DesiredSize.Height;
             desiredWidth = Math.Max(desiredWidth, child.DesiredSize.Width);
         }
@@ -53,7 +55,7 @@ public sealed class IndependentColumnsPanel : Panel
         {
             var child = Children[i];
             if (!child.IsVisible) continue;
-            var column = i % columns;
+            var column = UseAttachedColumn ? Math.Clamp(Grid.GetColumn(child), 0, columns - 1) : i % columns;
             child.Arrange(new Rect(column * (width + spacing), offsets[column], width, child.DesiredSize.Height));
             offsets[column] += child.DesiredSize.Height + RowSpacing;
         }

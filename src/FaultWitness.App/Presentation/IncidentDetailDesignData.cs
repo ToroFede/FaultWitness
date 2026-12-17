@@ -15,7 +15,7 @@ public static class IncidentDetailDesignData
             var record = new NormalizedEvent(Guid.Parse("11111111-1111-1111-1111-111111111111"), SourceType.EventLog,
                 "Windows", time, "System", "Microsoft-Windows-Kernel-Power", 41, 0, IncidentSeverity.High,
                 null, null, null, null, new Dictionary<string, string> { ["BugcheckCode"] = "0" }, "synthetic:41");
-            var finding = new Finding("power.unclean_shutdown", "0.9.1", FindingDisposition.Significant, EvidenceStrength.Moderate,
+            var finding = new Finding("power.unclean_shutdown", FaultWitness.Rules.RuleCatalog.DatabaseVersion, FindingDisposition.Significant, EvidenceStrength.Moderate,
                 "rule.power.unclean_shutdown.observed", "rule.power.unclean_shutdown.interpretation", "rule.power.unclean_shutdown.not_established",
                 [], ["action.Power.investigate"], []);
             var incident = new Incident(Guid.Parse("22222222-2222-2222-2222-222222222222"), time, time, IncidentCategory.Power,

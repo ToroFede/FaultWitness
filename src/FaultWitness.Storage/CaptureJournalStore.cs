@@ -14,12 +14,13 @@ public sealed class CaptureJournalStore(string databasePath) : ICaptureJournal
         var full = Path.GetFullPath(path);
         var parent = Path.GetDirectoryName(full);
         if (!string.IsNullOrEmpty(parent)) Directory.CreateDirectory(parent);
-        return new SqliteConnectionStringBuilder { DataSource = full, Mode = SqliteOpenMode.ReadWriteCreate }.ToString();
+        return new SqliteConnectionStringBuilder { DataSource = full, Mode = SqliteOpenMode.ReadWriteCreate, Pooling = false }.ToString();
     }
 
-    internal static async Task EnsureSchemaAsync(SqliteConnection connection, CancellationToken token)
+    internal static async Task CreateTableAsync(SqliteConnection connection, SqliteTransaction transaction, CancellationToken token)
     {
         await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
             CREATE TABLE IF NOT EXISTS crash_capture_actions (
               action_id TEXT PRIMARY KEY,
@@ -56,15 +57,6 @@ public sealed class CaptureJournalStore(string databasePath) : ICaptureJournal
             CREATE INDEX IF NOT EXISTS ix_crash_capture_actions_updated ON crash_capture_actions(updated_utc DESC);
             """;
         await command.ExecuteNonQueryAsync(token).ConfigureAwait(false);
-        await using var version = connection.CreateCommand();
-        version.CommandText = "PRAGMA user_version;";
-        var current = Convert.ToInt32(await version.ExecuteScalarAsync(token).ConfigureAwait(false), CultureInfo.InvariantCulture);
-        if (current < 3)
-        {
-            await using var upgrade = connection.CreateCommand();
-            upgrade.CommandText = "PRAGMA user_version = 3;";
-            await upgrade.ExecuteNonQueryAsync(token).ConfigureAwait(false);
-        }
     }
 
     public async Task SaveAsync(CaptureJournalEntry entry, CancellationToken token)
@@ -72,7 +64,7 @@ public sealed class CaptureJournalStore(string databasePath) : ICaptureJournal
         Validate(entry);
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(token).ConfigureAwait(false);
-        await EnsureSchemaAsync(connection, token).ConfigureAwait(false);
+        await DatabaseSchema.EnsureAsync(connection, DateTimeOffset.UtcNow, token).ConfigureAwait(false);
         await using var tx = (SqliteTransaction)await connection.BeginTransactionAsync(token).ConfigureAwait(false);
         await using var command = connection.CreateCommand();
         command.Transaction = tx;
@@ -107,7 +99,7 @@ public sealed class CaptureJournalStore(string databasePath) : ICaptureJournal
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(token).ConfigureAwait(false);
-        await EnsureSchemaAsync(connection, token).ConfigureAwait(false);
+        await DatabaseSchema.EnsureAsync(connection, DateTimeOffset.UtcNow, token).ConfigureAwait(false);
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT * FROM crash_capture_actions ORDER BY CASE WHEN result=$pending OR rollback_available<>0 THEN 0 ELSE 1 END, updated_utc DESC";
         command.Parameters.AddWithValue("$pending", (int)CaptureResultCode.Pending);

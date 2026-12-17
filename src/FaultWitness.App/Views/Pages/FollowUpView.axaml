@@ -1,0 +1,205 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components"
+             x:Class="FaultWitness.App.Views.Pages.FollowUpView" x:DataType="p:FollowUpPresentation" Classes="redesigned">
+  <UserControl.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Button"><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="TextBlock.count"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="22"/></Style>
+    <Style Selector="Border.score"><Setter Property="Background" Value="{DynamicResource AppSurface}"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="12,8"/></Style>
+    <Style Selector="TextBlock.caution"><Setter Property="Foreground" Value="{DynamicResource AppAttention}"/></Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" RowSpacing="12">
+      <WrapPanel>
+        <Button Name="CaseBack" Click="Back" Classes="subtle-action" Content="{Binding Text[Back]}" Margin="0,0,12,0"/>
+        <TextBlock Classes="level-one" Text="{Binding Text[TrackTitle]}" VerticalAlignment="Center"/>
+      </WrapPanel>
+    <ScrollViewer Name="CaseScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="12">
+      <TextBlock Name="CaseNotice" Classes="caution" AutomationProperties.LiveSetting="Polite" IsVisible="False"/>
+      <c:IndependentColumnsPanel Name="TrialColumns" SizeChanged="Resize" Columns="2" UseAttachedColumn="True" RowSpacing="12" ColumnSpacing="14">
+        <c:SurfaceCard Classes="hero-card compact-card">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Classes="eyebrow" Text="{Binding Text[LocalSystem]}"/>
+                <TextBlock Classes="page-title" Name="CaseName"/>
+              </StackPanel>
+              <c:TracePoint Grid.Column="1" Classes="signature"/>
+            </Grid>
+            <TextBlock Name="CaseOrigin" Classes="metadata"/>
+            <StackPanel Name="Offer" Spacing="12">
+              <TextBlock Classes="level-one" Text="{Binding Text[CheckQuestion]}"/>
+              <TextBlock Text="{Binding Text[CheckHistory]}"/>
+              <Button Name="WatchCase" Classes="primary-action" Click="Begin" Content="{Binding Text[CheckAlready]}"/>
+              <TextBlock Classes="metadata" Text="{Binding Text[CheckFromNow]}"/>
+            </StackPanel>
+            <StackPanel Name="Assessment" Spacing="10" IsVisible="False">
+              <Border Classes="interpretation-marker" BorderThickness="3,0,0,0" Padding="12,3">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="level-one" Name="CaseStatus" AutomationProperties.LiveSetting="Polite"/>
+                  <TextBlock Name="CaseReason"/>
+                  <TextBlock Name="Exposure" Classes="metadata"/>
+                  <TextBlock Name="ReportLine" Text="{Binding LatestReport}" Classes="metadata"/>
+                  <TextBlock Name="CoverageGap" Text="{Binding Text[TrialCoverageGap]}"/>
+                </StackPanel>
+              </Border>
+              <Button Name="JumpToTrial" Classes="primary-action" Click="PrepareTrial" Content="{Binding Text[TrackNewTrial]}"/>
+              <Border IsVisible="{Binding HasSignalSummary}" Classes="score">
+                <StackPanel Spacing="6">
+                  <StackPanel IsVisible="{Binding HasDisplay}" Spacing="6">
+                    <TextBlock Classes="row-title" Text="{Binding Text[TrialDisplay]}"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                      <StackPanel>
+                        <TextBlock Classes="metadata" Text="{Binding Text[SignalFailed]}"/>
+                        <TextBlock Name="SignalFailures" Classes="count" Text="{Binding Failed}"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Classes="metadata" Text="{Binding Text[SignalRegular]}"/>
+                        <TextBlock Name="SignalRegular" Classes="count" Text="{Binding Regular}"/>
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                  <TextBlock Name="SignalEvidence" Text="{Binding SignalSummary}"/>
+                </StackPanel>
+              </Border>
+              <StackPanel Name="CheckLocal" Spacing="6">
+                <Button Name="Investigate" Classes="secondary-action" Click="CheckRecords" Content="{Binding Text[CheckRead]}"/>
+                <Border Name="ConsentPanel" Classes="score" IsVisible="False">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="row-title" Text="{Binding Text[CheckWindow]}"/>
+                    <ComboBox Name="TrialWindow" AutomationProperties.Name="{Binding Text[CheckWindow]}">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Name="ReadScope"/>
+                    <WrapPanel>
+                      <Button Name="AllowRead" Classes="primary-action" Click="AllowReading" Content="{Binding Text[CheckAllow]}" Margin="0,0,10,6"/>
+                      <Button Name="CancelRead" Classes="subtle-action" Click="CancelReading" Content="{Binding Text[Cancel]}"/>
+                    </WrapPanel>
+                  </StackPanel>
+                </Border>
+                <TextBlock Name="ReadDetails" Classes="metadata" IsVisible="False"/>
+                <TextBlock Name="ReadFeedback" Classes="metadata" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+              <TextBlock Name="Boundary" Classes="metadata"/>
+              <TextBlock Name="RateTitle" Text="{Binding Text[TrackRate]}" Classes="row-title"/>
+              <Grid Name="Rates" ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Border Name="Baseline" Classes="score">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="metadata" Text="{Binding Text[TrackBefore]}"/>
+                    <TextBlock Name="BeforeCount" Classes="count"/>
+                  </StackPanel>
+                </Border>
+                <Border Name="CurrentScore" Grid.Column="1" Classes="score">
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="metadata" Name="PeriodLabel"/>
+                    <TextBlock Name="AfterCount" Classes="count"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </StackPanel>
+            <TextBlock Name="Privacy" Classes="metadata"/>
+          </StackPanel>
+        </c:SurfaceCard>
+        <c:SurfaceCard Name="PlanCard" Grid.Column="1" IsVisible="False">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="level-one" Text="{Binding Text[CheckPlan]}"/>
+            <TextBlock Text="{Binding Text[CheckFirst]}"/>
+            <TextBlock Text="{Binding Text[CheckThen]}"/>
+            <Button Name="BeginCase" Classes="secondary-action" Click="Begin" Content="{Binding Text[CheckStartBefore]}"/>
+          </StackPanel>
+        </c:SurfaceCard>
+        <c:SurfaceCard Name="ActionsCard" Grid.Column="1" IsVisible="False">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="level-one" Name="ActionTitle" Text="{Binding Text[TrackNewTrial]}"/>
+            <StackPanel Name="TrialOptions" Spacing="10">
+              <TextBlock Classes="eyebrow" Text="{Binding Text[TrackActivity]}"/>
+              <ComboBox Name="Scenario" AutomationProperties.Name="{Binding Text[TrackActivity]}"/>
+              <TextBlock Text="{Binding RepeatAdvice}"/>
+              <TextBlock Name="PlanAdvice" IsVisible="False" Text="{Binding Text[CheckThen]}"/>
+              <TextBlock Classes="metadata" Text="{Binding Text[TrackManualHelp]}"/>
+              <Button Name="StartGuided" Classes="primary-action" Click="StartGuidedTrial" Content="{Binding StartAction}"/>
+              <Expander Name="ObserveConsent" Classes="semantic-disclosure" Header="{Binding Text[TrackObserve]}">
+                <StackPanel Spacing="10">
+                  <TextBlock Name="ObservationTerms"/>
+                  <Button Name="ObserveNext" Classes="secondary-action" Click="StartObservation" Content="{Binding Text[TrackStart]}"/>
+                </StackPanel>
+              </Expander>
+            </StackPanel>
+            <StackPanel Name="ActiveTrial" IsVisible="False" Spacing="12">
+              <TextBlock Name="TrialStatus" Classes="row-title" AutomationProperties.LiveSetting="Polite"/>
+              <TextBlock Name="Elapsed" Classes="count"/>
+              <Button Name="EndGuided" Classes="primary-action" Click="Finish" Content="{Binding Text[TrackFinish]}"/>
+              <Button Name="StopTrial" Classes="secondary-action" Click="Stop" Content="{Binding Text[Cancel]}"/>
+            </StackPanel>
+            <StackPanel Name="TrialReceipt" IsVisible="False" Spacing="10">
+              <TextBlock Name="TrialTiming" Classes="metadata"/>
+              <TextBlock Name="TrialObserved" Classes="row-title"/>
+              <TextBlock Text="{Binding Text[TrackOutcome]}"/>
+              <ComboBox Name="Outcome" AutomationProperties.Name="{Binding Text[TrackOutcome]}"/>
+              <WrapPanel>
+                <Button Name="CommitTrial" Classes="primary-action" Click="SaveTrial" Content="{Binding Text[TrackSave]}" Margin="0,0,10,0"/>
+                <Button Name="CancelTrial" Classes="subtle-action" Click="Stop" Content="{Binding Text[Cancel]}"/>
+              </WrapPanel>
+            </StackPanel>
+          </StackPanel>
+        </c:SurfaceCard>
+        <c:SurfaceCard Name="Controls" Grid.Column="1" IsVisible="False">
+          <StackPanel Spacing="10">
+            <Expander Name="ChangeDetails" Classes="semantic-disclosure" Header="{Binding Text[TrackMark]}">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Text[TrialChangeHelp]}"/>
+                <ComboBox Name="ChangeKind" AutomationProperties.Name="{Binding Text[TrackMark]}"/>
+                <CheckBox Name="Several"><TextBlock Text="{Binding Text[TrackMultiple]}"/></CheckBox>
+                <Button Name="SaveChange" Classes="secondary-action" Click="MarkChange" Content="{Binding Text[TrackMark]}"/>
+              </StackPanel>
+            </Expander>
+            <Expander Name="RecallDetails" Classes="semantic-disclosure" Header="{Binding Text[TrackRecall]}">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Text[TrackReported]}" Classes="eyebrow"/>
+                <ComboBox Name="Recollection" AutomationProperties.Name="{Binding Text[TrackRecall]}"/>
+                <Button Name="SaveNote" Click="SaveNoteClick" Content="{Binding Text[TrackSave]}"/>
+              </StackPanel>
+            </Expander>
+            <Border Height="1" Background="{DynamicResource AppBorder}" Margin="0,6" IsVisible="{Binding #Removal.IsVisible}"/>
+            <Expander Name="Removal" Classes="semantic-disclosure" Header="{Binding Text[TrackRemove]}">
+              <StackPanel Spacing="10">
+                <TextBlock Text="{Binding Text[TrackDelete]}"/>
+                <Button Name="Forget" Classes="secondary-action" Click="Remove" Content="{Binding Text[TrackRemove]}"/>
+              </StackPanel>
+            </Expander>
+          </StackPanel>
+        </c:SurfaceCard>
+        <c:SurfaceCard Name="LogCard" IsVisible="False">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="level-one" Text="{Binding Text[TrackReview]}"/>
+            <TextBlock Name="Declaration" Classes="metadata"/>
+            <ItemsControl Name="LatestEntries" ItemsSource="{Binding Entries}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:TrialRow">
+                  <Border Padding="0,9" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource AppBorder}">
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{Binding Title}" Classes="row-title"/>
+                      <TextBlock Text="{Binding Timing}" Classes="metadata"/>
+                      <TextBlock Text="{Binding Receipt}"/>
+                      <TextBlock Text="{Binding Source}" Classes="metadata"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <WrapPanel Name="Paging">
+              <Button Name="Newer" Classes="subtle-action" Click="Previous" Content="←" AutomationProperties.Name="{Binding Text[TrackNewer]}"/>
+              <TextBlock Name="Position" VerticalAlignment="Center"/>
+              <Button Name="Older" Classes="subtle-action" Click="Next" Content="→" AutomationProperties.Name="{Binding Text[TrackOlder]}"/>
+            </WrapPanel>
+            <TextBlock Name="ModuleLimit" Text="{Binding Text[TrackNoRead]}" Classes="metadata"/>
+          </StackPanel>
+        </c:SurfaceCard>
+      </c:IndependentColumnsPanel>
+    </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

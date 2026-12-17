@@ -23,7 +23,7 @@ public sealed class LocalizationTests
         return xml.Root!.Elements("data").ToDictionary(item => item.Attribute("name")!.Value, item => item.Element("value")!.Value);
     }
     // These short nouns and formatting-only templates can legitimately match their English resource value.
-    private static readonly string[] IdenticalAllowed = ["AppTitle", "StrengthModerate", "General", "Incidents", "Date", "Format", "System", "Import", "SourceTypeInventory",
+    private static readonly string[] IdenticalAllowed = ["AppTitle", "Maintenance", "StrengthModerate", "General", "Incidents", "Date", "Format", "System", "Import", "SourceTypeInventory",
         "ChangeSubsystemAudio", "ChangeSubsystemSystem", "ChangeSource", "BackgroundEntriesCount"];
     [Theory]
     [InlineData("en")][InlineData("it")][InlineData("es")][InlineData("fr")]

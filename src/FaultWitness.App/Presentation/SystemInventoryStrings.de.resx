@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="InventoryPrograms" xml:space="preserve"><value>Programme</value></data>
+  <data name="InventoryAllCategories" xml:space="preserve"><value>Alle Kategorien</value></data>
+  <data name="InventoryNotRead" xml:space="preserve"><value>Lokales Inventar lesen, um Hardware und Konfiguration anzuzeigen.</value></data>
+  <data name="InventorySearchHint" xml:space="preserve"><value>Eintrag, Wert oder Quelle suchen</value></data>
+  <data name="InventoryProgramSearchHint" xml:space="preserve"><value>Name, Herausgeber oder Status suchen</value></data>
+  <data name="InventoryProgramsUnavailable" xml:space="preserve"><value>Die aktuelle Quelle liefert kein Programminventar.</value></data>
+  <data name="InventoryNoMatch" xml:space="preserve"><value>Keine Einträge entsprechen der Suche.</value></data>
+  <data name="InventoryNothingReported" xml:space="preserve"><value>Die Quelle hat keine Einträge geliefert.</value></data>
+  <data name="InventoryPartial" xml:space="preserve"><value>Unvollständige Ergebnisse.</value></data>
+  <data name="InventoryResults" xml:space="preserve"><value>{0:N0}–{1:N0} von {2:N0}</value></data>
+  <data name="InventoryPreviousPage" xml:space="preserve"><value>Zurück</value></data>
+  <data name="InventoryNextPage" xml:space="preserve"><value>Weiter</value></data>
+  <data name="InventorySource" xml:space="preserve"><value>Quelle</value></data>
+  <data name="InventorySourceStatus" xml:space="preserve"><value>Quellenstatus</value></data>
+  <data name="InventoryGroupMemoryModules" xml:space="preserve"><value>Speichermodule</value></data>
+  <data name="InventoryGroupDisplays" xml:space="preserve"><value>Bildschirme</value></data>
+  <data name="InventoryGroupPower" xml:space="preserve"><value>Energie</value></data>
+  <data name="InventoryGroupGaming" xml:space="preserve"><value>Spieleinstellungen</value></data>
+  <data name="InventoryGroupSecurity" xml:space="preserve"><value>Sicherheitskonfiguration</value></data>
+  <data name="InventoryGroupUpdates" xml:space="preserve"><value>Installierte Windows-Updates</value></data>
+  <data name="InventoryGroupApplications" xml:space="preserve"><value>Installierte Anwendungen</value></data>
+  <data name="InventoryGroupServices" xml:space="preserve"><value>Dienste</value></data>
+  <data name="InventoryGroupStartup" xml:space="preserve"><value>Autostarteinträge</value></data>
+  <data name="InventoryMemorySlot" xml:space="preserve"><value>Steckplatz</value></data>
+  <data name="InventoryMemoryManufacturer" xml:space="preserve"><value>Hersteller</value></data>
+  <data name="InventoryMemoryPart" xml:space="preserve"><value>Teilenummer</value></data>
+  <data name="InventoryMemoryConfiguredSpeed" xml:space="preserve"><value>Konfigurierte Geschwindigkeit (MHz)</value></data>
+  <data name="InventoryMemoryType" xml:space="preserve"><value>Speichertyp</value></data>
+  <data name="InventoryDisplayNumber" xml:space="preserve"><value>Bildschirmnummer</value></data>
+  <data name="InventoryDisplayHeading" xml:space="preserve"><value>Bildschirm {0}</value></data>
+  <data name="InventoryDisplayName" xml:space="preserve"><value>Modell</value></data>
+  <data name="InventoryDisplayDesktopMode" xml:space="preserve"><value>Desktopauflösung</value></data>
+  <data name="InventoryDisplaySignalMode" xml:space="preserve"><value>Aktive Signalauflösung</value></data>
+  <data name="InventoryDisplaySignalRefresh" xml:space="preserve"><value>Signalwiederholrate</value></data>
+  <data name="InventoryDisplayDesktopRefresh" xml:space="preserve"><value>Desktop-Bildwiederholrate</value></data>
+  <data name="InventoryDisplayDrr" xml:space="preserve"><value>Dynamische Aktualisierungsrate (DRR)</value></data>
+  <data name="InventoryDisplayHdrSupported" xml:space="preserve"><value>HDR-Unterstützung</value></data>
+  <data name="InventoryDisplayHdrActive" xml:space="preserve"><value>HDR-Ausgabe</value></data>
+  <data name="InventoryDisplayVrr" xml:space="preserve"><value>Variable Aktualisierungsrate (VRR)</value></data>
+  <data name="InventoryDisplaySupportedModes" xml:space="preserve"><value>Von Windows angebotene Modi</value></data>
+  <data name="InventoryActivePowerPlan" xml:space="preserve"><value>Aktiver Energiesparplan</value></data>
+  <data name="InventoryGameModePreference" xml:space="preserve"><value>Gespeicherte Spielmodus-Einstellung</value></data>
+  <data name="InventoryGameCapturePreference" xml:space="preserve"><value>Gespeicherte Spielaufnahme-Einstellung</value></data>
+  <data name="InventoryGameDvrPolicy" xml:space="preserve"><value>Game-DVR-Richtlinie</value></data>
+  <data name="InventoryVbs" xml:space="preserve"><value>Virtualisierungsbasierte Sicherheit</value></data>
+  <data name="InventoryCredentialGuard" xml:space="preserve"><value>Credential Guard</value></data>
+  <data name="InventoryMemoryIntegrity" xml:space="preserve"><value>Speicherintegrität</value></data>
+  <data name="InventoryDefenderAntivirus" xml:space="preserve"><value>Microsoft Defender Antivirus</value></data>
+  <data name="InventoryDefenderRealTime" xml:space="preserve"><value>Defender-Echtzeitschutz</value></data>
+  <data name="InventorySecureBoot" xml:space="preserve"><value>Sicherer Start</value></data>
+  <data name="InventoryUpdateIdentifier" xml:space="preserve"><value>Update</value></data>
+  <data name="InventoryUpdateDescription" xml:space="preserve"><value>Beschreibung</value></data>
+  <data name="InventoryUpdateInstalledOn" xml:space="preserve"><value>Von Windows gemeldetes Installationsdatum</value></data>
+  <data name="InventoryServiceName" xml:space="preserve"><value>Dienstname</value></data>
+  <data name="InventoryServiceDisplayName" xml:space="preserve"><value>Anzeigename</value></data>
+  <data name="InventoryServiceState" xml:space="preserve"><value>Aktueller Status</value></data>
+  <data name="InventoryServiceStartMode" xml:space="preserve"><value>Starttyp</value></data>
+  <data name="InventoryApplicationName" xml:space="preserve"><value>Anwendung</value></data>
+  <data name="InventoryApplicationPublisher" xml:space="preserve"><value>Herausgeber</value></data>
+  <data name="InventoryApplicationVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="InventoryScope" xml:space="preserve"><value>Geltungsbereich</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Aktueller Benutzer</value></data>
+  <data name="InventoryAllUsers" xml:space="preserve"><value>Alle Benutzer</value></data>
+  <data name="InventoryStartupName" xml:space="preserve"><value>Autostarteintrag</value></data>
+  <data name="InventoryStartupKind" xml:space="preserve"><value>Registrierung</value></data>
+  <data name="InventoryStartupRun" xml:space="preserve"><value>Bei Anmeldung (Run)</value></data>
+  <data name="InventoryStartupRunOnce" xml:space="preserve"><value>Einmalige Registrierung (RunOnce)</value></data>
+  <data name="InventoryStartupFolder" xml:space="preserve"><value>Autostartordner</value></data>
+  <data name="InventoryEnabled" xml:space="preserve"><value>Aktiviert</value></data>
+  <data name="InventoryDisabled" xml:space="preserve"><value>Deaktiviert</value></data>
+  <data name="InventoryEnabledNotRunning" xml:space="preserve"><value>Aktiviert, inaktiv</value></data>
+  <data name="InventoryRunning" xml:space="preserve"><value>Wird ausgeführt</value></data>
+  <data name="InventoryNotRunning" xml:space="preserve"><value>Wird nicht ausgeführt</value></data>
+  <data name="InventoryPaused" xml:space="preserve"><value>Angehalten</value></data>
+  <data name="InventoryPending" xml:space="preserve"><value>Statuswechsel läuft</value></data>
+  <data name="InventoryAutomatic" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="InventoryManual" xml:space="preserve"><value>Manuell</value></data>
+  <data name="InventoryAtBoot" xml:space="preserve"><value>Beim Systemstart</value></data>
+  <data name="InventoryBlocked" xml:space="preserve"><value>Gesperrt</value></data>
+  <data name="InventoryAllowed" xml:space="preserve"><value>Zulässig</value></data>
+  <data name="InventoryMemoryNote" xml:space="preserve"><value>Die Firmware meldet diese Moduleigenschaften. Angaben zu XMP- und EXPO-Profilen sind nicht verfügbar.</value></data>
+  <data name="InventoryDisplaysNote" xml:space="preserve"><value>Nur aktive Desktopausgänge. Windows kann bei duplizierten Anzeigen Modi ausblenden. VRR je Bildschirm ist nicht verfügbar.</value></data>
+  <data name="InventoryPowerNote" xml:space="preserve"><value>Windows meldet den zum Zeitpunkt der Erfassung aktiven Energiesparplan.</value></data>
+  <data name="InventoryGamingNote" xml:space="preserve"><value>Gespeicherte Einstellungen und Richtlinien zeigen die Konfiguration. Die Verfügbarkeit hängt von der Windows-Version ab.</value></data>
+  <data name="InventorySecurityNote" xml:space="preserve"><value>Ausgewählte von Windows gemeldete Funktionen. Defender meldet seinen eigenen Status.</value></data>
+  <data name="InventoryDriversNote" xml:space="preserve"><value>Signierte Treiberdatensätze für Anzeige, Medien und Speicher. Die Datumsangaben beziehen sich auf die Pakete.</value></data>
+  <data name="InventoryUpdatesNote" xml:space="preserve"><value>Von Windows-CBS gemeldete Updates. Die Quelle deckt nur einen Teil des Updateverlaufs ab.</value></data>
+  <data name="InventoryApplicationsNote" xml:space="preserve"><value>Zur Deinstallation registrierte Desktopanwendungen. Portable Apps und Store-Pakete können fehlen.</value></data>
+  <data name="InventoryServicesNote" xml:space="preserve"><value>Aktueller Status und konfigurierter Starttyp werden getrennt angezeigt.</value></data>
+  <data name="InventoryStartupNote" xml:space="preserve"><value>Registrierungen in Run, RunOnce und lokalen Autostartordnern. Windows kann den Start verzögern oder verhindern.</value></data>
+  <data name="InventorySystemOverview" xml:space="preserve"><value>Erfasste Hardware und Konfiguration dieses Computers.</value></data>
+  <data name="InventoryProgramsOverview" xml:space="preserve"><value>Installierte Desktop-Anwendungen, Dienste und Autostarteinträge.</value></data>
+  <data name="InventoryShowSources" xml:space="preserve"><value>Datenquellen anzeigen</value></data>
+  <data name="InventoryObservedMinimum" xml:space="preserve"><value>Mindestens {0:N0}</value></data>
+  <data name="InventoryDetected" xml:space="preserve"><value>Erkannt: {0}</value></data>
+  <data name="InventoryCollected" xml:space="preserve"><value>Erfassung abgeschlossen</value></data>
+  <data name="InventoryUndetected" xml:space="preserve"><value>Nicht erkannt</value></data>
+  <data name="InventoryNotApplicable" xml:space="preserve"><value>Nicht zutreffend</value></data>
+  <data name="InventoryReadLocal" xml:space="preserve"><value>Systeminformationen lesen</value></data>
+  <data name="InventoryGroupStorage" xml:space="preserve"><value>Physische Laufwerke</value></data>
+  <data name="InventoryDisplayRole" xml:space="preserve"><value>Bildschirmrolle</value></data>
+  <data name="InventoryDisplayPrimary" xml:space="preserve"><value>Hauptbildschirm</value></data>
+  <data name="InventoryDisplaySecondary" xml:space="preserve"><value>Nebenbildschirm</value></data>
+  <data name="InventoryDisplayPosition" xml:space="preserve"><value>Desktopposition (px)</value></data>
+</root>

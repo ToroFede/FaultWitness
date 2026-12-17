@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Resources;
 
@@ -6,6 +8,15 @@ namespace FaultWitness.Localization;
 public sealed class LocalizationService
 {
     private static readonly ResourceManager Resources = new("FaultWitness.Localization.Strings", typeof(LocalizationService).Assembly);
+    private static readonly ConcurrentDictionary<string, HashSet<string>> Labels = new(StringComparer.Ordinal);
+
+    // Assessment text can also contain citations and values copied from a report.
+    // Only literal translations of built-in messages may cross a summary boundary.
+    public bool IsResourceValue(string value) => Labels.GetOrAdd(Culture.Name, static name =>
+        Resources.GetResourceSet(CultureInfo.GetCultureInfo(name), true, true)!
+            .Cast<DictionaryEntry>().Select(item => item.Value).OfType<string>()
+            .Where(item => !item.Contains('{')).ToHashSet(StringComparer.Ordinal)).Contains(value);
+
     public CultureInfo Culture { get; private set; } = CultureInfo.GetCultureInfo("en");
     public string Selection { get; private set; } = "system";
     public event EventHandler? Changed;

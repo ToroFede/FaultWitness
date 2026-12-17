@@ -1,18 +1,23 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Components.EvidenceSummary" x:DataType="p:IncidentDetailPresentation">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:e="using:FaultWitness.Export" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Components.EvidenceSummary" x:DataType="p:IncidentDetailPresentation">
   <c:SurfaceCard>
   <StackPanel Spacing="{DynamicResource primitive.space.2}">
     <TextBlock Classes="level-one" Text="{Binding Text[DetailEvidence]}"/>
     <StackPanel Name="EvidencePanel">
       <ItemsControl ItemsSource="{Binding EvidenceGroups}">
         <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="p:EvidenceGroupPresentation">
+          <DataTemplate x:DataType="e:IncidentEvidenceGroupProjection">
             <StackPanel Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiGroupMargin}">
-              <TextBlock Classes="row-title" Text="{Binding Heading}"/>
+              <Border Classes="diagnostic-status inline-status" Classes.information="{Binding IsPositive}" Classes.unknown="{Binding IsUnknown}" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource primitive.space.1}">
+                  <Ellipse Classes="diagnostic-status-dot" Classes.information="{Binding IsPositive}" Classes.unknown="{Binding IsUnknown}"/>
+                  <TextBlock Classes="row-title" Text="{Binding Heading}"/>
+                </StackPanel>
+              </Border>
               <TextBlock Classes="metadata" IsVisible="{Binding HasNoItems}" Text="{Binding EmptyText}"/>
               <ItemsControl ItemsSource="{Binding Items}">
                 <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="p:EvidenceItemPresentation">
-                    <TextBlock Text="{Binding Description}"/>
+                  <DataTemplate x:DataType="e:IncidentEvidenceProjection">
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>

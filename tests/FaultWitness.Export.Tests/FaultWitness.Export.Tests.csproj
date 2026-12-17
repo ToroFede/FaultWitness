@@ -11,6 +11,9 @@
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
   <ItemGroup><ProjectReference Include="..\..\src\FaultWitness.Export\FaultWitness.Export.csproj" /></ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\fixtures\scenarios\application_crash_detail.json" Link="fixtures\application_crash_detail.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
   <ItemGroup>
     <Using Include="Xunit" />

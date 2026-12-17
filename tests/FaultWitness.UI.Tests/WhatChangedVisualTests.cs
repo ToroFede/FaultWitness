@@ -37,7 +37,7 @@ public sealed class WhatChangedVisualTests
             foreach (var theme in new[] { AppTheme.Light, AppTheme.Dark })
             foreach (var (name, item) in scenarios)
             {
-                viewModel.ChangeSettings(viewModel.Settings with { Theme = theme }); viewModel.SetResult(baseResult with { Incidents = [item] }); viewModel.Select(viewModel.AllRows[0]); viewModel.Navigate(AppPage.Detail); window.Width = 1100; window.Height = 800; window.UpdateLayout();
+                viewModel.ChangeSettings(viewModel.Settings with { Theme = theme }); viewModel.SetResult(baseResult with { Incidents = [item] }); viewModel.SetDashboardMode(DashboardMode.Advanced); viewModel.Select(viewModel.AllRows[0]); viewModel.Navigate(AppPage.Detail); window.Width = 1100; window.Height = 800; window.UpdateLayout();
                 var section = window.GetVisualDescendants().OfType<IncidentDetailView>().Single();
                 var changes = section.FindControl<Expander>("WhatChanged")!;
                 changes.IsExpanded = true; changes.BringIntoView(); window.UpdateLayout();

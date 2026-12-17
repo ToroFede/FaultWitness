@@ -41,6 +41,10 @@
   <Style Selector="c|SurfaceCard.compact-card">
     <Setter Property="Padding" Value="{DynamicResource UiCompactCardPadding}"/>
   </Style>
+  <Style Selector="c|MetricCard.summary-metric">
+    <Setter Property="MinHeight" Value="54"/>
+    <Setter Property="Padding" Value="12,8"/>
+  </Style>
   <Style Selector="c|MetricCard:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
   </Style>
@@ -64,6 +68,35 @@
   <Style Selector=":is(UserControl).redesigned TextBlock.metadata">
     <Setter Property="FontSize" Value="{DynamicResource primitive.fontSize.secondary}"/>
   </Style>
+  <Style Selector=":is(UserControl).redesigned Border.diagnostic-status">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceMuted}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource UiSurfaceRadius}"/>
+    <Setter Property="Padding" Value="{DynamicResource UiStatusBadgePadding}"/>
+    <Setter Property="MinHeight" Value="{DynamicResource primitive.space.6}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot">
+    <Setter Property="Width" Value="8"/>
+    <Setter Property="Height" Value="8"/>
+    <Setter Property="Fill" Value="{DynamicResource AppContext}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot.information">
+    <Setter Property="Fill" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot.attention">
+    <Setter Property="Fill" Value="{DynamicResource AppAttention}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot.verified">
+    <Setter Property="Fill" Value="{DynamicResource AppReady}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot.unknown">
+    <Setter Property="Fill" Value="{DynamicResource AppUnknown}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Ellipse.diagnostic-status-dot.significant">
+    <Setter Property="Fill" Value="{DynamicResource AppError}"/>
+  </Style>
   <Style Selector=":is(UserControl).redesigned Border.action-surface, :is(Window).redesigned Border.action-surface">
     <Setter Property="Background" Value="{DynamicResource AppCard}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}"/>
@@ -86,11 +119,63 @@
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}"/>
     <Setter Property="BorderThickness" Value="1"/>
   </Style>
+  <Style Selector=":is(UserControl).redesigned ListBox.health-family-list ListBoxItem">
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+  </Style>
   <Style Selector=":is(UserControl).redesigned Expander.semantic-disclosure">
     <Setter Property="Background" Value="{DynamicResource AppCard}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="CornerRadius" Value="{DynamicResource UiSurfaceRadius}"/>
+  </Style>
+  <!-- Reusable, compact rows inside an already bounded section. The label remains the accessible status. -->
+  <Style Selector=":is(UserControl).redesigned Expander.semantic-disclosure.inset-row">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="CornerRadius" Value="0"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Button.health-row-select">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Button.health-row-select:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceMuted}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Button.health-row-select:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned ToggleButton.health-expand-toggle">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource UiActionRadius}"/>
+    <Setter Property="Padding" Value="6"/>
+    <Setter Property="MinWidth" Value="36"/>
+    <Setter Property="MinHeight" Value="36"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned ToggleButton.health-expand-toggle:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned ToggleButton.health-expand-toggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceMuted}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned ToggleButton.health-expand-toggle:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Border.diagnostic-status.inline-status">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
   </Style>
   <Style Selector=":is(Window).motion-enabled :is(Button) /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="RenderTransform" Value="scale(1)"/>
@@ -141,5 +226,59 @@
   </Style>
   <Style Selector=":is(Window).reduced-motion :is(Control)">
     <Setter Property="Transitions" Value="{x:Null}"/>
+  </Style>
+  <Style Selector="Button.welcome-action">
+    <Setter Property="Background" Value="{DynamicResource TraceMint}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource TraceMint}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TraceDeep}"/>
+    <Setter Property="CornerRadius" Value="11"/>
+  </Style>
+  <Style Selector="Button.welcome-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TraceLight}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TraceDeep}"/>
+  </Style>
+  <Style Selector="Button.welcome-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TraceSubtle}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TraceDeep}"/>
+  </Style>
+  <Style Selector="TextBlock.technical-value">
+    <Setter Property="FontFamily" Value="{DynamicResource TechnicalFont}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned TextBox, :is(UserControl).redesigned ComboBox, :is(UserControl).redesigned DatePicker, :is(UserControl).redesigned TimePicker">
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Background" Value="{DynamicResource AppSurface}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppMuted}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="MinHeight" Value="36"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned TextBox:focus-within, :is(UserControl).redesigned ComboBox:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector=":is(Window).high-contrast Button.secondary-action, :is(Window).high-contrast Button.subtle-action, :is(Window).high-contrast Button.navigation-item.selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector=":is(Window).high-contrast Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderThickness" Value="3"/>
+  </Style>
+  <Style Selector=":is(Window).high-contrast Button.mode-toggle.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderThickness" Value="2,2,2,4"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector=":is(UserControl).redesigned > ScrollViewer /template/ ScrollContentPresenter#PART_ContentPresenter">
+    <Setter Property="Margin" Value="0,0,12,0"/>
+  </Style>
+  <Style Selector=":is(Window).small Border.count-symbol">
+    <Setter Property="IsVisible" Value="False"/>
+  </Style>
+  <Style Selector="Button.mode-toggle.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppAccent}"/>
   </Style>
 </Styles>

@@ -1,5 +1,6 @@
 using FaultWitness.Core;
 using FaultWitness.Platform.Windows;
+using FaultWitness.Rules;
 
 namespace FaultWitness.Windows.Tests;
 
@@ -20,6 +21,24 @@ public sealed class NormalizationTests
     }
 
     [Theory]
+    [InlineData("Application Error", "Application", 1000, true)]
+    [InlineData("Application Error", "System", 1000, false)]
+    [InlineData("Other Provider", "Application", 1000, false)]
+    [InlineData("Application Error", "Application", 1001, false)]
+    [InlineData("Windows Error Reporting", "Application", 1001, true)]
+    [InlineData("windows error reporting", "application", 1001, true)]
+    [InlineData("Windows Error Reporting", "System", 1001, false)]
+    [InlineData("Windows Error Reporting", "Application", 1000, false)]
+    public void ApplicationCrashRequiresItsDocumentedProviderChannelAndId(string provider, string channel, int id, bool expected)
+    {
+        var item = WindowsDiagnosticsProvider.NormalizeXml(Xml(provider, channel, id: id,
+            data: "<Data Name='EventType'>APPCRASH</Data><Data Name='P1'>Example.exe</Data><Data Name='P4'>Example.dll</Data>"),
+            SourceType.EventLog, "synthetic:provider");
+        Assert.Equal(expected, DiagnosticFacts.IsCrash(item));
+        if (id == 1001 && expected) Assert.Equal("Example.exe", item.Process);
+    }
+
+    [Theory]
     [InlineData("APPCRASH", "Example.exe")]
     [InlineData("LiveKernelEvent", null)]
     public void WerPFields_OnlyCrashSchemaBecomesProcess(string eventName, string? expected)
@@ -28,12 +47,15 @@ public sealed class NormalizationTests
         Assert.Equal(expected, item.Process);
     }
 
-    [Fact]
-    public void SystemBugcheck_ParametersNormalizeWithoutLocalizedMessage()
+    [Theory]
+    [InlineData("Microsoft-Windows-WER-SystemErrorReporting")]
+    [InlineData("BugCheck")]
+    public void SystemBugcheck_ParametersNormalizeWithoutLocalizedMessage(string provider)
     {
-        var item = WindowsDiagnosticsProvider.NormalizeXml(Xml("Microsoft-Windows-WER-SystemErrorReporting", "System",
+        var item = WindowsDiagnosticsProvider.NormalizeXml(Xml(provider, "System",
             "<Data Name='param1'>0x00000124 (0x0, 0x0)</Data><Data Name='param2'>C:\\Windows\\Minidump\\synthetic.dmp</Data>", id: 1001), SourceType.EventLog, "synthetic:bugcheck");
         Assert.Equal("0x00000124", item.Field("BugcheckCode"));
+        Assert.True(DiagnosticFacts.IsBugcheck(item));
         Assert.EndsWith("synthetic.dmp", item.Field("DumpPath"), StringComparison.Ordinal);
     }
 

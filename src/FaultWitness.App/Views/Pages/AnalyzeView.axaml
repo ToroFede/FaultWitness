@@ -1,18 +1,18 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.AnalyzeView" x:DataType="p:AnalyzePresentation" Classes="redesigned">
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
     <Grid Name="AnalyzePageRegion" HorizontalAlignment="Stretch">
-      <StackPanel Name="AnalyzeContent" Width="{Binding Bounds.Width, ElementName=AnalyzePageRegion}" MaxWidth="800" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.4}">
+      <StackPanel Name="AnalyzeContent" Width="{Binding Bounds.Width, ElementName=AnalyzePageRegion}" MaxWidth="1200" HorizontalAlignment="Left" Spacing="{DynamicResource primitive.space.4}">
       <StackPanel Spacing="{DynamicResource primitive.space.1}">
-        <TextBlock Classes="page-title" Text="{Binding Text[Analyze]}"/>
+        <TextBlock Classes="page-title" Text="{Binding Text[Analyze]}" IsVisible="{Binding !IsAround}"/>
+        <TextBlock Classes="page-title" Text="{Binding SearchAction}" IsVisible="{Binding IsAround}"/>
       </StackPanel>
       <c:AnalyzeSubnavigation Name="AnalyzeNavigation"/>
-      <c:SurfaceCard><StackPanel Spacing="{DynamicResource primitive.space.4}">
-      <TextBlock Classes="row-title" Text="{Binding ModeGuidance}"/>
+      <c:SurfaceCard><Grid Name="AnalyzeColumns" ColumnDefinitions="11*,10*" RowDefinitions="Auto" ColumnSpacing="{DynamicResource primitive.space.4}" RowSpacing="{DynamicResource primitive.space.3}" SizeChanged="AnalyzeColumnsSizeChanged">
+      <StackPanel Spacing="{DynamicResource primitive.space.3}">
       <StackPanel Spacing="{DynamicResource primitive.space.1}">
         <TextBlock Text="{Binding Text[AnalysisWorkflow]}"/>
         <ComboBox Name="AnalysisMode" ItemsSource="{Binding Modes}" SelectedIndex="{Binding ModeIndex}" SelectionChanged="ModeChanged" AutomationProperties.Name="{Binding Text[AnalysisWorkflow]}" MaxWidth="320" HorizontalAlignment="Left"/>
       </StackPanel>
-      <TextBlock Text="{Binding Help}"/>
       <StackPanel Name="RecentAnalysisInputs" IsVisible="{Binding IsRecent}" Spacing="{DynamicResource primitive.space.3}">
         <StackPanel Spacing="{DynamicResource primitive.space.1}">
           <TextBlock Text="{Binding Text[AnalysisPeriod]}"/>
@@ -31,40 +31,48 @@
         <TextBlock Name="MaximumAnalysisRange" Classes="metadata" Text="{Binding Text[MaximumAnalysisRange]}"/>
         <Expander Name="AdvancedSources" Classes="semantic-disclosure" Header="{Binding Text[AdvancedSources]}" AutomationProperties.Name="{Binding Text[AdvancedSources]}">
           <StackPanel Spacing="{DynamicResource primitive.space.1}">
-            <TextBlock Text="{Binding Text[SourcesHelp]}"/>
-            <TextBlock Text="{Binding Text[SourceSystem]}"/>
-            <TextBlock Text="{Binding Text[SourceApplication]}"/>
-            <TextBlock Text="{Binding Text[SourceWer]}"/>
-            <TextBlock Text="{Binding Text[SourceReliability]}"/>
-            <TextBlock Text="{Binding Text[SourceArtifacts]}"/>
+            <TextBlock Text="{Binding Text[SourcesHelp]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding NativeSource}" IsVisible="{Binding !UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[PortableLimited]}" IsVisible="{Binding !UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceSystem]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceApplication]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceWer]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceReliability]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceArtifacts]}" IsVisible="{Binding UsesWindowsSources}"/>
           </StackPanel>
         </Expander>
       </StackPanel>
       <StackPanel Name="AroundAnalysisInputs" IsVisible="{Binding IsAround}" Spacing="{DynamicResource primitive.space.3}">
+        <StackPanel Spacing="{DynamicResource primitive.space.1}">
+          <TextBlock Classes="row-title" Text="{Binding Text[GuidedSymptom]}"/>
+          <ComboBox Name="GuidedSymptom" ItemsSource="{Binding Symptoms}" SelectedIndex="{Binding SymptomIndex, Mode=TwoWay}" AutomationProperties.Name="{Binding Text[GuidedSymptom]}" MaxWidth="360" HorizontalAlignment="Left"/>
+        </StackPanel>
+        <StackPanel Spacing="{DynamicResource primitive.space.1}" MaxWidth="360" HorizontalAlignment="Left">
+          <TextBlock Text="{Binding Text[GuidedApplication]}"/>
+          <TextBox Name="GuidedApplication" Text="{Binding Application, Mode=TwoWay}" MinWidth="288" MaxLength="260" AutomationProperties.Name="{Binding Text[GuidedApplication]}"/>
+        </StackPanel>
+        <Button Name="YesterdayEvening" Classes="secondary-action" HorizontalAlignment="Left" Click="ChooseYesterdayEvening">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Path Data="M18,15 A9,9 0 0 1 8,4 A9,9 0 1 0 18,15 Z" Stroke="{DynamicResource AppAccent}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5"/>
+            <TextBlock Grid.Column="1" Text="{Binding Text[YesterdayEvening]}"/>
+          </Grid>
+        </Button>
         <WrapPanel>
           <StackPanel MinWidth="180" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
             <TextBlock Text="{Binding Text[Date]}"/>
             <DatePicker Name="AroundDate" SelectedDate="{Binding AroundDate, Mode=TwoWay}" AutomationProperties.Name="{Binding Text[Date]}"/>
           </StackPanel>
-          <StackPanel MinWidth="150" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
+          <StackPanel MinWidth="144" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
             <TextBlock Text="{Binding Text[Time]}"/>
-            <TimePicker Name="AroundTime" SelectedTime="{Binding AroundClock, Mode=TwoWay}" ClockIdentifier="24HourClock" AutomationProperties.Name="{Binding Text[Time]}"/>
+            <TimePicker Width="162" Name="AroundTime" SelectedTime="{Binding AroundClock, Mode=TwoWay}" ClockIdentifier="24HourClock" AutomationProperties.Name="{Binding Text[Time]}"/>
           </StackPanel>
-          <StackPanel MinWidth="160" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
+          <StackPanel MinWidth="138" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
             <TextBlock Text="{Binding Text[Window]}"/>
-            <ComboBox Name="AroundWindow" ItemsSource="{Binding Windows}" SelectedIndex="{Binding WindowIndex, Mode=TwoWay}" AutomationProperties.Name="{Binding Text[Window]}" Width="160" MaxWidth="220"/>
+            <ComboBox Name="AroundWindow" ItemsSource="{Binding Windows}" SelectedIndex="{Binding WindowIndex, Mode=TwoWay}" AutomationProperties.Name="{Binding Text[Window]}" Width="140" MaxWidth="220"/>
           </StackPanel>
         </WrapPanel>
-        <Expander Name="AroundAdvancedSources" Classes="semantic-disclosure" Header="{Binding Text[AdvancedSources]}" AutomationProperties.Name="{Binding Text[AdvancedSources]}">
-          <StackPanel Spacing="{DynamicResource primitive.space.1}">
-            <TextBlock Text="{Binding Text[SourcesHelp]}"/>
-            <TextBlock Text="{Binding Text[SourceSystem]}"/>
-            <TextBlock Text="{Binding Text[SourceApplication]}"/>
-            <TextBlock Text="{Binding Text[SourceWer]}"/>
-            <TextBlock Text="{Binding Text[SourceReliability]}"/>
-            <TextBlock Text="{Binding Text[SourceArtifacts]}"/>
-          </StackPanel>
-        </Expander>
+        <TextBlock Classes="metadata" Text="{Binding TimeZoneLabel}"/>
+        <CheckBox Name="SecondOccurrence" IsVisible="{Binding Ambiguous}" IsChecked="{Binding SecondOccurrence, Mode=TwoWay}" Content="{Binding Text[SecondOccurrence]}"/>
       </StackPanel>
       <StackPanel Name="ImportAnalysisInputs" IsVisible="{Binding IsFiles}" Spacing="{DynamicResource primitive.space.3}">
         <Border Name="ImportDropSurface" Classes="action-surface">
@@ -80,28 +88,31 @@
         <ItemsControl Name="ImportedFiles" ItemsSource="{Binding Imports}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="p:ImportItemPresentation">
-              <Border Classes="action-surface" Margin="{DynamicResource UiGroupMargin}">
-                <StackPanel Spacing="{DynamicResource primitive.space.1}">
-                  <TextBlock Classes="row-title" Text="{Binding Name}"/>
-                  <TextBlock Classes="metadata" Text="{Binding Status}"/>
-                </StackPanel>
+              <Border Classes="action-surface" Padding="12" Margin="{DynamicResource UiGroupMargin}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                  <StackPanel Spacing="{DynamicResource primitive.space.1}">
+                    <TextBlock Classes="row-title" Text="{Binding Name}" TextWrapping="Wrap"/>
+                    <TextBlock Classes="metadata" Text="{Binding Status}"/>
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="subtle-action operation" Click="RemoveImport" Content="{Binding RemoveLabel}"
+                          MaxWidth="166" AutomationProperties.Name="{Binding AccessibleName}"/>
+                </Grid>
               </Border>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
       </StackPanel>
-      <TextBlock Name="ProductScope" Classes="metadata" Text="{Binding Scope}"/>
-      </StackPanel></c:SurfaceCard>
       <StackPanel Name="AnalyzeFeedbackRegion" IsVisible="False" Spacing="{DynamicResource primitive.space.2}">
         <TextBlock Name="AnalyzeFeedback"/>
+        <TextBlock Name="ReadingNotice" Classes="metadata" Text="{Binding Text[GuideReading]}" IsVisible="False" TextWrapping="Wrap"/>
         <Expander Name="AnalyzeFeedbackDetails" Classes="semantic-disclosure" IsVisible="False"><TextBlock/></Expander>
       </StackPanel>
       <WrapPanel Name="AnalyzeCommands">
         <Button Name="RunAnalysis" Classes="primary-action operation" Click="RunRecent" AutomationProperties.Name="{Binding Text[RunSelectedAnalysis]}" HorizontalAlignment="Left" Margin="{DynamicResource UiCommandMargin}" IsVisible="{Binding IsRecent}">
           <TextBlock Text="{Binding Text[RunSelectedAnalysis]}"/>
         </Button>
-        <Button Name="RunAroundAnalysis" Classes="primary-action operation" Click="RunAround" AutomationProperties.Name="{Binding Text[AnalyzeCrashFreeze]}" HorizontalAlignment="Left" Margin="{DynamicResource UiCommandMargin}" IsVisible="{Binding IsAround}">
-          <TextBlock Text="{Binding Text[AnalyzeCrashFreeze]}"/>
+        <Button Name="RunAroundAnalysis" Classes="primary-action operation" Click="RunAround" AutomationProperties.Name="{Binding SearchAction}" HorizontalAlignment="Left" Margin="{DynamicResource UiCommandMargin}" IsVisible="{Binding IsAround}">
+          <TextBlock Text="{Binding SearchAction}"/>
         </Button>
         <Button Name="AnalyzeImports" Classes="primary-action operation" Click="ImportAnalyze" IsVisible="{Binding CanAnalyzeImports}" AutomationProperties.Name="{Binding Text[AnalyzeImported]}" HorizontalAlignment="Left" Margin="{DynamicResource UiCommandMargin}">
           <TextBlock Text="{Binding Text[AnalyzeImported]}"/>
@@ -109,6 +120,70 @@
         <Button Name="CancelAnalyzeLocal" Classes="secondary-action" Click="Cancel" IsVisible="False" Margin="{DynamicResource UiCommandMargin}"><TextBlock/></Button>
       </WrapPanel>
       <ProgressBar Name="AnalyzeLocalProgress" IsVisible="False" IsIndeterminate="True" Height="3"/>
+      </StackPanel>
+      <StackPanel Name="AnalyzeContext" Grid.Column="1" Spacing="{DynamicResource primitive.space.3}">
+        <Border Background="{DynamicResource AppSurfaceMuted}" CornerRadius="14" Padding="18" IsVisible="{Binding !HasGuidedSearch}">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" IsVisible="{Binding IsAround}">
+              <Grid Width="30" Height="30">
+                <Ellipse Stroke="{DynamicResource AppAccent}" StrokeThickness="1.5" Opacity="0.45"/>
+                <Ellipse Margin="6" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.5"/>
+                <Ellipse Margin="11" Fill="{DynamicResource AppAccent}"/>
+              </Grid>
+              <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding SearchSource}" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Classes="row-title" Text="{Binding ModeGuidance}" IsVisible="{Binding !IsAround}"/>
+            <TextBlock Text="{Binding Help}" TextWrapping="Wrap"/>
+            <TextBlock Name="ProductScope" Classes="metadata" Text="{Binding Scope}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+      <StackPanel IsVisible="{Binding IsAround}" Spacing="{DynamicResource primitive.space.2}">
+        <Border Name="GuidedResultsPanel" IsVisible="{Binding HasGuidedSearch}" CornerRadius="14" Padding="16" Background="{DynamicResource AppSurfaceMuted}">
+          <StackPanel Spacing="{DynamicResource primitive.space.2}">
+            <TextBlock Name="GuidedResultsHeading" Classes="level-one" Text="{Binding Text[GuidedResults]}"/>
+            <TextBlock Classes="metadata" Text="{Binding SearchSummary}"/>
+            <Button Name="WidenSearch" IsVisible="{Binding CanWiden}" Classes="secondary-action operation" Click="Widen" Content="{Binding Text[WidenSearch]}" HorizontalAlignment="Left"/>
+            <TextBlock Text="{Binding Text[GuidedNoResults]}" IsVisible="{Binding HasNoGuidedResults}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding GuidedCoverage}" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding GuidedResults}" MaxHeight="385" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl.Template><ControlTemplate><ScrollViewer HorizontalScrollBarVisibility="Disabled"><ItemsPresenter Name="PART_ItemsPresenter"/></ScrollViewer></ControlTemplate></ItemsControl.Template>
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:GuidedResultPresentation">
+                  <Border Classes="action-surface" Padding="12" Margin="{DynamicResource UiGroupMargin}">
+                    <StackPanel Spacing="{DynamicResource primitive.space.1}">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <c:TracePoint Width="40" Height="38"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Classes="row-title" Text="{Binding Row.Title}" TextWrapping="Wrap"/>
+                          <TextBlock Classes="metadata" Text="{Binding Row.Context}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </Grid>
+                      <TextBlock Text="{Binding Observed}" TextWrapping="Wrap"/>
+                      <TextBlock Classes="row-title" FontSize="14" Foreground="{DynamicResource AppAccent}" Text="{Binding Reason}" TextWrapping="Wrap" Margin="0,4"/>
+                      <Button Classes="secondary-action" HorizontalAlignment="Left" Click="OpenGuidedIncident" Content="{Binding OpenLabel}" AutomationProperties.Name="{Binding Row.AccessibleName}"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+        <Expander Name="AroundAdvancedSources" IsVisible="{Binding ShowLocalAroundSources}" Classes="semantic-disclosure" Header="{Binding Text[AdvancedSources]}" AutomationProperties.Name="{Binding Text[AdvancedSources]}">
+          <StackPanel Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[SourcesHelp]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding NativeSource}" IsVisible="{Binding !UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[PortableLimited]}" IsVisible="{Binding !UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceSystem]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceApplication]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceWer]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceReliability]}" IsVisible="{Binding UsesWindowsSources}"/>
+            <TextBlock Text="{Binding Text[SourceArtifacts]}" IsVisible="{Binding UsesWindowsSources}"/>
+          </StackPanel>
+        </Expander>
+      </StackPanel>
+      </Grid></c:SurfaceCard>
       <TextBlock Classes="metadata" IsVisible="{Binding !IsFiles}" Text="{Binding Privacy}"/>
       <TextBlock Classes="metadata" IsVisible="{Binding IsFiles}" Text="{Binding Text[ImportCoverageHelp]}"/>
       </StackPanel>

@@ -1,8 +1,43 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.IncidentDetailView" x:DataType="p:IncidentDetailPresentation" Classes="redesigned">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:e="using:FaultWitness.Export" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.IncidentDetailView" x:DataType="p:IncidentDetailPresentation" Classes="redesigned">
   <Design.DataContext>
     <x:Static Member="p:IncidentDetailDesignData.Sample"/>
   </Design.DataContext>
   <UserControl.Resources>
+    <DataTemplate x:Key="DiagnosticFactRow" x:DataType="e:DiagnosticFactProjection">
+      <Expander Classes="semantic-disclosure inset-row" AutomationProperties.Name="{Binding AccessibleName}">
+        <Expander.Header>
+          <StackPanel Spacing="6" Margin="0,6">
+            <WrapPanel>
+              <TextBlock Classes="metadata" Text="{Binding Label}" Margin="0,0,10,0"/>
+              <TextBlock Classes="eyebrow" Text="{Binding ObservedStatus}"/>
+            </WrapPanel>
+            <TextBlock Classes="technical-value" Text="{Binding Value}" TextWrapping="Wrap"/>
+            <StackPanel Spacing="3" IsVisible="{Binding HasMeaning}">
+              <TextBlock Classes="eyebrow" Text="{Binding InterpretationStatus}"/>
+              <TextBlock Text="{Binding Meaning}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </Expander.Header>
+        <StackPanel Spacing="{DynamicResource primitive.space.1}">
+          <TextBlock Classes="eyebrow" Text="{Binding ProvenanceLabel}" IsVisible="{Binding HasSources}"/>
+          <ItemsControl ItemsSource="{Binding Sources}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="e:IncidentSourceProjection">
+                <StackPanel Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiGroupMargin}">
+                  <TextBlock Classes="row-title" Text="{Binding Heading}" TextWrapping="Wrap"/>
+                  <TextBlock Classes="metadata" Text="{Binding Details}" TextWrapping="Wrap"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Expander>
+    </DataTemplate>
+    <DataTemplate x:Key="DiagnosticSourceRow" x:DataType="e:IncidentSourceProjection">
+      <Expander Classes="semantic-disclosure inset-row" Header="{Binding Heading}" AutomationProperties.Name="{Binding Heading}">
+        <TextBlock Classes="metadata" Text="{Binding Details}" TextWrapping="Wrap"/>
+      </Expander>
+    </DataTemplate>
     <DataTemplate x:Key="ChangeRow" x:DataType="p:ChangeRowPresentation">
       <StackPanel Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiGroupMargin}">
         <TextBlock Text="{Binding Description}"/>
@@ -12,67 +47,204 @@
       </StackPanel>
     </DataTemplate>
   </UserControl.Resources>
-  <ScrollViewer Name="DetailScroll" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Name="DetailSections" Classes="incident-detail" Spacing="{DynamicResource primitive.space.4}">
+  <Grid Name="DetailSections" Classes="incident-detail" RowDefinitions="Auto,*" RowSpacing="{DynamicResource primitive.space.3}">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
       <WrapPanel>
         <Button Name="DetailBack" Classes="subtle-action" Click="Back" AutomationProperties.Name="{Binding Text[Back]}" Margin="{DynamicResource UiCommandMargin}">
           <TextBlock Text="{Binding Text[Back]}"/>
+        </Button>
+        <Button Name="DetailMode" Classes="secondary-action" Click="ToggleDetailMode" IsVisible="False"
+                Margin="{DynamicResource UiCommandMargin}">
+          <TextBlock Name="DetailModeLabel" TextWrapping="Wrap"/>
         </Button>
         <Button Name="DetailCopy" Classes="secondary-action" Click="Copy" AutomationProperties.Name="{Binding Text[CopyForSupport]}">
           <TextBlock Text="{Binding Text[CopyForSupport]}"/>
         </Button>
       </WrapPanel>
+      <TextBlock Name="ContextLabel" Grid.Column="1" MaxWidth="240" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Right"
+                 Text="{Binding Headline}" Classes="row-title" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+    </Grid>
+    <ScrollViewer Name="GuideScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" IsVisible="False"
+                  SizeChanged="GuideSizeChanged">
+      <ScrollViewer.Styles>
+        <Style Selector="ScrollViewer.compact TextBlock.page-title">
+          <Setter Property="FontSize" Value="{DynamicResource primitive.fontSize.section}"/>
+        </Style>
+        <Style Selector="StackPanel.guide-body">
+          <Setter Property="Spacing" Value="{DynamicResource primitive.space.3}"/>
+        </Style>
+        <Style Selector="ScrollViewer.compact StackPanel.guide-body">
+          <Setter Property="Spacing" Value="{DynamicResource primitive.space.1}"/>
+        </Style>
+        <Style Selector="ScrollViewer.compact c|TracePoint.signature">
+          <Setter Property="IsVisible" Value="False"/>
+        </Style>
+      </ScrollViewer.Styles>
+      <ContentControl Name="GuideHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top">
+        <ContentControl.ContentTemplate>
+          <DataTemplate x:DataType="p:GuidedIncident">
+            <c:SurfaceCard MaxWidth="820" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+              <StackPanel Classes="guide-body">
+                <StackPanel Spacing="{DynamicResource primitive.space.1}">
+                  <TextBlock Classes="eyebrow" Text="{Binding Context}" TextWrapping="Wrap"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBlock Classes="page-title" Text="{Binding Title}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <c:TracePoint Grid.Column="1" Classes="signature"/>
+                  </Grid>
+                </StackPanel>
+                <Grid ColumnDefinitions="16,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" IsVisible="{Binding HasPair}">
+                  <Border Grid.RowSpan="3" Background="{DynamicResource AppBorder}" Width="2" Margin="0,10"/>
+                  <Ellipse Width="10" Height="10" VerticalAlignment="Center" Fill="{DynamicResource AppAccent}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding First}" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Column="1" Grid.Row="1" Margin="0,6" Classes="eyebrow" Text="{Binding Interval}"
+                             TextWrapping="Wrap" IsVisible="{Binding HasInterval}"/>
+                  <Ellipse Grid.Row="2" Width="10" Height="10" VerticalAlignment="Center" Fill="{DynamicResource AppAccent}"/>
+                  <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding Second}" TextWrapping="Wrap"/>
+                </Grid>
+                <TextBlock Classes="row-title" Text="{Binding Conclusion}" TextWrapping="Wrap"/>
+                <TextBlock Classes="metadata" Text="{Binding Scope}" IsVisible="{Binding HasScope}" TextWrapping="Wrap"/>
+                <Border Height="1" Background="{DynamicResource AppBorder}"/>
+                <TextBlock Text="{Binding Advice}" TextWrapping="Wrap"/>
+                <Button Classes="primary-action" Name="GuideCommand" HorizontalAlignment="Left"
+                        AutomationProperties.Name="{Binding Command}" Click="StartGuide">
+                  <TextBlock Text="{Binding Command}" TextWrapping="Wrap"/>
+                </Button>
+              </StackPanel>
+            </c:SurfaceCard>
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
+    </ScrollViewer>
+    <ScrollViewer Name="DetailScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" ScrollChanged="DetailScrolled">
+      <c:IndependentColumnsPanel Name="DetailColumns" Columns="2" UseAttachedColumn="True" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}" SizeChanged="DetailColumnsSizeChanged">
       <c:IncidentHeader Name="IdentityRegion"/>
-      <c:RecommendedActionCard Name="NextStepRegion"/>
-      <c:AssessmentSummary Name="AssessmentLimitsRegion"/>
-      <c:CoverageSummary Name="MaterialCoverageRegion"/>
-      <c:EvidenceSummary Name="KeyEvidenceRegion"/>
-      <Expander Name="FullTimeline" Classes="semantic-disclosure" Header="{Binding TimelineTitle}" AutomationProperties.Name="{Binding TimelineTitle}">
-        <ItemsControl Name="TimelineList" ItemsSource="{Binding TimelineRows}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="p:EventRecordPresentation">
-              <Expander Classes="semantic-disclosure" AutomationProperties.Name="{Binding Heading}">
-                <Expander.Header>
-                  <StackPanel>
-                    <TextBlock Classes="row-title" Text="{Binding Heading}"/>
-                    <TextBlock Classes="metadata" Text="{Binding Relation}"/>
+      <c:SurfaceCard Name="DumpAnalysisRegion" IsVisible="{Binding ShowDumpPanel}">
+        <StackPanel Spacing="{DynamicResource primitive.space.2}">
+          <TextBlock Classes="level-one" Text="{Binding Text[DumpHeading]}"/>
+          <TextBlock Text="{Binding Text[DumpNoArtifacts]}" IsVisible="{Binding HasNoDumpArtifacts}" TextWrapping="Wrap"/>
+          <StackPanel IsVisible="{Binding DumpReading}" Spacing="{DynamicResource primitive.space.2}">
+            <TextBlock Text="{Binding Text[DumpReading]}" AutomationProperties.LiveSetting="Polite"/>
+            <ProgressBar IsIndeterminate="{Binding AnimateDumpProgress}" IsVisible="{Binding AnimateDumpProgress}" AutomationProperties.Name="{Binding Text[DumpReading]}"/>
+            <Button Name="CancelDumpRead" Click="CancelDump" Content="{Binding Text[Cancel]}" AutomationProperties.Name="{Binding Text[Cancel]}" HorizontalAlignment="Left"/>
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding DumpArtifacts}" IsEnabled="{Binding DumpIdle}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:DumpArtifactPresentation">
+                <StackPanel Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiGroupMargin}">
+                  <TextBlock Classes="row-title" Text="{Binding Name}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Association}" TextWrapping="Wrap"/>
+                  <Button Name="AnalyzeDumpButton" Classes="secondary-action" Click="AnalyzeDump" Content="{Binding Analyze}"
+                          AutomationProperties.Name="{Binding AccessibleName}" HorizontalAlignment="Left"/>
+                  <StackPanel IsVisible="{Binding HasInspection}" Spacing="{DynamicResource primitive.space.1}">
+                    <TextBlock Classes="metadata" Text="{Binding Inspection.Format}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Inspection.Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <ItemsControl ItemsSource="{Binding Inspection.Facts}"/>
+                    <ItemsControl ItemsSource="{Binding Inspection.LocalFacts}"/>
+                    <Expander Classes="semantic-disclosure" IsVisible="{Binding HasModules}" Header="{Binding ModulesLabel}" AutomationProperties.Name="{Binding ModulesLabel}">
+                      <ListBox ItemsSource="{Binding Inspection.Modules}" MaxHeight="220" AutomationProperties.Name="{Binding ModulesLabel}"/>
+                    </Expander>
+                    <TextBlock Text="{Binding Inspection.Limit}" TextWrapping="Wrap"/>
+                    <TextBlock Classes="metadata" Text="{Binding Inspection.NextStep}" TextWrapping="Wrap"/>
                   </StackPanel>
-                </Expander.Header>
-                <c:EventRecordDetails/>
-              </Expander>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </c:SurfaceCard>
+      <c:SurfaceCard Name="ObservedFactsRegion" IsVisible="{Binding HasDiagnosticFacts}">
+        <StackPanel Spacing="{DynamicResource primitive.space.2}">
+          <TextBlock Classes="level-one" Text="{Binding Text[DetailDiagnosticFacts]}"/>
+          <ItemsControl ItemsSource="{Binding EssentialFacts}" ItemTemplate="{StaticResource DiagnosticFactRow}"/>
+          <Expander Name="TechnicalIncidentFacts" Classes="semantic-disclosure" IsVisible="{Binding HasTechnicalFacts}" Header="{Binding Text[TechnicalDetails]}" AutomationProperties.Name="{Binding Text[TechnicalDetails]}" Expanding="PrepareDisclosure">
+            <Expander.Tag><DataTemplate x:DataType="p:IncidentDetailPresentation"><ItemsControl ItemsSource="{Binding TechnicalFacts}" ItemTemplate="{StaticResource DiagnosticFactRow}"/></DataTemplate></Expander.Tag>
+          </Expander>
+          <Expander Name="DiagnosticSourceRecords" Classes="semantic-disclosure" IsVisible="{Binding HasDiagnosticSources}" Header="{Binding DiagnosticSourcesTitle}" AutomationProperties.Name="{Binding DiagnosticSourcesTitle}" Expanding="PrepareDisclosure">
+            <Expander.Tag><DataTemplate x:DataType="p:IncidentDetailPresentation"><ItemsControl ItemsSource="{Binding DiagnosticSources}" ItemTemplate="{StaticResource DiagnosticSourceRow}"/></DataTemplate></Expander.Tag>
+          </Expander>
+        </StackPanel>
+      </c:SurfaceCard>
+      <c:RecommendedActionCard Name="NextStepRegion" Grid.Column="1"/>
+      <c:AssessmentSummary Name="AssessmentLimitsRegion" Grid.Column="1"/>
+      <c:CoverageSummary Name="MaterialCoverageRegion" Grid.Column="1"/>
+      <c:EvidenceSummary Name="KeyEvidenceRegion"/>
+      <Expander Name="EpisodeStory" Grid.Column="1" Classes="semantic-disclosure" IsVisible="{Binding HasStory}" Header="{Binding Text[TrackTimeline]}" AutomationProperties.Name="{Binding Text[TrackTimeline]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <ItemsControl ItemsSource="{Binding Analysis.Timeline}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="e:EpisodeTimelineRow">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,6">
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Top" Margin="0,6,0,0" Fill="{DynamicResource AppAccent}"/>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                      <WrapPanel>
+                        <TextBlock Classes="eyebrow" Text="{Binding Offset}" Margin="0,0,10,0"/>
+                        <TextBlock Classes="row-title" Text="{Binding Time}"/>
+                      </WrapPanel>
+                      <TextBlock Text="{Binding Reason}" TextWrapping="Wrap"/>
+                      <TextBlock Classes="metadata" Text="{Binding Source}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </Expander.Tag>
       </Expander>
-      <Expander Name="WhatChanged" Classes="semantic-disclosure" AutomationProperties.Name="{Binding Text[ChangesNearFirst]}">
+      <Expander Name="FullTimeline" Classes="semantic-disclosure" Header="{Binding TimelineTitle}" AutomationProperties.Name="{Binding TimelineTitle}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <ItemsControl Name="TimelineList" ItemsSource="{Binding TimelineRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:EventRecordPresentation">
+                  <Expander Classes="semantic-disclosure inset-row" AutomationProperties.Name="{Binding Heading}">
+                    <Expander.Header>
+                      <StackPanel>
+                        <TextBlock Classes="row-title" Text="{Binding Heading}"/>
+                        <TextBlock Classes="metadata" Text="{Binding Relation}"/>
+                      </StackPanel>
+                    </Expander.Header>
+                    <c:EventRecordDetails/>
+                  </Expander>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </Expander.Tag>
+      </Expander>
+      <Expander Name="WhatChanged" Classes="semantic-disclosure" AutomationProperties.Name="{Binding Text[ChangesNearFirst]}" Expanding="PrepareDisclosure">
         <Expander.Header>
           <StackPanel>
             <TextBlock Classes="row-title" Text="{Binding Text[ChangesNearFirst]}"/>
             <TextBlock Classes="metadata" Text="{Binding ChangeSummary}"/>
           </StackPanel>
         </Expander.Header>
-        <StackPanel Spacing="{DynamicResource primitive.space.2}">
-          <ItemsControl ItemsSource="{Binding ChangeNotes}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="x:String">
-                <TextBlock Text="{Binding}"/>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-          <ItemsControl ItemsSource="{Binding RelevantChanges}" ItemTemplate="{StaticResource ChangeRow}"/>
-          <Expander Name="LowChanges" Classes="semantic-disclosure" IsVisible="{Binding HasLowChanges}" Header="{Binding Text[TechnicalDetails]}" AutomationProperties.Name="{Binding Text[TechnicalDetails]}">
-            <ItemsControl ItemsSource="{Binding LowChanges}" ItemTemplate="{StaticResource ChangeRow}"/>
-          </Expander>
-          <Expander Classes="semantic-disclosure" Header="{Binding Text[SourceCoverage]}" AutomationProperties.Name="{Binding Text[SourceCoverage]}">
-            <ItemsControl ItemsSource="{Binding ChangeCoverage}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="x:String">
-                  <TextBlock Classes="metadata" Text="{Binding}"/>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </Expander>
-        </StackPanel>
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <StackPanel Spacing="{DynamicResource primitive.space.2}">
+              <ItemsControl ItemsSource="{Binding ChangeNotes}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl ItemsSource="{Binding RelevantChanges}" ItemTemplate="{StaticResource ChangeRow}"/>
+              <Expander Name="LowChanges" Classes="semantic-disclosure" IsVisible="{Binding HasLowChanges}" Header="{Binding Text[TechnicalDetails]}" AutomationProperties.Name="{Binding Text[TechnicalDetails]}">
+                <ItemsControl ItemsSource="{Binding LowChanges}" ItemTemplate="{StaticResource ChangeRow}"/>
+              </Expander>
+              <Expander Classes="semantic-disclosure" Header="{Binding Text[SourceCoverage]}" AutomationProperties.Name="{Binding Text[SourceCoverage]}">
+                <ItemsControl ItemsSource="{Binding ChangeCoverage}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <TextBlock Classes="metadata" Text="{Binding}"/>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
+            </StackPanel>
+          </DataTemplate>
+        </Expander.Tag>
       </Expander>
       <Expander Name="Patterns" Classes="semantic-disclosure" IsVisible="{Binding HasPattern}" Header="{Binding Text[RecurringPattern]}" AutomationProperties.Name="{Binding Text[RecurringPattern]}">
         <StackPanel Spacing="{DynamicResource primitive.space.2}">
@@ -84,61 +256,102 @@
           </Button>
         </StackPanel>
       </Expander>
-      <Expander Name="Hypotheses" Classes="semantic-disclosure" IsVisible="{Binding HasHypotheses}" Header="{Binding Text[DetailHypotheses]}" AutomationProperties.Name="{Binding Text[DetailHypotheses]}">
-        <ItemsControl ItemsSource="{Binding Hypotheses}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="x:String">
-              <TextBlock Text="{Binding}"/>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </Expander>
-      <Expander Name="OtherSteps" Classes="semantic-disclosure" IsVisible="{Binding HasOtherActions}" Header="{Binding Text[OtherTests]}" AutomationProperties.Name="{Binding Text[OtherTests]}">
-        <ItemsControl ItemsSource="{Binding OtherActions}">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="x:String">
-              <TextBlock Text="{Binding}"/>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </Expander>
-      <Expander Name="FullCoverage" Classes="semantic-disclosure" Header="{Binding Text[SourceCoverage]}" AutomationProperties.Name="{Binding Text[SourceCoverage]}">
-        <StackPanel Name="CoveragePanel">
-          <TextBlock IsVisible="{Binding HasNoCoverage}" Text="{Binding Text[CoverageNotChecked]}"/>
-          <ItemsControl ItemsSource="{Binding CoverageRows}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="p:CoverageRowPresentation">
-                <Expander Classes="semantic-disclosure" AutomationProperties.Name="{Binding Name}">
-                  <Expander.Header>
-                    <StackPanel>
-                      <TextBlock Classes="row-title" Text="{Binding Name}"/>
-                      <TextBlock Text="{Binding State}"/>
-                    </StackPanel>
-                  </Expander.Header>
-                  <StackPanel>
-                    <TextBlock Text="{Binding Help}"/>
-                    <TextBlock Classes="metadata" Text="{Binding Interval}"/>
+      <Expander Name="EvaluateAlternatives" Grid.Column="1" Classes="semantic-disclosure" IsVisible="{Binding HasAlternatives}" Header="{Binding Text[TrackCriteria]}" AutomationProperties.Name="{Binding Text[TrackCriteria]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <ItemsControl ItemsSource="{Binding Alternatives}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:AlternativeExplanation">
+                  <StackPanel Spacing="6" Margin="0,6">
+                    <TextBlock Classes="row-title" Text="{Binding Hypothesis.Explanation}" TextWrapping="Wrap"/>
+                    <TextBlock Classes="eyebrow" Text="{Binding InFavor}"/>
+                    <TextBlock Text="{Binding Hypothesis.Supporting}" TextWrapping="Wrap"/>
+                    <TextBlock Classes="eyebrow" Text="{Binding Against}"/>
+                    <TextBlock Text="{Binding Hypothesis.Contrary}" TextWrapping="Wrap"/>
+                    <TextBlock Classes="metadata" Text="{Binding Hypothesis.Coverage}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Hypothesis.NextCheck}" TextWrapping="Wrap"/>
                   </StackPanel>
-                </Expander>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </Expander.Tag>
       </Expander>
-      <Expander Name="TechnicalData" Classes="semantic-disclosure" Header="{Binding Text[RawData]}" AutomationProperties.Name="{Binding Text[RawData]}">
-        <StackPanel Spacing="{DynamicResource primitive.space.2}">
-          <TextBlock Classes="metadata" Text="{Binding TechnicalContext}"/>
-          <ItemsControl ItemsSource="{Binding TechnicalRows}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="p:EventRecordPresentation">
-                <Expander Classes="semantic-disclosure" Header="{Binding Heading}" AutomationProperties.Name="{Binding Heading}">
-                  <c:EventRecordDetails/>
-                </Expander>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </StackPanel>
+      <Expander Name="Hypotheses" Grid.Column="1" Classes="semantic-disclosure" IsVisible="{Binding HasHypotheses}" Header="{Binding Text[DetailHypotheses]}" AutomationProperties.Name="{Binding Text[DetailHypotheses]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <ItemsControl ItemsSource="{Binding Hypotheses}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </Expander.Tag>
       </Expander>
-    </StackPanel>
-  </ScrollViewer>
+      <Expander Name="OtherSteps" Grid.Column="1" Classes="semantic-disclosure" IsVisible="{Binding HasOtherActions}" Header="{Binding Text[OtherTests]}" AutomationProperties.Name="{Binding Text[OtherTests]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <ItemsControl ItemsSource="{Binding OtherActions}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DataTemplate>
+        </Expander.Tag>
+      </Expander>
+      <Expander Name="FullCoverage" Grid.Column="1" Classes="semantic-disclosure" Header="{Binding Text[SourceCoverage]}" AutomationProperties.Name="{Binding Text[SourceCoverage]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <StackPanel Name="CoveragePanel">
+              <TextBlock IsVisible="{Binding HasNoCoverage}" Text="{Binding Text[CoverageNotChecked]}"/>
+              <ItemsControl ItemsSource="{Binding CoverageRows}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="e:DiagnosticCoverageProjection">
+                    <Expander Classes="semantic-disclosure" AutomationProperties.Name="{Binding Name}">
+                      <Expander.Header>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.2}">
+                          <Ellipse Classes="diagnostic-status-dot" Classes.verified="{Binding IsComplete}" Classes.unknown="{Binding IsLimited}" VerticalAlignment="Center"/>
+                          <StackPanel Grid.Column="1">
+                            <TextBlock Classes="row-title" Text="{Binding Name}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding State}"/>
+                          </StackPanel>
+                        </Grid>
+                      </Expander.Header>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Help}"/>
+                        <TextBlock Classes="metadata" Text="{Binding Interval}"/>
+                      </StackPanel>
+                    </Expander>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </Expander.Tag>
+      </Expander>
+      <Expander Name="TechnicalData" Classes="semantic-disclosure" Header="{Binding Text[RawData]}" AutomationProperties.Name="{Binding Text[RawData]}" Expanding="PrepareDisclosure">
+        <Expander.Tag>
+          <DataTemplate x:DataType="p:IncidentDetailPresentation">
+            <StackPanel Spacing="{DynamicResource primitive.space.2}">
+              <TextBlock Classes="metadata" Text="{Binding TechnicalContext}"/>
+              <ItemsControl ItemsSource="{Binding TechnicalRows}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="p:EventRecordPresentation">
+                    <Expander Classes="semantic-disclosure" Header="{Binding Heading}" AutomationProperties.Name="{Binding Heading}">
+                      <c:EventRecordDetails/>
+                    </Expander>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </Expander.Tag>
+      </Expander>
+      </c:IndependentColumnsPanel>
+    </ScrollViewer>
+  </Grid>
 </UserControl>

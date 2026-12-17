@@ -1,5 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup><ProjectReference Include="..\FaultWitness.Core\FaultWitness.Core.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="FaultWitness.Rules.Tests" /></ItemGroup>
 
 </Project>

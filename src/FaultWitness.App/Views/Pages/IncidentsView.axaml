@@ -1,50 +1,69 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:a="using:FaultWitness.App" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.IncidentsView" x:DataType="p:IncidentListPresentation" Name="IncidentsPage" Classes="redesigned">
-  <ScrollViewer Name="IncidentScroll" HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:a="using:FaultWitness.App" xmlns:c="using:FaultWitness.App.Views.Controls" x:Class="FaultWitness.App.Views.Pages.IncidentsView" x:DataType="p:IncidentListPresentation" Name="IncidentsPage" Classes="redesigned">
+  <ScrollViewer Name="IncidentScroll" SizeChanged="ViewportChanged" HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False">
     <StackPanel Name="IncidentPageContent" Spacing="{DynamicResource primitive.space.3}">
-      <StackPanel Spacing="{DynamicResource primitive.space.1}">
-        <TextBlock Classes="page-title" Text="{Binding Text[Incidents]}"/>
-        <TextBlock Text="{Binding HeadingHelp}"/>
-        <TextBlock Name="BackgroundProcessGuidance" Classes="metadata" Text="{Binding Text[BackgroundProcessGuidance]}"/>
-      </StackPanel>
-      <Border Classes="action-surface">
-      <Grid Name="IncidentFilters" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource primitive.space.2}" RowSpacing="{DynamicResource primitive.space.2}" SizeChanged="FiltersSizeChanged">
-        <StackPanel Name="PriorityFilterField" Spacing="{DynamicResource primitive.space.1}">
-          <TextBlock Text="{Binding Text[Priority]}"/>
-          <ComboBox Name="PriorityFilter" ItemsSource="{Binding Priorities}" SelectionChanged="PriorityChanged" AutomationProperties.Name="{Binding Text[Priority]}" HorizontalAlignment="Stretch"/>
+      <StackPanel Name="IncidentScope" Spacing="{DynamicResource primitive.space.3}" SizeChanged="ViewportChanged">
+        <StackPanel Spacing="{DynamicResource primitive.space.1}">
+          <TextBlock Classes="page-title" Text="{Binding Text[Incidents]}"/>
+          <TextBlock Text="{Binding HeadingHelp}"/>
+          <TextBlock Name="BackgroundProcessGuidance" Classes="metadata" Text="{Binding Text[BackgroundProcessGuidance]}"/>
         </StackPanel>
-        <StackPanel Name="CategoryFilterField" Spacing="{DynamicResource primitive.space.1}">
-          <TextBlock Text="{Binding Text[Category]}"/>
-          <ComboBox Name="CategoryFilter" ItemsSource="{Binding Categories}" SelectionChanged="CategoryChanged" AutomationProperties.Name="{Binding Text[Category]}" HorizontalAlignment="Stretch"/>
-        </StackPanel>
-        <StackPanel Name="StrengthFilterField" Spacing="{DynamicResource primitive.space.1}">
-          <TextBlock Text="{Binding Text[Evidence]}"/>
-          <ComboBox Name="StrengthFilter" ItemsSource="{Binding Strengths}" SelectionChanged="StrengthChanged" AutomationProperties.Name="{Binding Text[Evidence]}" HorizontalAlignment="Stretch"/>
-        </StackPanel>
-        <StackPanel Name="SearchFilterField" Spacing="{DynamicResource primitive.space.1}">
-          <TextBlock Text="{Binding Text[Search]}"/>
-          <TextBox Name="IncidentSearch" TextChanged="SearchChanged" PlaceholderText="{Binding Text[SearchHint]}" AutomationProperties.Name="{Binding Text[Search]}" HorizontalAlignment="Stretch"/>
-        </StackPanel>
-      </Grid>
-      </Border>
-      <Expander Name="DateRange" Classes="semantic-disclosure" Header="{Binding Text[DateRange]}" AutomationProperties.Name="{Binding Text[DateRange]}">
+        <Border Classes="action-surface">
+        <Grid Name="IncidentFilters" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource primitive.space.2}" RowSpacing="{DynamicResource primitive.space.2}" SizeChanged="FiltersSizeChanged">
+          <StackPanel Name="PriorityFilterField" Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[Priority]}"/>
+            <ComboBox Name="PriorityFilter" ItemsSource="{Binding Priorities}" SelectionChanged="PriorityChanged" AutomationProperties.Name="{Binding Text[Priority]}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+          <StackPanel Name="CategoryFilterField" Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[Category]}"/>
+            <ComboBox Name="CategoryFilter" ItemsSource="{Binding Categories}" SelectionChanged="CategoryChanged" AutomationProperties.Name="{Binding Text[Category]}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+          <StackPanel Name="StrengthFilterField" Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[Evidence]}"/>
+            <ComboBox Name="StrengthFilter" ItemsSource="{Binding Strengths}" SelectionChanged="StrengthChanged" AutomationProperties.Name="{Binding Text[Evidence]}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+          <StackPanel Name="SearchFilterField" Spacing="{DynamicResource primitive.space.1}">
+            <TextBlock Text="{Binding Text[Search]}"/>
+            <TextBox Name="IncidentSearch" TextChanged="SearchChanged" PlaceholderText="{Binding Text[SearchHint]}" AutomationProperties.Name="{Binding Text[Search]}" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+        </Grid>
+        </Border>
+        <Expander Name="DateRange" Classes="semantic-disclosure" Header="{Binding Text[DateRange]}" AutomationProperties.Name="{Binding Text[DateRange]}">
+          <WrapPanel>
+            <StackPanel MinWidth="180" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
+              <TextBlock Text="{Binding Text[FromDate]}"/>
+              <DatePicker Name="FilterFrom" SelectedDateChanged="FilterDateChanged" AutomationProperties.Name="{Binding Text[FromDate]}"/>
+            </StackPanel>
+            <StackPanel MinWidth="180" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
+              <TextBlock Text="{Binding Text[ToDate]}"/>
+              <DatePicker Name="FilterTo" SelectedDateChanged="FilterDateChanged" AutomationProperties.Name="{Binding Text[ToDate]}"/>
+            </StackPanel>
+          </WrapPanel>
+        </Expander>
+        <Grid Name="ActiveFilterBar" ColumnDefinitions="*,Auto" IsVisible="{Binding ShowActiveFilters}" ColumnSpacing="10">
+          <TextBlock Text="{Binding FilterSummary}" Classes="metadata" VerticalAlignment="Center" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FilterSummary}"/>
+          <Button Grid.Column="1" Name="ClearActiveFilters" Classes="secondary-action" Click="Reset" IsVisible="{Binding CanClearScope}" AutomationProperties.Name="{Binding Text[ResetFilters]}">
+            <TextBlock Text="{Binding Text[ResetFilters]}"/>
+          </Button>
+        </Grid>
         <WrapPanel>
-          <StackPanel MinWidth="180" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[FromDate]}"/>
-            <DatePicker Name="FilterFrom" SelectedDateChanged="FilterDateChanged" AutomationProperties.Name="{Binding Text[FromDate]}"/>
-          </StackPanel>
-          <StackPanel MinWidth="180" Spacing="{DynamicResource primitive.space.1}" Margin="{DynamicResource UiCommandMargin}">
-            <TextBlock Text="{Binding Text[ToDate]}"/>
-            <DatePicker Name="FilterTo" SelectedDateChanged="FilterDateChanged" AutomationProperties.Name="{Binding Text[ToDate]}"/>
-          </StackPanel>
+          <TextBlock Name="FilterCount" Classes="eyebrow" Text="{Binding CountText}" Margin="0,0,20,0" TextWrapping="Wrap"/>
+          <TextBlock Name="AnalyzedPeriod" Classes="metadata" IsVisible="{Binding HasAnalysis}" Text="{Binding AnalysisPeriod}" TextWrapping="Wrap"/>
         </WrapPanel>
-      </Expander>
-      <TextBlock Name="FilterCount" Classes="metadata" Text="{Binding CountText}"/>
-      <TextBlock Name="AnalyzedPeriod" Classes="metadata" IsVisible="{Binding HasAnalysis}" Text="{Binding AnalysisPeriod}"/>
+      </StackPanel>
       <Grid Name="IncidentResultRegion">
-        <ListBox Name="IncidentList" Classes="semantic-list incident-list" ItemsSource="{Binding Rows}" IsVisible="{Binding HasRows}" SelectionChanged="IncidentSelected" AutomationProperties.Name="{Binding Text[Incidents]}" MinHeight="260">
+        <ListBox Name="IncidentList" Classes="semantic-list incident-list" ItemsSource="{Binding Rows}" IsVisible="{Binding HasRows}" SelectionChanged="IncidentSelected"
+                 ContainerPrepared="IncidentContainerPrepared" AutomationProperties.Name="{Binding Text[Incidents]}" MinHeight="260">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel CacheLength="0"/>
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="a:IncidentRow">
-              <c:IncidentListRow/>
+              <c:IncidentRowSurface PriorityBrush="{DynamicResource AppError}" ContextBrush="{DynamicResource AppAttention}"
+                                    GuideBrush="{DynamicResource AppMuted}" GuideWidth="{DynamicResource component.selection.indicatorWidth}"
+                                    Inset="{DynamicResource UiSurfacePadding}" LineSpacing="{DynamicResource primitive.space.1}"
+                                    SeparatorBrush="{DynamicResource AppBorder}"/>
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>

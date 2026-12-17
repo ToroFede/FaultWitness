@@ -3,6 +3,14 @@
   "primitive": {
     "color": {
       "$type": "color",
+      "traceDeep": { "$value": "#09283B" },
+      "traceNight": { "$value": "#091928" },
+      "traceBlue": { "$value": "#125671" },
+      "traceTeal": { "$value": "#086766" },
+      "traceWave": { "$value": "#4ABED1" },
+      "traceMint": { "$value": "#77F5CE" },
+      "traceLight": { "$value": "#F6FFFC" },
+      "traceSubtle": { "$value": "#C2E5EA" },
       "neutral0": {
         "$value": "#FFFFFF"
       },
@@ -112,22 +120,22 @@
     "fontSize": {
       "$type": "dimension",
       "caption": {
-        "$value": 12
-      },
-      "secondary": {
-        "$value": 13
-      },
-      "body": {
         "$value": 14
       },
+      "secondary": {
+        "$value": 14
+      },
+      "body": {
+        "$value": 16
+      },
       "row": {
-        "$value": 15
+        "$value": 16
       },
       "section": {
-        "$value": 20
+        "$value": 18
       },
       "page": {
-        "$value": 28
+        "$value": 30
       }
     }
   },
@@ -136,25 +144,28 @@
       "color": {
         "$type": "color",
         "canvas": {
-          "$value": "{primitive.color.neutral25}"
+          "$value": "#F1F5F3"
         },
         "surface": {
           "$value": "{primitive.color.neutral0}"
         },
         "surfaceMuted": {
-          "$value": "{primitive.color.neutral50}"
+          "$value": "#E7F1EE"
         },
         "text": {
-          "$value": "#17202B"
+          "$value": "#1E3033"
         },
         "textMuted": {
-          "$value": "{primitive.color.neutral600}"
+          "$value": "#465F5D"
         },
         "border": {
-          "$value": "{primitive.color.neutral200}"
+          "$value": "#D7E2DE"
         },
         "accent": {
-          "$value": "{primitive.color.blue500}"
+          "$value": "#056965"
+        },
+        "accentForeground": {
+          "$value": "#FFFFFF"
         },
         "attention": {
           "$value": "{primitive.color.amber600}"
@@ -175,10 +186,10 @@
           "$value": "{semantic.light.color.surfaceMuted}"
         },
         "accentHover": {
-          "$value": "{primitive.color.blue600}"
+          "$value": "#066A66"
         },
         "accentPressed": {
-          "$value": "{primitive.color.blue700}"
+          "$value": "#055855"
         }
       }
     },
@@ -186,25 +197,28 @@
       "color": {
         "$type": "color",
         "canvas": {
-          "$value": "{primitive.color.neutral950}"
+          "$value": "#121B1C"
         },
         "surface": {
-          "$value": "{primitive.color.neutral900}"
+          "$value": "#1B2829"
         },
         "surfaceMuted": {
-          "$value": "{primitive.color.neutral850}"
+          "$value": "#243334"
         },
         "text": {
-          "$value": "#F1F4F8"
+          "$value": "#E5EFEC"
         },
         "textMuted": {
-          "$value": "#A9BCD2"
+          "$value": "#B5C9C3"
         },
         "border": {
-          "$value": "#344860"
+          "$value": "#3C504D"
         },
         "accent": {
-          "$value": "{primitive.color.blue400}"
+          "$value": "#78D5C2"
+        },
+        "accentForeground": {
+          "$value": "#122222"
         },
         "attention": {
           "$value": "{primitive.color.amber300}"
@@ -225,10 +239,10 @@
           "$value": "{semantic.dark.color.surfaceMuted}"
         },
         "accentHover": {
-          "$value": "{primitive.color.blue300}"
+          "$value": "#91E2D2"
         },
         "accentPressed": {
-          "$value": "{primitive.color.blue200}"
+          "$value": "#B2EEE2"
         }
       }
     }
@@ -263,7 +277,7 @@
       },
       "compactMinWidth": {
         "$type": "dimension",
-        "$value": 160
+        "$value": 76
       }
     },
     "layout": {
@@ -351,7 +365,7 @@
       },
       "lightCanvasOpacity": {
         "$type": "number",
-        "$value": 0.9
+        "$value": 0.96
       }
     }
   },

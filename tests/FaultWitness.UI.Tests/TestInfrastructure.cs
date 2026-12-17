@@ -16,6 +16,8 @@ public static class TestApplication
 
 internal sealed class TestServices : IAppServices
 {
+    public string? DataDirectory { get; init; }
+    public IDumpInspector? DumpInspector { get; set; }
     public CaptureWorkflow? Capture { get; set; }
     public UserSettings Settings { get; set; } = new(Language: "en");
     public ScanResult Result { get; set; } = SyntheticResults.Create(3);
@@ -24,6 +26,7 @@ internal sealed class TestServices : IAppServices
     public bool FailHistory { get; set; }
     public bool FailHistoryLoad { get; set; }
     public bool WaitForHistoryCancellation { get; set; }
+    public bool WaitForSaveCancellation { get; set; }
     public int HistoryLoads { get; private set; }
     public int AnalysisCalls { get; private set; }
     public bool SourceUnavailable { get; set; }
@@ -59,7 +62,12 @@ internal sealed class TestServices : IAppServices
     }
     public IReadOnlyList<FaultWitness.Storage.StoredScan> History { get; set; } = [];
     public Task SaveAsync(ScanResult result, int retentionDays, FaultWitness.Storage.ScanHistoryMetadata metadata, CancellationToken token)
-    { if (FailHistory) throw new IOException("synthetic"); Saved++; return Task.CompletedTask; }
+    {
+        if (WaitForSaveCancellation) return Task.Delay(Timeout.Infinite, token);
+        if (FailHistory) throw new IOException("synthetic");
+        Saved++;
+        return Task.CompletedTask;
+    }
     public async Task<IReadOnlyList<FaultWitness.Storage.StoredScan>> LoadHistoryAsync(CancellationToken token)
     {
         HistoryLoads++;

@@ -337,7 +337,7 @@ public sealed class CorePagesAxamlTests
                     AppPage.Incidents => original.FindControl<TextBox>("IncidentSearch")!,
                     _ => original.FindControl<ListBox>("HistoryList")!
                 };
-                var titleKey = page switch { AppPage.Home => "Home", AppPage.Analyze => "Analyze", AppPage.Incidents => "Incidents", _ => "History" };
+                var titleKey = page switch { AppPage.Home => "DashboardTitle", AppPage.Analyze => "Analyze", AppPage.Incidents => "Incidents", _ => "History" };
 
                 foreach (var language in Locales)
                 foreach (var theme in new[] { AppTheme.System, AppTheme.Light, AppTheme.Dark })

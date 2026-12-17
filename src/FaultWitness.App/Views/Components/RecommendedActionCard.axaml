@@ -1,10 +1,29 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" x:Class="FaultWitness.App.Views.Components.RecommendedActionCard" x:DataType="p:IncidentDetailPresentation">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Components.RecommendedActionCard" x:DataType="p:IncidentDetailPresentation">
   <Border Classes="action-surface">
     <StackPanel Spacing="{DynamicResource primitive.space.2}">
-      <TextBlock Classes="level-one" Text="{Binding Text[BestNextStep]}"/>
-      <TextBlock Text="{Binding BestNextStep}"/>
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource primitive.space.2}">
+        <TextBlock Classes="level-one" Text="{Binding Text[BestNextStep]}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+        <Border Grid.Column="1" Classes="diagnostic-status attention" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="{DynamicResource primitive.space.1}">
+            <Ellipse Classes="diagnostic-status-dot attention"/>
+            <TextBlock Text="{Binding Text[DiagnosticStatusRecommended]}"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <TextBlock Text="{Binding BestNextStep}" TextWrapping="Wrap"/>
+      <Button Name="FollowIssue" Classes="primary-action" IsVisible="{Binding CanFollow}" Click="StartFollowUp" HorizontalAlignment="Left" AutomationProperties.Name="{Binding Text[TrackFollow]}">
+        <TextBlock Text="{Binding Text[TrackFollow]}"/>
+      </Button>
+      <Button Name="OpenTimeline" Classes="primary-action" IsVisible="{Binding OfferTimeline}"
+              Click="JumpToTimeline" HorizontalAlignment="Left" AutomationProperties.Name="{Binding Text[TrackTimeline]}">
+        <TextBlock Text="{Binding Text[TrackTimeline]}" TextWrapping="Wrap"/>
+      </Button>
       <Expander Name="WhyStep" Classes="semantic-disclosure" Header="{Binding Text[WhyThisTest]}" AutomationProperties.Name="{Binding Text[WhyThisTest]}">
-        <TextBlock Text="{Binding Text[WhyEvidenceFirst]}"/>
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding Why}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding CheckResult}" IsVisible="{Binding HasAnalysisResult}" Classes="metadata" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding Text[TrackLocalOnly]}" Classes="metadata" IsVisible="{Binding ImportedOnly}" TextWrapping="Wrap"/>
+        </StackPanel>
       </Expander>
     </StackPanel>
   </Border>

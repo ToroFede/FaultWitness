@@ -4,6 +4,7 @@
     "amd_tdr_141",
     "app_crash_outside_tdr_window",
     "application_crash",
+    "application_crash_detail",
     "application_crash_with_wer",
     "application_crash_with_wer_and_reliability",
     "application_hang",

@@ -27,7 +27,7 @@ public sealed class WhatChangedPresentationTests
         using var viewModel = new MainViewModel(new TestServices { Result = result }); var window = new MainWindow(viewModel); window.Show();
         try
         {
-            window.ViewModel.SetResult(result); window.ViewModel.Select(window.ViewModel.AllRows[0]); window.ViewModel.Navigate(AppPage.Detail); window.UpdateLayout();
+            window.ViewModel.SetResult(result); window.ViewModel.SetDashboardMode(DashboardMode.Advanced); window.ViewModel.Select(window.ViewModel.AllRows[0]); window.ViewModel.Navigate(AppPage.Detail); window.UpdateLayout();
             var text = VisibleText(window);
             Assert.Contains(window.ViewModel.Text.Get("ChangesNearFirst"), text, StringComparison.Ordinal);
             var changes = window.GetVisualDescendants().OfType<Expander>().Single(item => item.Name == "WhatChanged");
@@ -50,7 +50,7 @@ public sealed class WhatChangedPresentationTests
     public void Detail_WithoutContextSaysNotExamined()
     {
         using var viewModel = new MainViewModel(new TestServices()); var window = new MainWindow(viewModel); window.Show();
-        try { window.ViewModel.SetResult(SyntheticResults.Create(1)); window.ViewModel.Select(window.ViewModel.AllRows[0]); window.ViewModel.Navigate(AppPage.Detail); window.UpdateLayout(); Assert.Contains(window.ViewModel.Text.Get("ChangesNotExamined"), VisibleText(window), StringComparison.Ordinal); }
+        try { window.ViewModel.SetResult(SyntheticResults.Create(1)); window.ViewModel.SetDashboardMode(DashboardMode.Advanced); window.ViewModel.Select(window.ViewModel.AllRows[0]); window.ViewModel.Navigate(AppPage.Detail); window.UpdateLayout(); Assert.Contains(window.ViewModel.Text.Get("ChangesNotExamined"), VisibleText(window), StringComparison.Ordinal); }
         finally { window.Close(); }
     }
 

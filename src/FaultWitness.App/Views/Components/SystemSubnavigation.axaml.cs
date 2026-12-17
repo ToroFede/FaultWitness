@@ -10,13 +10,15 @@ namespace FaultWitness.App.Views.Components;
 public sealed partial class SystemSubnavigation : UserControl
 {
     public event Action? InformationRequested;
+    public event Action? ProgramsRequested;
     public event Action? ReadinessRequested;
 
     public SystemSubnavigation() => AvaloniaXamlLoader.Load(this);
 
-    public void Refresh(LocalizedLabels text, bool readinessSelected)
+    public void Refresh(LocalizedLabels text, bool readinessSelected, string programsLabel, bool programsSelected = false)
     {
-        SetDestination("SystemInformation", text["SystemInformation"], !readinessSelected);
+        SetDestination("SystemInformation", text["SystemInformation"], !readinessSelected && !programsSelected);
+        SetDestination("SystemPrograms", programsLabel, programsSelected);
         SetDestination("SystemReadiness", text["Readiness"], readinessSelected);
     }
 
@@ -34,5 +36,6 @@ public sealed partial class SystemSubnavigation : UserControl
 
     private string FindResourceLabel(string key) => DataContext is LocalizedLabels text ? text[key] : key;
     private void ShowInformation(object? sender, RoutedEventArgs args) => InformationRequested?.Invoke();
+    private void ShowPrograms(object? sender, RoutedEventArgs args) => ProgramsRequested?.Invoke();
     private void ShowReadiness(object? sender, RoutedEventArgs args) => ReadinessRequested?.Invoke();
 }

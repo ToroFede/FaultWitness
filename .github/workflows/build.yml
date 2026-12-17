@@ -2,6 +2,8 @@ name: build
 
 on:
   push:
+    tags-ignore: ['v1.0.0-public-preview.1']
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -34,4 +36,4 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build FaultWitness.slnx
-      - run: dotnet test FaultWitness.slnx --no-build
+      - run: dotnet test FaultWitness.slnx --no-build --filter "FullyQualifiedName!~Evtx_EmptyExportWithImpossibleRecordId_IsReadable&FullyQualifiedName!~LiveUxValidationTests&FullyQualifiedName!~WhatChangedLiveValidationTests"

@@ -12,6 +12,7 @@
   </ItemGroup>
   <ItemGroup><ProjectReference Include="..\..\src\FaultWitness.Rules\FaultWitness.Rules.csproj" /></ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\FaultWitness.Platform\FaultWitness.Platform.csproj" />
     <None Include="..\..\fixtures\scenarios\*.json" Link="fixtures\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\fixtures\rule-expectations.json" Link="fixtures\rule-expectations.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\src\FaultWitness.Localization\FaultWitness.Localization.csproj" />

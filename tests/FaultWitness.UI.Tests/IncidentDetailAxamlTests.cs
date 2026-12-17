@@ -7,20 +7,24 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using FaultWitness.App;
 using FaultWitness.App.Presentation;
 using FaultWitness.App.Views.Pages;
 using FaultWitness.Core;
 using FaultWitness.Localization;
 using FaultWitness.Export;
+using FaultWitness.Rules;
 
 namespace FaultWitness.UI.Tests;
 
 [Trait("Suite", "IncidentDetailAxaml")]
 public sealed class IncidentDetailAxamlTests
 {
-    private static readonly string[] SectionNames = ["IdentityRegion", "NextStepRegion", "AssessmentLimitsRegion", "MaterialCoverageRegion", "KeyEvidenceRegion", "FullTimeline", "WhatChanged", "Patterns", "Hypotheses", "OtherSteps", "FullCoverage", "TechnicalData"];
-    private static readonly string[] ClosedNames = ["FullTimeline", "WhatChanged", "Patterns", "Hypotheses", "OtherSteps", "FullCoverage", "TechnicalData"];
+    private static readonly JsonSerializerOptions FixtureOptions = new() { Converters = { new JsonStringEnumConverter() } };
+    private static readonly string[] SectionNames = ["IdentityRegion", "DumpAnalysisRegion", "ObservedFactsRegion", "NextStepRegion", "AssessmentLimitsRegion", "MaterialCoverageRegion", "KeyEvidenceRegion", "EpisodeStory", "FullTimeline", "WhatChanged", "Patterns", "EvaluateAlternatives", "Hypotheses", "OtherSteps", "FullCoverage", "TechnicalData"];
+    private static readonly string[] ClosedNames = ["TechnicalIncidentFacts", "DiagnosticSourceRecords", "EpisodeStory", "FullTimeline", "WhatChanged", "Patterns", "EvaluateAlternatives", "Hypotheses", "OtherSteps", "FullCoverage", "TechnicalData"];
     [Theory]
     [InlineData("restart")][InlineData("graphics")][InlineData("application")][InlineData("groups")]
     [InlineData("partial")][InlineData("denied")][InlineData("not-examined")][InlineData("changes")]
@@ -76,9 +80,8 @@ public sealed class IncidentDetailAxamlTests
         try
         {
             var view = Detail(window);
-            var sections = view.FindControl<StackPanel>("DetailSections")!;
-            Assert.Equal(SectionNames,
-                sections.Children.Skip(1).Select(item => item.Name));
+            var sections = view.FindControl<FaultWitness.App.Views.Components.IndependentColumnsPanel>("DetailColumns")!;
+            Assert.Equal(SectionNames, sections.Children.Select(item => item.Name));
             var text = VisibleText(view);
             var model = (IncidentDetailPresentation)view.DataContext!;
             Assert.Contains(model.ObservedSummary, text, StringComparison.Ordinal);
@@ -94,7 +97,10 @@ public sealed class IncidentDetailAxamlTests
             var assessment = view.GetVisualDescendants().OfType<TextBlock>().Single(item => item.Text == model.Interpretations[0]);
             var limits = view.GetVisualDescendants().OfType<TextBlock>().Single(item => item.Text == model.Limitations[0]);
             Assert.True(assessment.TranslatePoint(default, view)!.Value.Y < limits.TranslatePoint(default, view)!.Value.Y);
-            Assert.True(limits.TranslatePoint(default, view)!.Value.Y < view.FindControl<Control>("KeyEvidenceRegion")!.TranslatePoint(default, view)!.Value.Y);
+            var limitPoint = limits.TranslatePoint(default, view)!.Value;
+            var evidencePoint = view.FindControl<Control>("KeyEvidenceRegion")!.TranslatePoint(default, view)!.Value;
+            Assert.True(limitPoint.X > evidencePoint.X || limitPoint.Y < evidencePoint.Y,
+                "Limits should appear beside the evidence in the wide layout or before it in the compact layout.");
             Assert.True(limits.TranslatePoint(default, view)!.Value.Y < 900, "Causal limits should occur in the first viewport/short scroll.");
         }
         finally { window.Close(); }
@@ -218,6 +224,88 @@ public sealed class IncidentDetailAxamlTests
     }
 
     [AvaloniaFact]
+    public void SyntheticCrashFixture_ShowsSharedFactsCoverageSourcesAndRendersScreenshot()
+    {
+        var result = ApplicationCrashDetailFixture();
+        var crashes = result.Incidents.Where(item => item.Category == IncidentCategory.ApplicationCrash).OrderBy(item => item.StartTimeUtc).ToArray();
+        Assert.Equal(2, crashes.Length);
+        Assert.Single(result.Incidents, item => item.Category == IncidentCategory.Power);
+        Assert.Contains(crashes[0].SourceEvents, item => item.SourceType == SourceType.Wer);
+
+        var text = new LocalizationService();
+        var row = new IncidentRow(crashes[0], text, 1);
+        var model = new IncidentDetailPresentation();
+        model.Refresh(row, result, text, text.Get("LocalSystem"));
+        Assert.Contains(model.EssentialFacts, item => item.Label == text.Get("DetailApplicationExecutable") && item.Value == "RenderBench.exe");
+        Assert.Contains(model.EssentialFacts, item => item.Label == text.Get("DetailFaultingModule") && item.Value == "CanvasRuntime.dll");
+        var exception = Assert.Single(model.EssentialFacts, item => item.Label == text.Get("DetailExceptionCode"));
+        Assert.Equal("0xC0000005", exception.Value);
+        Assert.Contains("access violation", exception.Meaning, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("original cause", exception.Meaning, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(model.TechnicalFacts, item => item.Label == text.Get("DetailApplicationVersion") && item.Value == "3.4.1.0");
+        Assert.Contains(model.TechnicalFacts, item => item.Label == text.Get("DetailModuleVersion") && item.Value == "2.8.0.0");
+        Assert.Contains(model.TechnicalFacts, item => item.Label == text.Get("DetailFaultOffset") && item.Value == "0000000000004A2B");
+        Assert.Contains(model.TechnicalFacts, item => item.Label == text.Get("DetailReportIdentifier") && item.Value == "synthetic-report-01");
+        Assert.Contains(model.DiagnosticSources, item => item.Source.SourceType == SourceType.Wer && item.Details.Contains("Report.wer", StringComparison.Ordinal));
+        Assert.Contains(model.CoverageRows, item => item.Source.State == CoverageState.Partial && item.IsLimited);
+        Assert.Contains(model.CoverageRows, item => item.Source.State == CoverageState.Complete && item.IsComplete);
+
+        var markdown = ReportExporter.ToMarkdown(result, new ExportPrivacyOptions(Detailed: true), text);
+        Assert.Contains("0xC0000005", markdown, StringComparison.Ordinal);
+        Assert.Contains(text.Get("DiagnosticExceptionBreakpoint"), markdown, StringComparison.Ordinal);
+        Assert.Contains("synthetic-report-02", markdown, StringComparison.Ordinal);
+        Assert.Contains(text.Get("DetailSourcesAndProvenance"), markdown, StringComparison.Ordinal);
+        Assert.Contains("<redacted>", markdown, StringComparison.Ordinal);
+        Assert.DoesNotContain("AppData", markdown, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("AppData", ReportExporter.ToJson(result, new ExportPrivacyOptions(Detailed: true)), StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("synthetic-private-user", markdown, StringComparison.Ordinal);
+        Assert.DoesNotContain("synthetic-private-user", ReportExporter.ToJson(result, new ExportPrivacyOptions(Detailed: true)), StringComparison.Ordinal);
+
+        var window = Open(result);
+        try
+        {
+            window.ViewModel.Select(window.ViewModel.AllRows.Single(item => item.Incident.Id == crashes[0].Id));
+            window.Width = 1280; window.Height = 900; window.UpdateLayout();
+            var view = Detail(window);
+            var projection = (IncidentDetailPresentation)view.DataContext!;
+            var visible = VisibleText(view);
+            Assert.Contains("RenderBench.exe", visible, StringComparison.Ordinal);
+            Assert.Contains("0xC0000005", visible, StringComparison.Ordinal);
+            Assert.Contains("access violation", visible, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(projection.BestNextStep, visible, StringComparison.Ordinal);
+            Assert.Contains(text.Get("DiagnosticStatusRecommended"), visible, StringComparison.Ordinal);
+            Assert.Contains(text.Get("CoveragePartial"), visible, StringComparison.Ordinal);
+            Assert.False(view.FindControl<Expander>("TechnicalIncidentFacts")!.IsExpanded);
+            Assert.False(view.FindControl<Expander>("DiagnosticSourceRecords")!.IsExpanded);
+            AssertNoOverflow(view);
+
+            foreach (var width in new[] { 560, 1280 })
+            {
+                window.Width = width; window.UpdateLayout();
+                AssertNoOverflow(view);
+            }
+            window.Width = 1280; window.UpdateLayout();
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick(3);
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("The detailed synthetic incident did not render.");
+            Assert.True(frame.PixelSize.Width > 0);
+            var screenshot = Environment.GetEnvironmentVariable("FAULTWITNESS_STAGE1_SCREENSHOT");
+            if (!string.IsNullOrWhiteSpace(screenshot))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(screenshot)!);
+                frame.Save(screenshot, new PngBitmapEncoderOptions());
+                window.ViewModel.ChangeSettings(window.ViewModel.Settings with { Theme = AppTheme.Dark });
+                window.UpdateLayout();
+                Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick(3);
+                using var darkFrame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("The dark detailed incident did not render.");
+                darkFrame.Save(Path.Combine(Path.GetDirectoryName(screenshot)!, Path.GetFileNameWithoutExtension(screenshot) + "-dark.png"), new PngBitmapEncoderOptions());
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void BoundedPass2aVisualMatrix_RendersFortySyntheticCases()
     {
         var output = Environment.GetEnvironmentVariable("FAULTWITNESS_PASS2A_VISUAL_OUTPUT");
@@ -259,6 +347,7 @@ public sealed class IncidentDetailAxamlTests
     {
         var window = new MainWindow(new MainViewModel(new TestServices()));
         window.Width = 1280; window.Height = 900; window.Show();
+        window.ViewModel.SetDashboardMode(DashboardMode.Advanced);
         window.ViewModel.SetResult(result, imported);
         window.ViewModel.Select(window.ViewModel.AllRows.Single(row => row.Incident.Id == result.Incidents[0].Id));
         window.UpdateLayout();
@@ -294,5 +383,17 @@ public sealed class IncidentDetailAxamlTests
         if (name == "denied") result = result with { Coverage = [new(SourceType.CrashArtifact, CoverageState.AccessDenied, null, null, "synthetic")] };
         if (name == "imported") result = result with { Coverage = [new(SourceType.Imported, CoverageState.Partial, result.StartedUtc, result.FinishedUtc, "synthetic")] };
         return result;
+    }
+
+    private sealed record IncidentDetailFixture(string Name, string Description, List<NormalizedEvent> Events, List<SourceCoverage> Coverage);
+
+    private static ScanResult ApplicationCrashDetailFixture()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "fixtures", "application_crash_detail.json");
+        var fixture = JsonSerializer.Deserialize<IncidentDetailFixture>(File.ReadAllText(path), FixtureOptions)
+            ?? throw new InvalidDataException("application_crash_detail fixture is empty.");
+        var start = fixture.Events.Min(item => item.TimestampUtc);
+        var end = fixture.Events.Max(item => item.TimestampUtc);
+        return new IncidentAnalyzer(RuleCatalog.CreateDefault()).Analyze(new EventBatch(fixture.Events, fixture.Coverage), start, end);
     }
 }

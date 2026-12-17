@@ -152,7 +152,7 @@ public sealed class IncidentExplainabilityTests
         window.Show();
         try
         {
-            vm.SetResult(Pass2FFixtures.Result()); vm.Select(vm.AllRows[0]); CaptureAxamlTests.Settle(window);
+            vm.SetResult(Pass2FFixtures.Result()); vm.SetDashboardMode(DashboardMode.Advanced); vm.Select(vm.AllRows[0]); CaptureAxamlTests.Settle(window);
             var subject = window.GetVisualDescendants().OfType<TextBlock>().Single(item => item.Name == "IncidentSubject");
             var siblings = ((StackPanel)subject.Parent!).Children.Select(item => item.Name).ToArray();
             Assert.True(Array.IndexOf(siblings, "IncidentSubject") < Array.IndexOf(siblings, "IncidentRecordedAt"));

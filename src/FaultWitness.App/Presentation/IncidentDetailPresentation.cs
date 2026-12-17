@@ -6,7 +6,7 @@ using FaultWitness.Localization;
 namespace FaultWitness.App.Presentation;
 
 /// <summary>Lossless presentation of an existing incident. Never evaluates rules or ranks evidence/actions.</summary>
-public sealed class IncidentDetailPresentation : INotifyPropertyChanged
+public sealed partial class IncidentDetailPresentation : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     public Incident Incident { get; private set; } = null!;
@@ -20,14 +20,22 @@ public sealed class IncidentDetailPresentation : INotifyPropertyChanged
     public string Recurrence { get; private set; } = string.Empty;
     public string BestNextStep { get; private set; } = string.Empty;
     public IReadOnlyList<string> ActionKeys { get; private set; } = [];
+    public IReadOnlyList<DiagnosticFactProjection> EssentialFacts { get; private set; } = [];
+    public IReadOnlyList<DiagnosticFactProjection> TechnicalFacts { get; private set; } = [];
+    public IReadOnlyList<IncidentSourceProjection> DiagnosticSources { get; private set; } = [];
+    public string DiagnosticSourcesTitle { get; private set; } = string.Empty;
     public IReadOnlyList<string> Interpretations { get; private set; } = [];
     public IReadOnlyList<string> Limitations { get; private set; } = [];
     public IReadOnlyList<string> Hypotheses { get; private set; } = [];
     public IReadOnlyList<string> OtherActions { get; private set; } = [];
-    public IReadOnlyList<EvidenceGroupPresentation> EvidenceGroups { get; private set; } = [];
-    public IReadOnlyList<EventRecordPresentation> TimelineRows { get; private set; } = [];
-    public IReadOnlyList<EventRecordPresentation> TechnicalRows { get; private set; } = [];
-    public IReadOnlyList<CoverageRowPresentation> CoverageRows { get; private set; } = [];
+    public IReadOnlyList<IncidentEvidenceGroupProjection> EvidenceGroups { get; private set; } = [];
+    private EventRecordPresentation[]? timelineRows;
+    private EventRecordPresentation[]? technicalRows;
+    public IReadOnlyList<EventRecordPresentation> TimelineRows => timelineRows ??= Incident is null ? [] :
+        Incident.SourceEvents.OrderBy(item => item.TimestampUtc).Select(item => Record(item, labels!, true)).ToArray();
+    public IReadOnlyList<EventRecordPresentation> TechnicalRows => technicalRows ??= Incident is null ? [] :
+        Incident.SourceEvents.Select(item => Record(item, labels!, false)).ToArray();
+    public IReadOnlyList<DiagnosticCoverageProjection> CoverageRows { get; private set; } = [];
     public IReadOnlyList<string> CoverageLimitations { get; private set; } = [];
     public string TimelineTitle { get; private set; } = string.Empty;
     public string ChangeSummary { get; private set; } = string.Empty;
@@ -38,47 +46,75 @@ public sealed class IncidentDetailPresentation : INotifyPropertyChanged
     public string FirstLatest { get; private set; } = string.Empty;
     public string ReportContext { get; private set; } = string.Empty;
     public string TechnicalContext { get; private set; } = string.Empty;
+    public CrashComparison? Comparison { get; private set; }
+    public bool HasComparison => Comparison is not null;
     public bool HasPattern { get; private set; }
+    public IReadOnlyList<DumpArtifactPresentation> DumpArtifacts { get; private set; } = [];
+    public bool ShowDumpPanel { get; private set; }
+    public bool HasNoDumpArtifacts => DumpArtifacts.Count == 0;
+    public bool DumpReading { get; private set; }
+    public bool DumpIdle => !DumpReading;
+    public bool AnimateDumpProgress { get; private set; }
+    public void SetDumpReading(bool reading)
+    {
+        if (DumpReading == reading) return;
+        DumpReading = reading;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DumpReading)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DumpIdle)));
+    }
+
     public bool HasHypotheses => Hypotheses.Count > 0;
     public bool HasOtherActions => OtherActions.Count > 0;
     public bool HasLowChanges => LowChanges.Count > 0;
     public bool HasNoCoverage => CoverageRows.Count == 0;
     public bool HasCoverageLimitations => CoverageLimitations.Count > 0;
+    public bool HasEssentialFacts => EssentialFacts.Count > 0;
+    public bool HasTechnicalFacts => TechnicalFacts.Count > 0;
+    public bool HasDiagnosticFacts => HasEssentialFacts || HasTechnicalFacts;
+    public bool HasDiagnosticSources => DiagnosticSources.Count > 0;
+    public string PriorityLabel { get; private set; } = string.Empty;
+    public bool NeedsAttention { get; private set; }
+    public bool WorthKnowing { get; private set; }
+    private string? ProcessName => EssentialFacts.FirstOrDefault(item => item.Label == Text["DetailApplicationExecutable"])?.Value;
+    public string Headline => ProcessName ?? Title;
+    public bool ShowSubject => ProcessName is null;
 
-    public void Refresh(IncidentRow row, ScanResult result, LocalizationService text, string origin)
+    public void Refresh(IncidentRow row, ScanResult result, LocalizationService text, string origin, bool canInspectDumps = false,
+        bool animateDumpProgress = true, IReadOnlySet<Guid>? searchIds = null, bool imported = false)
     {
         Incident = row.Incident;
+        (guidedOrigin, guidedImport) = (origin, imported);
         Text = new(text);
+        PriorityLabel = row.PriorityText;
+        NeedsAttention = row.Priority == AttentionLevel.Attention;
+        WorthKnowing = row.Priority == AttentionLevel.Knowing;
         Title = row.Title;
         Subject = row.Identity.Subject;
         Source = row.Identity.Source + (row.Identity.EventIdentity.Length == 0 ? string.Empty : " · " + row.Identity.EventIdentity);
         RecordedAt = text.Format("IncidentRecordedAt", Incident.AnchorEvent.TimestampUtc.ToLocalTime().ToString("G", text.Culture));
-        ObservedSummary = row.Assessment;
-        Metadata = row.Timestamp + " · " + row.Strength + " · " + origin;
-        var findings = Incident.Findings.Where(item => item.Disposition != FindingDisposition.Suppressed).ToArray();
-        // Preserve the previous distinct key order. The first action is not rescored or replaced.
-        ActionKeys = findings.SelectMany(item => item.RecommendedActionKeys).Distinct().ToArray();
+        Metadata = row.Strength + " · " + origin;
+        var diagnostic = IncidentDiagnosticSummary.Build(Incident, result.Coverage, text, EvidencePresentation.FriendlyEvent);
+        ObservedSummary = diagnostic.ObservedSummary;
+        ActionKeys = diagnostic.ActionKeys;
         BestNextStep = ActionKeys.Count == 0 ? text.Get("NoActionAvailable") : text.Get(ActionKeys[0]);
-        OtherActions = ActionKeys.Skip(1).Select(text.Get).ToArray();
-        Interpretations = findings.Select(item => text.Get(item.InterpretationKey)).Distinct().ToArray();
-        Limitations = findings.Select(item => text.Get(item.NotEstablishedKey)).Distinct().ToArray();
-        Hypotheses = findings.SelectMany(item => item.HypothesisKeys).Distinct().Select(text.Get).ToArray();
-        // Show every item, including all negative/unknown items. No top-N heuristic or evidence deduplication.
-        EvidenceGroups = Enum.GetValues<EvidenceKind>().Select(kind => new EvidenceGroupPresentation(kind,
-            (kind == EvidenceKind.Positive ? "+" : kind == EvidenceKind.Negative ? "−" : "?") + "  " + text.Get("Evidence" + kind),
-            Incident.Evidence.Where(item => item.Kind == kind).Select(item => new EvidenceItemPresentation(item,
-                EvidencePresentation.Describe(item, result.Coverage, text))).ToArray(), text.Get("NoEvidenceInGroup"))).ToArray();
-        TimelineRows = Incident.SourceEvents.OrderBy(item => item.TimestampUtc).Select(item => Record(item, text, true)).ToArray();
-        TechnicalRows = Incident.SourceEvents.Select(item => Record(item, text, false)).ToArray();
-        TimelineTitle = text.Format("DetailTimelineCount", TimelineRows.Count);
-        CoverageRows = result.Coverage.Select(source => new CoverageRowPresentation(source,
-            text.Get(PresentationPolicy.SourceKey(source)), text.Get("Coverage" + source.State),
-            text.Get("CoverageHelp" + source.State), source.ExaminedFromUtc is null ? text.Get("IntervalUnknown") :
-                text.Format("IntervalValue", source.ExaminedFromUtc.Value.ToLocalTime().ToString("g", text.Culture),
-                    source.ExaminedToUtc?.ToLocalTime().ToString("g", text.Culture) ?? text.Get("NotAvailable")))).ToArray();
-        CoverageLimitations = CoverageRows.Where(item => item.Source.State != CoverageState.Complete)
-            .Select(item => item.Name + " — " + item.State).Distinct().ToArray();
-        if (CoverageRows.Count == 0) CoverageLimitations = [text.Get("CoverageNotChecked")];
+        InitializeAssessment(result, diagnostic, text, searchIds, imported);
+        if (Comparison is not null || Analysis.Hypotheses.Count > 0 || Incident.Category is IncidentCategory.ApplicationHang or IncidentCategory.Power ||
+            Incident.Category == IncidentCategory.ApplicationCrash && ActionKeys.Contains(CrashComparison.Action))
+            BestNextStep = imported ? IncidentDifferential.ForReport(Analysis.PriorityCheck, text) : Analysis.PriorityCheck;
+        OtherActions = ActionKeys.Skip(1).Select(key =>
+            key == CrashComparison.Action && Comparison is not null ? Comparison.FollowUp : text.Get(key)).ToArray();
+        Interpretations = diagnostic.Interpretations;
+        Limitations = diagnostic.Limitations;
+        Hypotheses = diagnostic.Hypotheses;
+        EssentialFacts = diagnostic.EssentialFacts;
+        TechnicalFacts = diagnostic.TechnicalFacts;
+        DiagnosticSources = diagnostic.Sources;
+        DiagnosticSourcesTitle = text.Format("DiagnosticSourceRecords", DiagnosticSources.Count);
+        EvidenceGroups = diagnostic.EvidenceGroups;
+        timelineRows = technicalRows = null;
+        TimelineTitle = text.Format("DetailTimelineCount", Incident.SourceEvents.Count);
+        CoverageRows = diagnostic.CoverageRows;
+        CoverageLimitations = diagnostic.CoverageLimitations;
         var pattern = result.Patterns.FirstOrDefault(item => item.IncidentIds.Contains(Incident.Id));
         HasPattern = pattern is not null;
         var occurrences = pattern is null ? [] : result.Incidents.Where(item => pattern.IncidentIds.Contains(item.Id)).ToArray();
@@ -89,6 +125,18 @@ public sealed class IncidentDetailPresentation : INotifyPropertyChanged
         ReportContext = text.Get(row.SharedReportCount > 1 ? "SharedReportHelp" : "SeparateOccurrence") +
             (row.SharedReportCount > 1 ? " " + row.SharedReport : string.Empty);
         TechnicalContext = ReportContext + (row.DevelopmentContext.Length > 0 ? " " + row.DevelopmentContext : string.Empty);
+        ShowDumpPanel = canInspectDumps && (Incident.DumpArtifacts.Count > 0 ||
+            Incident.Category is IncidentCategory.ApplicationCrash or IncidentCategory.ApplicationHang or IncidentCategory.Audio or
+                IncidentCategory.BugCheck or IncidentCategory.Graphics);
+        AnimateDumpProgress = animateDumpProgress;
+        DumpArtifacts = Incident.DumpArtifacts.Select(artifact =>
+        {
+            var name = Path.GetFileName(artifact.Path);
+            var inspection = diagnostic.Dumps.GetValueOrDefault(artifact.Id);
+            var initial = text.Get(artifact.IsShared ? "DumpLinkSharedCandidate" : "DumpLinkCandidate");
+            return new DumpArtifactPresentation(artifact, name, text.Get("DumpAnalyze"), text.Get("DumpModules"),
+                text.Get("DumpAnalyze") + " · " + name, inspection?.Association ?? initial, inspection);
+        }).ToArray();
         ProjectChanges(text);
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
@@ -146,11 +194,12 @@ public sealed class LocalizedLabels(LocalizationService service)
 {
     public string this[string key] => service.Get(key);
 }
-public sealed record EvidenceItemPresentation(Evidence Source, string Description);
-public sealed record EvidenceGroupPresentation(EvidenceKind Kind, string Heading, IReadOnlyList<EvidenceItemPresentation> Items, string EmptyText)
+public sealed record DumpArtifactPresentation(DumpArtifact Artifact, string Name, string Analyze, string ModulesLabel,
+    string AccessibleName, string Association, DumpPresentation? Inspection)
 {
-    public bool HasNoItems => Items.Count == 0;
+    public bool HasInspection => Inspection is not null;
+    public bool HasModules => Inspection?.Modules.Count > 0;
 }
+
 public sealed record EventRecordPresentation(NormalizedEvent Source, string Heading, string Relation, string Technical, string Raw, string RawTitle);
-public sealed record CoverageRowPresentation(SourceCoverage Source, string Name, string State, string Help, string Interval);
 public sealed record ChangeRowPresentation(RelatedSystemChange Source, string Description, string Details, string DetailsTitle);

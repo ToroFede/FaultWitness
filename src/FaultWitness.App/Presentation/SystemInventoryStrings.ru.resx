@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="InventoryPrograms" xml:space="preserve"><value>Программы</value></data>
+  <data name="InventoryAllCategories" xml:space="preserve"><value>Все категории</value></data>
+  <data name="InventoryNotRead" xml:space="preserve"><value>Прочитайте локальную инвентаризацию, чтобы увидеть оборудование и конфигурацию.</value></data>
+  <data name="InventorySearchHint" xml:space="preserve"><value>Найти запись, значение или источник</value></data>
+  <data name="InventoryProgramSearchHint" xml:space="preserve"><value>Найти название, издателя или состояние</value></data>
+  <data name="InventoryProgramsUnavailable" xml:space="preserve"><value>Текущий сборщик не предоставляет инвентаризацию программ.</value></data>
+  <data name="InventoryNoMatch" xml:space="preserve"><value>По этому запросу ничего не найдено.</value></data>
+  <data name="InventoryNothingReported" xml:space="preserve"><value>Источник не вернул записей.</value></data>
+  <data name="InventoryPartial" xml:space="preserve"><value>Неполные результаты.</value></data>
+  <data name="InventoryResults" xml:space="preserve"><value>{0:N0}–{1:N0} из {2:N0}</value></data>
+  <data name="InventoryPreviousPage" xml:space="preserve"><value>Назад</value></data>
+  <data name="InventoryNextPage" xml:space="preserve"><value>Далее</value></data>
+  <data name="InventorySource" xml:space="preserve"><value>Источник</value></data>
+  <data name="InventorySourceStatus" xml:space="preserve"><value>Состояние источника</value></data>
+  <data name="InventoryGroupMemoryModules" xml:space="preserve"><value>Модули памяти</value></data>
+  <data name="InventoryGroupDisplays" xml:space="preserve"><value>Дисплеи</value></data>
+  <data name="InventoryGroupPower" xml:space="preserve"><value>Электропитание</value></data>
+  <data name="InventoryGroupGaming" xml:space="preserve"><value>Игровые настройки</value></data>
+  <data name="InventoryGroupSecurity" xml:space="preserve"><value>Параметры безопасности</value></data>
+  <data name="InventoryGroupUpdates" xml:space="preserve"><value>Установленные обновления Windows</value></data>
+  <data name="InventoryGroupApplications" xml:space="preserve"><value>Установленные приложения</value></data>
+  <data name="InventoryGroupServices" xml:space="preserve"><value>Службы</value></data>
+  <data name="InventoryGroupStartup" xml:space="preserve"><value>Автозагрузка</value></data>
+  <data name="InventoryMemorySlot" xml:space="preserve"><value>Слот</value></data>
+  <data name="InventoryMemoryManufacturer" xml:space="preserve"><value>Производитель</value></data>
+  <data name="InventoryMemoryPart" xml:space="preserve"><value>Номер изделия</value></data>
+  <data name="InventoryMemoryConfiguredSpeed" xml:space="preserve"><value>Настроенная скорость (МГц)</value></data>
+  <data name="InventoryMemoryType" xml:space="preserve"><value>Тип памяти</value></data>
+  <data name="InventoryDisplayNumber" xml:space="preserve"><value>Номер дисплея</value></data>
+  <data name="InventoryDisplayHeading" xml:space="preserve"><value>Дисплей {0}</value></data>
+  <data name="InventoryDisplayName" xml:space="preserve"><value>Модель</value></data>
+  <data name="InventoryDisplayDesktopMode" xml:space="preserve"><value>Разрешение рабочего стола</value></data>
+  <data name="InventoryDisplaySignalMode" xml:space="preserve"><value>Разрешение активного сигнала</value></data>
+  <data name="InventoryDisplaySignalRefresh" xml:space="preserve"><value>Частота сигнала</value></data>
+  <data name="InventoryDisplayDesktopRefresh" xml:space="preserve"><value>Частота рабочего стола</value></data>
+  <data name="InventoryDisplayDrr" xml:space="preserve"><value>Динамическая частота обновления (DRR)</value></data>
+  <data name="InventoryDisplayHdrSupported" xml:space="preserve"><value>Поддержка HDR</value></data>
+  <data name="InventoryDisplayHdrActive" xml:space="preserve"><value>Вывод HDR</value></data>
+  <data name="InventoryDisplayVrr" xml:space="preserve"><value>Переменная частота обновления (VRR)</value></data>
+  <data name="InventoryDisplaySupportedModes" xml:space="preserve"><value>Режимы, доступные в Windows</value></data>
+  <data name="InventoryActivePowerPlan" xml:space="preserve"><value>Активная схема питания</value></data>
+  <data name="InventoryGameModePreference" xml:space="preserve"><value>Сохранённая настройка игрового режима</value></data>
+  <data name="InventoryGameCapturePreference" xml:space="preserve"><value>Сохранённая настройка записи игр</value></data>
+  <data name="InventoryGameDvrPolicy" xml:space="preserve"><value>Политика Game DVR</value></data>
+  <data name="InventoryVbs" xml:space="preserve"><value>Безопасность на основе виртуализации</value></data>
+  <data name="InventoryCredentialGuard" xml:space="preserve"><value>Credential Guard</value></data>
+  <data name="InventoryMemoryIntegrity" xml:space="preserve"><value>Целостность памяти</value></data>
+  <data name="InventoryDefenderAntivirus" xml:space="preserve"><value>Антивирус Microsoft Defender</value></data>
+  <data name="InventoryDefenderRealTime" xml:space="preserve"><value>Защита Defender в реальном времени</value></data>
+  <data name="InventorySecureBoot" xml:space="preserve"><value>Безопасная загрузка</value></data>
+  <data name="InventoryUpdateIdentifier" xml:space="preserve"><value>Обновление</value></data>
+  <data name="InventoryUpdateDescription" xml:space="preserve"><value>Описание</value></data>
+  <data name="InventoryUpdateInstalledOn" xml:space="preserve"><value>Дата установки по данным Windows</value></data>
+  <data name="InventoryServiceName" xml:space="preserve"><value>Имя службы</value></data>
+  <data name="InventoryServiceDisplayName" xml:space="preserve"><value>Отображаемое имя</value></data>
+  <data name="InventoryServiceState" xml:space="preserve"><value>Текущее состояние</value></data>
+  <data name="InventoryServiceStartMode" xml:space="preserve"><value>Тип запуска</value></data>
+  <data name="InventoryApplicationName" xml:space="preserve"><value>Приложение</value></data>
+  <data name="InventoryApplicationPublisher" xml:space="preserve"><value>Издатель</value></data>
+  <data name="InventoryApplicationVersion" xml:space="preserve"><value>Версия</value></data>
+  <data name="InventoryScope" xml:space="preserve"><value>Область</value></data>
+  <data name="InventoryCurrentUser" xml:space="preserve"><value>Текущий пользователь</value></data>
+  <data name="InventoryAllUsers" xml:space="preserve"><value>Все пользователи</value></data>
+  <data name="InventoryStartupName" xml:space="preserve"><value>Элемент автозагрузки</value></data>
+  <data name="InventoryStartupKind" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="InventoryStartupRun" xml:space="preserve"><value>При входе (Run)</value></data>
+  <data name="InventoryStartupRunOnce" xml:space="preserve"><value>Однократная запись (RunOnce)</value></data>
+  <data name="InventoryStartupFolder" xml:space="preserve"><value>Папка автозагрузки</value></data>
+  <data name="InventoryEnabled" xml:space="preserve"><value>Включено</value></data>
+  <data name="InventoryDisabled" xml:space="preserve"><value>Отключено</value></data>
+  <data name="InventoryEnabledNotRunning" xml:space="preserve"><value>Включено, не работает</value></data>
+  <data name="InventoryRunning" xml:space="preserve"><value>Работает</value></data>
+  <data name="InventoryNotRunning" xml:space="preserve"><value>Не работает</value></data>
+  <data name="InventoryPaused" xml:space="preserve"><value>Приостановлено</value></data>
+  <data name="InventoryPending" xml:space="preserve"><value>Переходное состояние</value></data>
+  <data name="InventoryAutomatic" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="InventoryManual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="InventoryAtBoot" xml:space="preserve"><value>При загрузке системы</value></data>
+  <data name="InventoryBlocked" xml:space="preserve"><value>Заблокировано</value></data>
+  <data name="InventoryAllowed" xml:space="preserve"><value>Разрешено</value></data>
+  <data name="InventoryMemoryNote" xml:space="preserve"><value>Сведения о модулях предоставлены прошивкой. Данные профилей XMP и EXPO недоступны.</value></data>
+  <data name="InventoryDisplaysNote" xml:space="preserve"><value>Только активные выходы рабочего стола. Windows может скрывать режимы при дублировании экранов. Данные VRR для отдельных дисплеев недоступны.</value></data>
+  <data name="InventoryPowerNote" xml:space="preserve"><value>Windows сообщает активную схему питания на момент сбора.</value></data>
+  <data name="InventoryGamingNote" xml:space="preserve"><value>Сохранённые настройки и политики описывают конфигурацию. Доступность зависит от версии Windows.</value></data>
+  <data name="InventorySecurityNote" xml:space="preserve"><value>Отдельные функции по данным Windows. Defender сообщает своё собственное состояние.</value></data>
+  <data name="InventoryDriversNote" xml:space="preserve"><value>Записи о подписанных драйверах дисплеев, мультимедиа и накопителей. Даты относятся к пакетам.</value></data>
+  <data name="InventoryUpdatesNote" xml:space="preserve"><value>Обновления по данным Windows CBS. Этот источник охватывает лишь часть журнала обновлений.</value></data>
+  <data name="InventoryApplicationsNote" xml:space="preserve"><value>Настольные приложения с записью для удаления. Переносные приложения и пакеты Store могут отсутствовать.</value></data>
+  <data name="InventoryServicesNote" xml:space="preserve"><value>Текущее состояние и настроенный тип запуска показаны отдельно.</value></data>
+  <data name="InventoryStartupNote" xml:space="preserve"><value>Записи в Run, RunOnce и локальных папках автозагрузки. Windows может отложить или предотвратить запуск.</value></data>
+  <data name="InventorySystemOverview" xml:space="preserve"><value>Оборудование и настройки этого компьютера.</value></data>
+  <data name="InventoryProgramsOverview" xml:space="preserve"><value>Установленные настольные приложения, службы и записи автозагрузки.</value></data>
+  <data name="InventoryShowSources" xml:space="preserve"><value>Показать источники данных</value></data>
+  <data name="InventoryObservedMinimum" xml:space="preserve"><value>Не менее {0:N0}</value></data>
+  <data name="InventoryDetected" xml:space="preserve"><value>Обнаружено: {0}</value></data>
+  <data name="InventoryCollected" xml:space="preserve"><value>Сбор завершён</value></data>
+  <data name="InventoryUndetected" xml:space="preserve"><value>Не обнаружено</value></data>
+  <data name="InventoryNotApplicable" xml:space="preserve"><value>Неприменимо</value></data>
+  <data name="InventoryReadLocal" xml:space="preserve"><value>Считать сведения о системе</value></data>
+  <data name="InventoryGroupStorage" xml:space="preserve"><value>Физические диски</value></data>
+  <data name="InventoryDisplayRole" xml:space="preserve"><value>Роль экрана</value></data>
+  <data name="InventoryDisplayPrimary" xml:space="preserve"><value>Основной</value></data>
+  <data name="InventoryDisplaySecondary" xml:space="preserve"><value>Дополнительный</value></data>
+  <data name="InventoryDisplayPosition" xml:space="preserve"><value>Положение на рабочем столе (пикс.)</value></data>
+</root>

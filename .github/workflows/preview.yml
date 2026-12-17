@@ -1,0 +1,73 @@
+name: Windows preview
+on:
+  push:
+    branches: ['release/1.0-preview.1']
+    tags: ['v1.0.0-public-preview.1']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/release/1.0-preview.1'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.405
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Validate the release build on synthetic inputs
+        shell: pwsh
+        run: ./scripts/validation/Test-LocalPreview.ps1 -Run preflight
+      - name: Verify the extracted launcher, imports and support summaries
+        shell: pwsh
+        run: ./scripts/Build-PublicPreview.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-preview
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          path: |
+            artifacts/v1/public/FaultWitness-1.0.0-public-preview.1-win-x64.zip
+            artifacts/v1/public/FaultWitness-1.0.0-public-preview.1-examples.zip
+            artifacts/v1/public/SHA256SUMS
+
+  publish:
+    if: github.repository == 'ToroFede/FaultWitness' && github.ref == 'refs/tags/v1.0.0-public-preview.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish the tested bytes for this exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GH_REPO/actions/runs?event=push&branch=release%2F1.0-preview.1&head_sha=$GITHUB_SHA&status=success" \
+            --jq '[.workflow_runs[] | select(.path == ".github/workflows/preview.yml")][0].id // empty')
+          test -n "$run"
+          gh run download "$run" -n windows-preview -D dist
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/docs/1.0/PREVIEW.md?ref=$GITHUB_SHA" > notes.md
+          grep -q 'Windows 11 x64' notes.md
+          cd dist
+          app=FaultWitness-1.0.0-public-preview.1-win-x64.zip
+          examples=FaultWitness-1.0.0-public-preview.1-examples.zip
+          sha256sum "$app" "$examples" > calculated
+          tr -d '\r' < SHA256SUMS | cmp - calculated
+          test "$(unzip -p "$app" '*/manifest.json' | jq -r '.revision')" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
+            --title 'FaultWitness 1.0 Preview 1' --notes-file ../notes.md "$app" "$examples" SHA256SUMS

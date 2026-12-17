@@ -58,7 +58,7 @@ public static class ChangePresentation
 
     public static object ToJsonModel(Incident incident, ExportPrivacyOptions privacy) => new
     {
-        Context = incident.ChangeContext,
+        Context = incident.ChangeContext is { } context ? context with { Coverage = context.Coverage.Select(c => ReportExporter.CleanCoverage(c, privacy)).ToArray() } : null,
         Changes = incident.RelatedChanges.Select(related =>
         {
             var change = SystemChangePrivacy.Sanitize(related.Change);
@@ -68,7 +68,7 @@ public static class ChangePresentation
                 change.TimestampUtc, Category = change.Category.ToString(), Subsystem = change.Subsystem.ToString(),
                 Source = Clean(change.Source), Subject = Clean(change.Subject), SourceReference = Clean(change.SourceReference),
                 PreviousValue = Clean(change.PreviousValue), NewValue = Clean(change.NewValue), Vendor = Clean(change.Vendor),
-                change.Quality, change.UpdateIdentity, Relevance = related.Relevance.ToString(), Timing = related.Timing.ToString(),
+                change.Quality, UpdateIdentity = Clean(change.UpdateIdentity), Relevance = related.Relevance.ToString(), Timing = related.Timing.ToString(),
                 related.OffsetFromFirstObservation, related.ReasonKey
             };
         }),

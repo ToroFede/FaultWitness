@@ -43,7 +43,7 @@ public static class WerParser
         {
             if (!long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var fileTime))
                 throw new InvalidDataException("Invalid WER timestamp.");
-            try { timestamp = DateTimeOffset.FromFileTime(fileTime); }
+            try { timestamp = DateTimeOffset.FromFileTime(fileTime).ToUniversalTime(); }
             catch (ArgumentOutOfRangeException exception) { throw new InvalidDataException("Invalid WER timestamp.", exception); }
             fields["TimestampBasis"] = "EventTime";
         }

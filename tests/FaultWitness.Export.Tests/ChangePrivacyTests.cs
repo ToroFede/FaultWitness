@@ -33,8 +33,8 @@ public sealed class ChangePrivacyTests
             [new RelatedSystemChange(change, ContextualRelevance.High, ChangeTiming.After, TimeSpan.FromMinutes(1), "reason")], "sig")
         { ChangeContext = new ChangeHistoryContext(evt.TimestampUtc, FirstObservationBasis.CurrentScan, false, [new SourceCoverage(SourceType.ChangeHistory, CoverageState.Partial, evt.TimestampUtc.AddDays(-1), evt.TimestampUtc, "detail", "Windows Update")]) };
         var result = new ScanResult([incident], [], evt.TimestampUtc, evt.TimestampUtc);
-        var options = new ExportPrivacyOptions(redact);
-        foreach (var text in new[] { ReportExporter.ToJson(result, options), ReportExporter.ToMarkdown(result, options), ReportExporter.ToHtml(result, options), ReportExporter.ToSupportMarkdown(result, new FaultWitness.Localization.LocalizationService(), false, "v", "r") })
+        var options = new ExportPrivacyOptions(redact, Detailed: true);
+        foreach (var text in new[] { ReportExporter.ToJson(result, options), ReportExporter.ToMarkdown(result, options), ReportExporter.ToHtml(result, options), ReportExporter.ToSupportMarkdown(result, new FaultWitness.Localization.LocalizationService(), false, "v", "r", privacy: options) })
         {
             Assert.DoesNotContain("DEV_SECRET", text, StringComparison.Ordinal);
             Assert.Contains("Changes close in time provide context. They do not prove what caused the incident.", text, StringComparison.Ordinal);

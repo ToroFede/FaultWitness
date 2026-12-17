@@ -2,6 +2,8 @@ using System.Diagnostics.Eventing.Reader;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Management;
+using System.Security.Cryptography;
+using System.Text;
 using System.Xml.Linq;
 using FaultWitness.Core;
 using FaultWitness.Platform;
@@ -23,6 +25,22 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
         return new EventBatch(batches.SelectMany(static batch => batch.Events), batches.SelectMany(static batch => batch.Coverage));
     }
 
+    public static async Task<EventBatch> ReadTrialLogsAsync(DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken token)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(fromUtc, toUtc);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(toUtc, DateTimeOffset.UtcNow);
+        // WER reports can be written after a trial ended. Only the original event
+        // time can place a crash inside it, never the file's modification time.
+        var batches = await Task.WhenAll(Channels.Select(c => ReadEventLogAsync(c, fromUtc, toUtc, token))
+            .Append(ReadWerAsync(fromUtc, toUtc, token))).ConfigureAwait(false);
+        return TrialWindow(batches, fromUtc, toUtc);
+    }
+
+    internal static EventBatch TrialWindow(IReadOnlyList<EventBatch> batches, DateTimeOffset fromUtc, DateTimeOffset toUtc) =>
+        new(batches.SelectMany(b => b.Events)
+            .Where(e => e.TimestampUtc > fromUtc && e.TimestampUtc <= toUtc &&
+                (e.SourceType != SourceType.Wer || e.Field("TimestampBasis") == "EventTime")), batches.SelectMany(b => b.Coverage));
+
     public async Task<IReadOnlyDictionary<string, string>> GetInventoryAsync(CancellationToken cancellationToken) =>
         (await new WindowsSystemInventory().GetAsync(cancellationToken).ConfigureAwait(false)).ToSummary();
 
@@ -34,8 +52,8 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
         var records = new List<NormalizedEvent>();
         try
         {
-            var start = fromUtc.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
-            var end = toUtc.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
+            var start = fromUtc.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ", CultureInfo.InvariantCulture);
+            var end = toUtc.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ", CultureInfo.InvariantCulture);
             var query = new EventLogQuery(channel, PathType.LogName, $"*[System[TimeCreated[@SystemTime >= '{start}' and @SystemTime <= '{end}']]]") { ReverseDirection = true };
             using var reader = new EventLogReader(query);
             for (EventRecord? record = reader.ReadEvent(); record is not null; record = reader.ReadEvent())
@@ -94,6 +112,14 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
         var fields = ParseEventFields(xml);
         fields["OriginalRecordId"] = Value("EventRecordID");
         fields["OriginalChannel"] = channel;
+        var recordId = Guid.NewGuid();
+        if (sourceType == SourceType.Imported)
+        {
+            // System/Computer identifies the origin. EventData may describe a different target.
+            fields["Computer"] = Value("Computer").Trim();
+            if (fields["Computer"].Length > 0 && fields["OriginalRecordId"].Length > 0)
+                recordId = new Guid(SHA256.HashData(Encoding.UTF8.GetBytes(raw)).AsSpan(0, 16));
+        }
         string? process = FirstField(fields, "AppName", "ProcessName");
         string? module = FirstField(fields, "ModuleName", "FaultingModuleName", "FaultModuleName");
         void Alias(string target, params string[] names)
@@ -101,8 +127,14 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
             if (!fields.ContainsKey(target) && FirstField(fields, names) is { } value) fields[target] = value;
         }
         Alias("ReportId", "IntegratorReportId", "ReportIdentifier");
-        if (provider == "Windows Error Reporting" && channel == "Application" && id == 1001 &&
-            FirstField(fields, "EventName") is "APPCRASH" or "BEX" or "BEX64")
+        Alias("AppVersion", "FaultingApplicationVersion");
+        Alias("ModuleVersion", "FaultingModuleVersion");
+        Alias("AppPath", "FaultingApplicationPath");
+        Alias("ProcessCreationTime", "FaultingApplicationStartTime", "AppStartTime");
+        var processId = ParseFaultingProcessId(FirstField(fields, "FaultingProcessId", "ProcessId", "PID"));
+        if (provider.Equals("Windows Error Reporting", StringComparison.OrdinalIgnoreCase) &&
+            channel.Equals("Application", StringComparison.OrdinalIgnoreCase) && id == 1001 &&
+            FirstField(fields, "EventName", "EventType")?.ToUpperInvariant() is "APPCRASH" or "BEX" or "BEX64")
         {
             process ??= FirstField(fields, "P1");
             module ??= FirstField(fields, "P4");
@@ -110,17 +142,28 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
             Alias("ModuleVersion", "P5");
             Alias("ExceptionCode", "P7");
         }
-        if (provider == "Microsoft-Windows-WER-SystemErrorReporting" && channel == "System" && id == 1001)
+        if (id == 1001 && channel.Equals("System", StringComparison.OrdinalIgnoreCase) &&
+            (provider.Equals("Microsoft-Windows-WER-SystemErrorReporting", StringComparison.OrdinalIgnoreCase) ||
+             provider.Equals("BugCheck", StringComparison.OrdinalIgnoreCase)))
         {
-            var first = FirstField(fields, "param1")?.Split(' ', '(')[0];
+            var first = FirstField(fields, "param1")?.TrimStart().Split(' ', '(')[0];
             if (first?.StartsWith("0x", StringComparison.OrdinalIgnoreCase) == true) fields["BugcheckCode"] = first;
             Alias("DumpPath", "param2");
         }
         var version = int.TryParse(Value("Version"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedVersion) ? parsedVersion : (int?)null;
         byte.TryParse(Value("Level"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var level);
-        return new NormalizedEvent(Guid.NewGuid(), sourceType, "Windows", timestamp.ToUniversalTime(), channel, provider,
-            id, version, ToSeverity(level), process, null, module, FirstField(fields, "DeviceName", "DeviceInstanceId", "Device"),
+        return new NormalizedEvent(recordId, sourceType, "Windows", timestamp.ToUniversalTime(), channel, provider,
+            id, version, ToSeverity(level), process, processId, module, FirstField(fields, "DeviceName", "DeviceInstanceId", "Device"),
             fields, sourceReference, raw);
+    }
+
+    private static int? ParseFaultingProcessId(string? value)
+    {
+        if (value is null) return null;
+        var hex = value.StartsWith("0x", StringComparison.OrdinalIgnoreCase);
+        return int.TryParse(hex ? value.AsSpan(2) : value.AsSpan(),
+            hex ? NumberStyles.HexNumber : NumberStyles.Integer, CultureInfo.InvariantCulture, out var pid) && pid > 0
+            ? pid : null;
     }
 
     private static Dictionary<string, string> ParseEventFields(XDocument document)
@@ -145,38 +188,79 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
 
     private static Task<EventBatch> ReadWerAsync(DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken cancellationToken) => Task.Run(() =>
     {
-        var roots = new[]
-        {
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Microsoft", "Windows", "WER", "ReportArchive"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Microsoft", "Windows", "WER", "ReportQueue")
-        };
+        var wer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Microsoft", "Windows", "WER");
+        return ReadWerArchive([Path.Combine(wer, "ReportArchive"), Path.Combine(wer, "ReportQueue")],
+            fromUtc, toUtc, cancellationToken);
+    }, cancellationToken);
+
+    internal static EventBatch ReadWerArchive(IReadOnlyList<string> roots, DateTimeOffset fromUtc, DateTimeOffset toUtc,
+        CancellationToken token, int reportLimit = 512, int entryLimit = 16_384, long bytesRemaining = 32 * 1024 * 1024)
+    {
+        token.ThrowIfCancellationRequested();
         var events = new List<NormalizedEvent>();
-        var anyRoot = false;
-        foreach (var root in roots)
+        var pending = new Stack<(string Path, int Depth)>(roots.Reverse().Select(root => (root, 0)));
+        var options = new System.IO.EnumerationOptions { AttributesToSkip = FileAttributes.ReparsePoint, IgnoreInaccessible = false };
+        var reports = 0;
+        var entries = 0;
+        var examined = false;
+        var accessDenied = false;
+        var limits = new ImportLimits();
+        bool CanContinue() => reports < reportLimit && entries < entryLimit && bytesRemaining > 0;
+        while (pending.TryPop(out var directory) && CanContinue())
         {
-            if (!Directory.Exists(root)) continue;
-            anyRoot = true;
+            token.ThrowIfCancellationRequested();
             try
             {
-                foreach (var file in Directory.EnumerateFiles(root, "Report.wer", SearchOption.AllDirectories))
+                if (!WindowsDumpFile.IsUnredirectedFixedPath(directory.Path, token)) continue;
+                foreach (var item in new DirectoryInfo(directory.Path).EnumerateFileSystemInfos("*", options))
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    var stamp = File.GetLastWriteTimeUtc(file);
-                    try
+                    token.ThrowIfCancellationRequested();
+                    if (!CanContinue()) break;
+                    entries++;
+                    if ((item.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    if ((item.Attributes & FileAttributes.Directory) != 0)
                     {
-                        using var input = File.OpenRead(file);
-                        var parsed = WerParser.Parse(input, stamp, file, new ImportLimits(), cancellationToken) with { SourceType = SourceType.Wer };
-                        if (parsed.TimestampUtc >= fromUtc && parsed.TimestampUtc <= toUtc) events.Add(parsed);
+                        if (directory.Depth < 4) pending.Push((item.FullName, directory.Depth + 1));
+                        continue;
                     }
-                    catch (Exception exception) when (exception is InvalidDataException or IOException or System.Text.DecoderFallbackException) { }
+                    if (!item.Name.Equals("Report.wer", StringComparison.OrdinalIgnoreCase)) continue;
+                    reports++;
+                    var parsed = ReadLocalWerReport(item.FullName, limits, ref bytesRemaining, token);
+                    if (parsed is not null && parsed.TimestampUtc >= fromUtc && parsed.TimestampUtc <= toUtc)
+                        events.Add(parsed);
                 }
+                examined = true;
             }
-            catch (Exception exception) when (exception is UnauthorizedAccessException or IOException) { }
+            catch (Exception exception) when (exception is UnauthorizedAccessException or System.Security.SecurityException)
+            { accessDenied = true; }
+            catch (IOException) { }
         }
-        // Retained WER directories cannot prove that all reports from the requested period still exist.
-        var state = !anyRoot ? CoverageState.Unavailable : CoverageState.Partial;
-        return new EventBatch(events, [new SourceCoverage(SourceType.Wer, state, fromUtc, toUtc, state == CoverageState.Partial ? "coverage.wer_partial" : state == CoverageState.Complete ? "coverage.wer_complete" : "coverage.wer_unavailable")]);
-    }, cancellationToken);
+        // Retention and a bounded walk never establish absence. Only valid EventTime fields anchor observed dates.
+        var observedDates = events.Where(item => item.Field("TimestampBasis") == "EventTime")
+            .Select(item => (DateTimeOffset?)item.TimestampUtc).ToArray();
+        var state = examined || events.Count > 0 ? CoverageState.Partial : accessDenied ? CoverageState.AccessDenied : CoverageState.Unavailable;
+        return new EventBatch(events, [new(SourceType.Wer, state, observedDates.Min(), observedDates.Max(),
+            state == CoverageState.Partial ? "coverage.wer_partial" : "coverage.wer_unavailable")]);
+    }
+
+    private static NormalizedEvent? ReadLocalWerReport(string path, ImportLimits limits, ref long remaining, CancellationToken token)
+    {
+        try
+        {
+            using var input = WindowsDumpFile.OpenReport(path, token, out var observation);
+            if (input is null || input.Length > limits.WerBytes) return null;
+            if (input.Length > remaining)
+            {
+                remaining = 0;
+                return null;
+            }
+            remaining -= input.Length;
+            var parsed = WerParser.Parse(input, observation.WriteUtc, path, limits, token) with { SourceType = SourceType.Wer };
+            return WindowsDumpFile.ReportStillMatches(input, path, observation, token) ? parsed : null;
+        }
+        catch (Exception exception) when (exception is InvalidDataException or IOException or UnauthorizedAccessException or
+            System.Security.SecurityException or System.Text.DecoderFallbackException or ArgumentOutOfRangeException) { return null; }
+    }
 
     private static Task<EventBatch> ReadReliabilityAsync(DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken cancellationToken) => Task.Run(() =>
     {
@@ -214,21 +298,32 @@ public sealed class WindowsDiagnosticsProvider : IPlatformDiagnosticsProvider, I
 
     private static Task<EventBatch> DiscoverCrashArtifactsAsync(DateTimeOffset fromUtc, DateTimeOffset toUtc, CancellationToken cancellationToken) => Task.Run(() =>
     {
-        var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
-        var locations = new[] { Path.Combine(windows, "Minidump"), Path.Combine(windows, "LiveKernelReports"), Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CrashDumps"), Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FaultWitness", "Captures") };
         var events = new List<NormalizedEvent>();
-        foreach (var location in locations.Where(Directory.Exists))
+        var options = new System.IO.EnumerationOptions
+        {
+            RecurseSubdirectories = true, MaxRecursionDepth = 4, AttributesToSkip = FileAttributes.ReparsePoint
+        };
+        foreach (var location in WindowsDumpInspector.Locations())
         {
             try
             {
-                foreach (var file in Directory.EnumerateFiles(location, "*.dmp", SearchOption.AllDirectories))
+                if (!WindowsDumpFile.IsUnredirectedFixedPath(location.Path, cancellationToken)) continue;
+                var files = location.SingleFile ? new[] { location.Path } :
+                    Directory.EnumerateFiles(location.Path, "*.dmp", options);
+                foreach (var file in files.Take(512))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    var stamp = File.GetLastWriteTimeUtc(file);
-                    if (stamp < fromUtc.UtcDateTime || stamp > toUtc.UtcDateTime) continue;
-                    var kind = string.Equals(location, Path.Combine(windows, "Minidump"), StringComparison.OrdinalIgnoreCase) ? "Kernel" : "Unknown";
-                    events.Add(new NormalizedEvent(Guid.NewGuid(), SourceType.CrashArtifact, "Windows", stamp, null, "CrashArtifact", 0, null, IncidentSeverity.Medium, null, null, null, null,
-                        new Dictionary<string, string> { ["FileName"] = Path.GetFileName(file), ["DumpKind"] = kind, ["ClassificationBasis"] = "DiscoveryLocation" }, file));
+                    (Guid Id, DateTime WriteUtc)? discovered;
+                    try { discovered = WindowsDumpFile.Discover(file, location.Origin, cancellationToken); }
+                    catch (Exception exception) when (exception is UnauthorizedAccessException or IOException) { continue; }
+                    if (discovered is not { } sample) continue;
+                    var stamp = sample.WriteUtc;
+                    // Retain nearby files that may have been written after the event window.
+                    if (stamp < fromUtc.UtcDateTime.AddSeconds(-120) || stamp > toUtc.UtcDateTime.AddSeconds(120)) continue;
+                    var kind = location.Origin == DumpOrigin.Application ? "Unknown" : "Kernel";
+                    events.Add(new NormalizedEvent(sample.Id, SourceType.CrashArtifact, "Windows", stamp, null, "CrashArtifact", 0, null, IncidentSeverity.Medium, null, null, null, null,
+                        new Dictionary<string, string> { ["FileName"] = Path.GetFileName(file), ["DumpKind"] = kind,
+                            ["DumpOrigin"] = location.Origin.ToString(), ["ClassificationBasis"] = "DiscoveryLocation" }, file));
                 }
             }
             catch (Exception exception) when (exception is UnauthorizedAccessException or IOException) { }

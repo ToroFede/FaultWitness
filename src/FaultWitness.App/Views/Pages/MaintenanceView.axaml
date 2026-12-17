@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:FaultWitness.App.Presentation" x:Class="FaultWitness.App.Views.Pages.MaintenanceView"
+             x:DataType="p:DiskPresentation" Classes="redesigned">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="{DynamicResource primitive.space.4}">
+      <StackPanel Spacing="{DynamicResource primitive.space.1}">
+        <TextBlock Classes="page-title" Text="{Binding [Maintenance]}"/>
+      </StackPanel>
+      <Border Classes="action-surface" Padding="24">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <Border CornerRadius="14" Background="{DynamicResource AppSurfaceMuted}" Padding="14" VerticalAlignment="Center">
+              <Path Width="28" Height="30" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="2"
+                    Data="M14,1 L27,6 L27,13 Q27,24 14,30 Q1,24 1,13 L1,6 Z M8,16 L12,20 L21,10"/>
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+              <TextBlock Classes="level-one" Text="{Binding [Footprint]}"/>
+              <TextBlock Text="{Binding [ProtectHelp]}"/>
+            </StackPanel>
+          </Grid>
+          <Button Name="PreviewButton" Classes="primary-action" Click="Preview">
+            <TextBlock Text="{Binding [Check]}"/>
+          </Button>
+          <StackPanel Name="FootprintResults" IsVisible="False" Spacing="10">
+            <Border Background="{DynamicResource AppSurfaceMuted}" CornerRadius="{DynamicResource UiSurfaceRadius}" Padding="12">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8" ColumnSpacing="14">
+              <TextBlock Text="{Binding [HistorySpace]}"/>
+              <TextBlock Grid.Column="1" Classes="technical-value" Name="HistorySize" HorizontalAlignment="Right"/>
+              <TextBlock Grid.Row="1" Text="{Binding [OlderCopies]}"/>
+              <TextBlock Grid.Row="1" Grid.Column="1" Classes="technical-value" Name="OtherSize" HorizontalAlignment="Right"/>
+            </Grid>
+            </Border>
+            <TextBlock Classes="row-title" Text="{Binding [Partial]}" Name="PartialCounts" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+            <Expander Name="FootprintBreakdown" Classes="semantic-disclosure" Header="{Binding [Category]}" AutomationProperties.Name="{Binding [Category]}">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="6*,2*,3*,3*" ColumnSpacing="8">
+                  <TextBlock Classes="metadata" Text="{Binding [Category]}"/>
+                  <TextBlock Grid.Column="1" Classes="metadata" Text="{Binding [Files]}" TextAlignment="Right" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Column="2" Classes="metadata" Text="{Binding [Logical]}" TextAlignment="Right" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Column="3" Classes="metadata" Text="{Binding [Allocated]}" TextAlignment="Right" TextWrapping="Wrap"/>
+                </Grid>
+                <ItemsControl Name="ProfileCategories" AutomationProperties.Name="{Binding [Footprint]}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="p:ProfileRow">
+                      <Border BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,1,0,0" Padding="0,7"
+                              AutomationProperties.Name="{Binding AccessibleName}">
+                        <Grid ColumnDefinitions="6*,2*,3*,3*" ColumnSpacing="8">
+                          <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Count}" TextAlignment="Right" TextWrapping="Wrap"/>
+                          <TextBlock Grid.Column="2" Text="{Binding Logical}" TextAlignment="Right" TextWrapping="Wrap"/>
+                          <TextBlock Grid.Column="3" Text="{Binding Allocated}" TextAlignment="Right" TextWrapping="Wrap"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="metadata" Text="{Binding [AllocationNote]}" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Expander>
+            <TextBlock Classes="metadata" Text="{Binding [Protected]}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="action-surface" Padding="24">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="level-one" Text="{Binding [Scope]}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding [Why]}"/>
+          <TextBlock Name="ReadOnly" Text="{Binding [Only]}" IsVisible="False"/>
+          <TextBlock Name="Status" Classes="row-title" AutomationProperties.LiveSetting="Polite"/>
+          <StackPanel Name="Candidate" IsVisible="False" Spacing="{DynamicResource primitive.space.2}">
+            <TextBlock Name="Proposal" Classes="row-title" TextWrapping="Wrap"/>
+            <TextBlock Name="Estimate"/>
+            <TextBlock Text="{Binding [MoveHelp]}" Name="MoveHelp" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding [RecoveryNote]}" TextWrapping="Wrap"/>
+            <CheckBox Name="Selected" IsCheckedChanged="UpdateSelection">
+              <TextBlock Text="{Binding [Select]}"/>
+            </CheckBox>
+            <Button Name="ReviewButton" Classes="secondary-action" IsVisible="False" Click="Review" IsEnabled="False">
+              <TextBlock Name="ActionText"/>
+            </Button>
+            <WrapPanel Name="Confirmation" IsVisible="False">
+              <Button Name="ConfirmButton" Classes="primary-action" Margin="0,0,10,6" Click="Confirm">
+                <TextBlock Text="{Binding [Confirm]}"/>
+              </Button>
+              <Button Name="DeclineButton" Classes="secondary-action" Click="Cancel">
+                <TextBlock Text="{Binding [Stop]}"/>
+              </Button>
+            </WrapPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <StackPanel Name="JournalRegion" IsVisible="False" Spacing="{DynamicResource primitive.space.2}">
+        <TextBlock Classes="level-one" Text="{Binding [Journal]}"/>
+        <ItemsControl Name="Journal">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="p:MaintenanceJournalRow">
+              <Border Classes="inset-row" Margin="0,2">
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="metadata" Text="{Binding Timestamp}" TextWrapping="Wrap"/>
+                  <TextBlock Classes="row-title" Text="{Binding Action}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Result}" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

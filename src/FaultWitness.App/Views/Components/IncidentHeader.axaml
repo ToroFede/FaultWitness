@@ -1,14 +1,98 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Components.IncidentHeader" x:DataType="p:IncidentDetailPresentation">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.eyebrow.difference">
+      <Setter Property="Foreground" Value="{DynamicResource AppAttention}"/>
+    </Style>
+    <Style Selector="TextBlock.technical-value.difference">
+      <Setter Property="Foreground" Value="{DynamicResource AppAttention}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.eyebrow.indeterminate">
+      <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/>
+    </Style>
+  </UserControl.Styles>
   <c:SurfaceCard Classes="hero-card compact-card">
   <StackPanel Spacing="{DynamicResource primitive.space.2}">
-    <TextBlock Classes="page-title" Text="{Binding Title}"/>
-    <TextBlock Name="IncidentSubject" Classes="row-title" Text="{Binding Subject}"/>
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Classes="eyebrow" Text="{Binding Title}" IsVisible="{Binding !ShowSubject}"/>
+        <TextBlock Classes="page-title" Text="{Binding Headline}" TextWrapping="Wrap"/>
+      </StackPanel>
+      <c:TracePoint Grid.Column="1" Classes="signature"/>
+    </Grid>
+    <Border Classes="diagnostic-status" HorizontalAlignment="Left" AutomationProperties.Name="{Binding PriorityLabel}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.1}">
+        <Ellipse Classes="diagnostic-status-dot" Classes.significant="{Binding NeedsAttention}" Classes.attention="{Binding WorthKnowing}"/>
+        <TextBlock Grid.Column="1" Name="IncidentPriority" Text="{Binding PriorityLabel}" TextWrapping="Wrap"/>
+      </Grid>
+    </Border>
+    <TextBlock Name="IncidentSubject" Classes="row-title" Text="{Binding Subject}" IsVisible="{Binding ShowSubject}"/>
     <TextBlock Name="IncidentRecordedAt" Classes="metadata" Text="{Binding RecordedAt}"/>
     <TextBlock Name="IncidentSource" Classes="metadata" Text="{Binding Source}"/>
-    <TextBlock Classes="eyebrow" Text="{Binding Text[WhatHappened]}"/>
     <TextBlock Classes="observed" Text="{Binding ObservedSummary}" AutomationProperties.Name="{Binding Text[WhatHappened]}"/>
     <TextBlock Classes="metadata" Text="{Binding Metadata}"/>
     <TextBlock Classes="metadata" Text="{Binding Recurrence}" IsVisible="{Binding HasPattern}"/>
+    <Expander Name="CompareCrashes" Classes="semantic-disclosure" IsVisible="{Binding HasComparison}"
+              AutomationProperties.Name="{Binding Comparison.Title}" Expanded="RevealComparison" Expanding="PrepareComparison">
+      <Expander.Header>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+          <Viewbox Width="20" Height="20">
+            <Canvas Width="22" Height="22">
+              <Path Data="M3 5 L8 5 Q11 5 11 8 L11 14 Q11 17 14 17 L19 17 M3 17 L7 17 M15 5 L19 5"
+                    Stroke="{DynamicResource AppAccent}" StrokeThickness="1.8" StrokeLineCap="Round"/>
+              <Ellipse Width="6" Height="6" Canvas.Left="1" Canvas.Top="2" Fill="{DynamicResource AppAccent}"/>
+              <Ellipse Width="6" Height="6" Canvas.Left="15" Canvas.Top="14" Fill="{DynamicResource AppAccent}"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Grid.Column="1" Text="{Binding Comparison.Title}" Foreground="{DynamicResource AppAccent}"
+                     FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </Grid>
+      </Expander.Header>
+      <Expander.Tag>
+      <DataTemplate x:DataType="p:IncidentDetailPresentation">
+      <StackPanel Spacing="6">
+        <TextBlock Name="ComparisonReason" Text="{Binding Comparison.Explanation}" TextWrapping="Wrap"/>
+        <TextBlock Name="ComparisonScope" Classes="metadata" Text="{Binding Scope}" TextWrapping="Wrap" IsVisible="{Binding HasScope}"/>
+        <StackPanel Spacing="4" IsVisible="{Binding HasPeerChoice}">
+          <TextBlock Classes="metadata" Text="{Binding ChooseLabel}"/>
+          <ComboBox Name="PeerSelector" HorizontalAlignment="Stretch" ItemsSource="{Binding Choices}" SelectedItem="{Binding CurrentPeer, Mode=OneWay}"
+                    SelectionChanged="PeerChanged" AutomationProperties.Name="{Binding ChooseLabel}"/>
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+          <StackPanel>
+            <TextBlock Classes="eyebrow" Text="{Binding FirstRole}" Foreground="{DynamicResource AppAccent}"/>
+            <TextBlock Classes="row-title" Text="{Binding Comparison.Earlier}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding Comparison.EarlierSource}" TextWrapping="Wrap"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Classes="eyebrow" Text="{Binding SecondRole}"/>
+            <TextBlock Classes="row-title" Text="{Binding Comparison.Later}" TextWrapping="Wrap"/>
+            <TextBlock Classes="metadata" Text="{Binding Comparison.LaterSource}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Comparison.Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="p:CrashField">
+              <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource AppBorder}" Padding="0,4">
+                <StackPanel Spacing="2">
+                  <WrapPanel>
+                    <TextBlock Classes="metadata" Text="{Binding Name}" Margin="0,0,10,0" TextWrapping="Wrap"/>
+                    <TextBlock Classes="eyebrow" Classes.difference="{Binding Changed}" Classes.indeterminate="{Binding Unknown}" Text="{Binding State}" TextWrapping="Wrap"/>
+                  </WrapPanel>
+                  <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <TextBlock Classes="technical-value" Classes.difference="{Binding Changed}" Text="{Binding Earlier}" TextWrapping="Wrap"/>
+                    <TextBlock Grid.Column="1" Classes="technical-value" Classes.difference="{Binding Changed}" Text="{Binding Later}" TextWrapping="Wrap"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{Binding Comparison.Conclusion}" TextWrapping="Wrap"/>
+      </StackPanel>
+      </DataTemplate>
+      </Expander.Tag>
+    </Expander>
   </StackPanel>
   </c:SurfaceCard>
 </UserControl>

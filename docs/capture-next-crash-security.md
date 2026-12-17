@@ -1,5 +1,7 @@
 # Capture Next Crash and the elevation boundary
 
+> Historical design for builds that included a privileged helper. FaultWitness 1.0 Preview 1 ships without this helper or its configuration commands.
+
 ## Product scope
 
 System contains an explicit, preview-first Capture Next Crash workflow. It configures future Windows Error Reporting (WER) capture; it does not crash an application, capture a running process, debug a process, analyze memory, or change diagnostic confidence. Configuration active does not mean a dump has been captured.

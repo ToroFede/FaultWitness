@@ -56,7 +56,7 @@
   </Style>
   <Style Selector="Button.primary-action">
     <Setter Property="Background" Value="{DynamicResource AppAccent}"/>
-    <Setter Property="Foreground" Value="{DynamicResource AppSurface}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppAccentForeground}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
@@ -77,12 +77,12 @@
   </Style>
   <Style Selector="Button.primary-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource AppAccentHover}"/>
-    <Setter Property="Foreground" Value="{DynamicResource AppSurface}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppAccentForeground}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
   </Style>
   <Style Selector="Button.primary-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource AppAccentPressed}"/>
-    <Setter Property="Foreground" Value="{DynamicResource AppSurface}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppAccentForeground}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
   </Style>
   <Style Selector="Button.primary-action:disabled /template/ ContentPresenter#PART_ContentPresenter">
@@ -186,6 +186,16 @@
   <Style Selector="Button.navigation-item.selected">
     <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
   </Style>
+  <Style Selector="Button.navigation-item.selected Path">
+    <Setter Property="Stroke" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector="Button.navigation-item:pointerover Path">
+    <Setter Property="Stroke" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector="Button.navigation-item:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
   <Style Selector="Button.navigation-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
     <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
@@ -198,6 +208,39 @@
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector="Button.mode-toggle.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector="Button.range-toggle.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+  </Style>
+  <Style Selector="Button.trend-overlay">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="0"/>
+  </Style>
+  <Style Selector="Button.trend-overlay:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="Button.trend-overlay:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="Button.trend-column">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+    <Setter Property="Padding" Value="4"/>
+  </Style>
+  <Style Selector="Button.trend-column:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSelection}"/>
+    <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
+  </Style>
+  <Style Selector="Button.trend-column:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
+    <Setter Property="BorderThickness" Value="1"/>
   </Style>
   <Style Selector="ListBox.history-list ListBoxItem">
     <Setter Property="Padding" Value="0"/>

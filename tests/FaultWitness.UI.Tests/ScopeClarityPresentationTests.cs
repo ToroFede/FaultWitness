@@ -92,7 +92,7 @@ public sealed class ScopeClarityPresentationTests
             if (state == CoverageState.Complete)
             {
                 Assert.DoesNotContain(summaryKey, text, StringComparison.Ordinal);
-                Assert.DoesNotContain(viewModel.Text.Get("CoverageComplete"), text, StringComparison.Ordinal);
+                Assert.Contains(viewModel.Text.Get("SourceWer") + ": " + viewModel.Text.Get("CoverageComplete"), text, StringComparison.Ordinal);
             }
             else
             {
@@ -137,19 +137,24 @@ public sealed class ScopeClarityPresentationTests
     }
 
     [AvaloniaFact]
-    public void HomeAction_UsesCurrentPeriodState()
+    public void HomeRangeSelection_IsIndependentFromAnalysisSettings()
     {
         using var viewModel = new MainViewModel(new TestServices { Settings = new UserSettings(Language: "en", Period: AnalysisPeriod.Day) });
         var window = Open(viewModel);
         try
         {
-            Assert.Contains("last 24 hours", VisibleText(window), StringComparison.Ordinal);
+            Assert.Equal(7, viewModel.DashboardRangeDays);
+            Assert.Contains(viewModel.Text.Get("DashboardRange7"), VisibleText(window), StringComparison.Ordinal);
+            var day = FindButton(window, "Range24Hours");
+            Assert.NotNull(day);
+            day.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal(1, viewModel.DashboardRangeDays);
+            Assert.Contains("24", viewModel.Text.Get("AnalyzeLastDay"), StringComparison.Ordinal);
+            Assert.Contains("selected", day.Classes);
             viewModel.ChangeSettings(viewModel.Settings with { Period = AnalysisPeriod.Month });
-            Assert.Contains("last 30 days", VisibleText(window), StringComparison.Ordinal);
+            Assert.Equal(1, viewModel.DashboardRangeDays);
             viewModel.ChangeSettings(viewModel.Settings with { Period = AnalysisPeriod.Custom });
-            var text = VisibleText(window);
-            Assert.Contains("selected period", text, StringComparison.Ordinal);
-            Assert.DoesNotContain("last 7 days", text, StringComparison.Ordinal);
+            Assert.Equal(1, viewModel.DashboardRangeDays);
         }
         finally { window.Close(); }
     }

@@ -13,10 +13,10 @@ public sealed class ViewModelTests
     public void HtmlReport_EncodesUntrustedDiagnosticText()
     {
         var scan = SyntheticResults.Create(1); var incident = scan.Incidents[0];
-        var source = incident.AnchorEvent with { Provider = "<script>untrusted</script>" };
+        var source = incident.AnchorEvent with { Provider = "<script>untrusted & unsafe</script>" };
         incident = incident with { Evidence = [new(EvidenceKind.Positive, "EventLog", "evidence.recorded", "synthetic", source)] };
-        var html = ReportExporter.ToHtml(scan with { Incidents = [incident] }, new ExportPrivacyOptions());
-        Assert.DoesNotContain("<script>", html, StringComparison.Ordinal); Assert.Contains("&lt;script&gt;", html, StringComparison.Ordinal);
+        var html = ReportExporter.ToHtml(scan with { Incidents = [incident] }, new ExportPrivacyOptions(Detailed: true));
+        Assert.DoesNotContain("<script>", html, StringComparison.Ordinal); Assert.Contains("[text]untrusted &amp; unsafe[text]", html, StringComparison.Ordinal);
     }
     [Fact]
     public void RecentSignificant_ShowsRepresentativeSignaturesWithoutMergingOccurrences()
@@ -153,10 +153,11 @@ public sealed class ViewModelTests
         Assert.DoesNotContain("Exception", vm.StatusText, StringComparison.Ordinal);
     }
     [Fact]
-    public void StandaloneJson_IsNotAdvertisedAsSupportedImport()
+    public void ReportJsonIsAcceptedForValidationAndUnknownFormatsRemainUnsupported()
     {
-        using var vm = new MainViewModel(new TestServices()); vm.AddImports(["unsupported.json"]);
-        Assert.Equal("ImportUnsupported", Assert.Single(vm.Imports).StatusKey);
+        using var vm = new MainViewModel(new TestServices()); vm.AddImports(["report.json", "unsupported.bin"]);
+        Assert.Equal("ImportReady", vm.Imports[0].StatusKey);
+        Assert.Equal("ImportUnsupported", vm.Imports[1].StatusKey);
     }
     [Fact]
     public void RecurringOccurrences_RemainSeparateAndNavigable()
@@ -191,7 +192,7 @@ public sealed class ViewModelTests
     [Fact]
     public void SupportSummary_PreservesEvidenceContractsAndVersionsWithoutPrivateRawData()
     {
-        var text = ReportExporter.ToSupportMarkdown(SyntheticResults.Create(1), new LocalizationService(), true, "0.9.0-private", "0.9.1");
+        var text = ReportExporter.ToSupportMarkdown(SyntheticResults.Create(1), new LocalizationService(), true, "0.9.0-private", "0.9.1", privacy: new(Detailed: true));
         Assert.Contains("Observed", text, StringComparison.Ordinal); Assert.Contains("Not observed", text, StringComparison.Ordinal);
         Assert.Contains("Unknown", text, StringComparison.Ordinal); Assert.Contains("What we cannot conclude", text, StringComparison.Ordinal);
         Assert.Contains("Best next step", text, StringComparison.Ordinal); Assert.Contains("0.9.1", text, StringComparison.Ordinal);

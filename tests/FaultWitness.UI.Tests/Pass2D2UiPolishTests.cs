@@ -169,12 +169,12 @@ public sealed class Pass2D2UiPolishTests
             foreach (var width in new[] { 600, 1280, 1920 })
             {
                 Resize(window, width);
-                Assert.InRange(content.Bounds.Width, 0.1, 800.1);
+                Assert.InRange(content.Bounds.Width, 0.1, 1200.1);
                 Assert.True(content.Bounds.Width <= scroll.Viewport.Width + 1,
                     $"Analyze content {content.Bounds.Width:0.##}px exceeds available page width {scroll.Viewport.Width:0.##}px at {width}px.");
                 Assert.InRange(Math.Abs(content.TranslatePoint(new Point(0, 0), pageRegion)!.Value.X), 0, 0.5);
                 Assert.InRange(Math.Abs(pageRegion.Bounds.Width - scroll.Viewport.Width), 0, 1);
-                if (scroll.Viewport.Width >= 800) Assert.InRange(content.Bounds.Width, 799.5, 800.1);
+                if (scroll.Viewport.Width >= 1200) Assert.InRange(content.Bounds.Width, 1199.5, 1200.1);
                 Assert.Equal(AnalysisMode.Recent, viewModel.AnalysisMode);
                 Assert.Equal((int)AnalysisPeriod.Custom, view.FindControl<ComboBox>("PeriodSelector")!.SelectedIndex);
                 Assert.Equal(fromDate, view.FindControl<DatePicker>("FromDate")!.SelectedDate);

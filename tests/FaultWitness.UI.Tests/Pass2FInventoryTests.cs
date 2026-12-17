@@ -40,20 +40,17 @@ public sealed class Pass2FInventoryTests
                     .Where(item => item.DataContext is InventoryGroupPresentation && item.Classes.Contains("action-surface"))
                     .ToDictionary(item => ((InventoryGroupPresentation)item.DataContext!).Key, StringComparer.Ordinal);
                 var memoryCard = cards["InventoryGroupProcessorMemory"];
-                // The current product has no RAM disclosure. A test-only nested disclosure exercises the same
-                // container boundary without changing production inventory data/grouping/presentation.
-                var memory = new Expander { Header = "Synthetic RAM details", Content = new TextBlock
-                    { Text = string.Join(Environment.NewLine, Enumerable.Repeat("Synthetic RAM bank — illustrative sample", 9)) } };
-                ((StackPanel)memoryCard.Child!).Children.Add(memory);
+                var memory = memoryCard.GetVisualDescendants().OfType<Expander>().Single();
+                memory.IsExpanded = false;
                 CaptureAxamlTests.Settle(window);
                 var baseline = cards.ToDictionary(pair => pair.Key, pair => pair.Value.Bounds.Height, StringComparer.Ordinal);
                 Save(window, output, $"inventory-{width}-{locale}-{theme}-collapsed");
                 foreach (var state in new[] { "memory", "storage", "multiple-devices" })
                 {
-                    var expanded = state == "memory" ? memory : cards["InventoryGroupStorage"].GetVisualDescendants().OfType<Expander>().Single();
+                    var expanded = state == "memory" ? memory : cards["InventoryGroupStorage"].GetVisualDescendants().OfType<Expander>().ElementAt(1);
                     expanded.IsExpanded = true;
                     if (state == "multiple-devices")
-                        cards["InventoryGroupDrivers"].GetVisualDescendants().OfType<Expander>().Single().IsExpanded = true;
+                        cards["InventoryGroupDrivers"].GetVisualDescendants().OfType<Expander>().ElementAt(1).IsExpanded = true;
                     CaptureAxamlTests.Settle(window);
                     var containing = state == "memory" ? "InventoryGroupProcessorMemory" : "InventoryGroupStorage";
                     Assert.True(cards[containing].Bounds.Height > baseline[containing] + 20);
@@ -69,7 +66,7 @@ public sealed class Pass2FInventoryTests
                     CaptureAxamlTests.Settle(window);
                     Save(window, output, $"inventory-{width}-{locale}-{theme}-{state}");
                     expanded.IsExpanded = false;
-                    cards["InventoryGroupDrivers"].GetVisualDescendants().OfType<Expander>().Single().IsExpanded = false;
+                    cards["InventoryGroupDrivers"].GetVisualDescendants().OfType<Expander>().ElementAt(1).IsExpanded = false;
                     CaptureAxamlTests.Settle(window);
                 }
             }

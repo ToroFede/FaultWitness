@@ -71,7 +71,7 @@ public sealed class CaptureJournalTests
         await using (var beforeClear = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = temp.Path }.ToString())) { await beforeClear.OpenAsync(); await using var history = beforeClear.CreateCommand(); history.CommandText = "SELECT COUNT(*) FROM scans"; Assert.Equal(1L, await history.ExecuteScalarAsync()); await using var legacy = beforeClear.CreateCommand(); legacy.CommandText = "SELECT COUNT(*) FROM action_journal"; Assert.Equal(1L, await legacy.ExecuteScalarAsync()); }
         await new CaptureJournalStore(temp.Path).SaveAsync(Entry(), CancellationToken.None); await store.ClearAsync(CancellationToken.None);
         Assert.Single(await new CaptureJournalStore(temp.Path).LoadAsync(CancellationToken.None));
-        await using var check = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = temp.Path }.ToString()); await check.OpenAsync(); await using var version = check.CreateCommand(); version.CommandText = "PRAGMA user_version"; Assert.Equal(3L, await version.ExecuteScalarAsync());
+        await using var check = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = temp.Path }.ToString()); await check.OpenAsync(); await using var version = check.CreateCommand(); version.CommandText = "PRAGMA user_version"; Assert.Equal(4L, await version.ExecuteScalarAsync());
         await using var preserved = check.CreateCommand(); preserved.CommandText = "SELECT COUNT(*) FROM scans UNION ALL SELECT COUNT(*) FROM action_journal"; await using var rows = await preserved.ExecuteReaderAsync(); Assert.True(await rows.ReadAsync()); Assert.Equal(0L, rows.GetInt64(0)); Assert.True(await rows.ReadAsync()); Assert.Equal(1L, rows.GetInt64(0));
     }
 

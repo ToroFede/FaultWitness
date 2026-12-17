@@ -76,8 +76,8 @@ public sealed class SystemColumnLayoutTests
                 var inventory = window.GetVisualDescendants().OfType<SystemView>().Single().FindControl<ItemsControl>("SystemInventory")!;
                 var cards = Cards(inventory);
                 Assert.Equal(Keys, cards.Select(card => ((InventoryGroupPresentation)card.DataContext!).Key));
-                var storage = cards[4].GetVisualDescendants().OfType<Expander>().Single();
-                var drivers = cards[5].GetVisualDescendants().OfType<Expander>().Single();
+                var storage = cards[4].GetVisualDescendants().OfType<Expander>().ElementAt(1);
+                var drivers = cards[5].GetVisualDescendants().OfType<Expander>().ElementAt(1);
                 storage.IsExpanded = drivers.IsExpanded = false; Settle(window);
                 var baseline = Rectangles(cards, inventory);
                 foreach (var mode in new[] { "collapsed", "storage", "drivers", "both" })
@@ -104,7 +104,7 @@ public sealed class SystemColumnLayoutTests
                         if (mode == "drivers") Assert.Equal(baseline[4], bounds[4]);
                     }
                     Assert.Equal(snapshot.Groups.Sum(group => group.Devices.Count), cards.Sum(card =>
-                        ((InventoryGroupPresentation)card.DataContext!).Devices.Count + ((InventoryGroupPresentation)card.DataContext!).AdditionalDevices.Count));
+                        ((InventoryGroupPresentation)card.DataContext!).Devices.Count));
                     Assert.Same(snapshot, vm.SystemInventory);
                     Assert.All(inventory.GetVisualDescendants().OfType<ScrollViewer>(), scroll =>
                         Assert.True(scroll.Viewport.Width == 0 || scroll.Extent.Width <= scroll.Viewport.Width + 1));
@@ -124,18 +124,18 @@ public sealed class SystemColumnLayoutTests
         {
             vm.Navigate(AppPage.System); await vm.RefreshInventoryAsync(); Settle(window);
             var inventory = window.GetVisualDescendants().OfType<SystemView>().Single().FindControl<ItemsControl>("SystemInventory")!;
-            Cards(inventory)[4].GetVisualDescendants().OfType<Expander>().Single().IsExpanded = true;
+            Cards(inventory)[4].GetVisualDescendants().OfType<Expander>().ElementAt(1).IsExpanded = true;
             foreach (var width in new[] { 560, 1280 })
             {
                 window.Width = width; vm.ChangeSettings(vm.Settings with { Language = "de" }); Settle(window);
                 var cards = Cards(inventory);
-                var storage = cards[4].GetVisualDescendants().OfType<Expander>().Single();
-                var drivers = cards[5].GetVisualDescendants().OfType<Expander>().Single();
+                var storage = cards[4].GetVisualDescendants().OfType<Expander>().ElementAt(1);
+                var next = cards[4].GetVisualDescendants().OfType<Expander>().ElementAt(2);
                 Assert.True(storage.IsExpanded);
                 Assert.True(storage.GetVisualDescendants().OfType<ToggleButton>().First().Focus(NavigationMethod.Tab));
                 window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, "\t");
                 window.KeyRelease(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, "\t"); Settle(window);
-                Assert.True(drivers.IsKeyboardFocusWithin);
+                Assert.True(next.IsKeyboardFocusWithin);
             }
         }
         finally { window.Close(); }

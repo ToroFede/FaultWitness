@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FaultWitness.App.Views.Components.BrandMark" IsHitTestVisible="False">
+  <Viewbox>
+    <Grid Width="36" Height="36">
+      <Border CornerRadius="10" Background="{DynamicResource TraceDeep}">
+        <Viewbox Margin="4">
+          <Canvas Width="32" Height="32">
+            <Path Data="M2,22 C10,22 8,9 16,9 C23,9 22,19 30,19" Stroke="{DynamicResource TraceLight}" StrokeThickness="3" StrokeLineCap="Round"/>
+            <Path Data="M2,26 C12,26 10,15 16,15 C22,15 21,23 30,23" Stroke="{DynamicResource TraceWave}" StrokeThickness="1.5" StrokeLineCap="Round"/>
+            <Ellipse Canvas.Left="11" Canvas.Top="4" Width="10" Height="10" Fill="{DynamicResource TraceDeep}" Stroke="{DynamicResource TraceMint}" StrokeThickness="3"/>
+          </Canvas>
+        </Viewbox>
+      </Border>
+    </Grid>
+  </Viewbox>
+</UserControl>

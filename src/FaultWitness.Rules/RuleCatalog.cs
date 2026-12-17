@@ -7,7 +7,7 @@ public sealed record RuleDefinition(string Id, IncidentCategory Category, string
     string RequiredEvidence, string OptionalSupportingEvidence, int WindowSeconds,
     EvidenceStrength BaseStrength, IncidentSeverity Severity, string[] FalsePositiveContract)
 {
-    public string Version { get; init; } = "0.9.1";
+    public string Version { get; init; } = RuleCatalog.DatabaseVersion;
     public string Platform { get; init; } = "Windows";
     public string ObservedKey => $"rule.{Id}.observed";
     public string InterpretationKey => $"rule.{Id}.interpretation";
@@ -27,8 +27,10 @@ public sealed record RuleDefinition(string Id, IncidentCategory Category, string
 
 public static class RuleCatalog
 {
-    public const string DatabaseVersion = "0.9.1";
-    public static IReadOnlyList<IDiagnosticRule> CreateDefault() => Definitions.Select(static definition => (IDiagnosticRule)new ProviderAwareRule(definition)).ToArray();
+    public const string DatabaseVersion = "1.0.0";
+    public static IReadOnlyList<IDiagnosticRule> CreateDefault() =>
+        [.. Definitions.Select(static definition => (IDiagnosticRule)new ProviderAwareRule(definition)), new PortableCrashRule()];
+    /// <summary>Windows rule manifest. Portable reports have a separate provider and identity contract.</summary>
     public static IReadOnlyList<RuleDefinition> Definitions { get; } =
     [
         new("power.unclean_shutdown", IncidentCategory.Power, "Kernel-Power 41 in System",
@@ -72,7 +74,7 @@ public static class RuleCatalog
         new("application.third_party_faulting_module", IncidentCategory.ApplicationCrash, "Application crash",
             "ModuleTrust=VerifiedThirdParty; module present", "module metadata", 300, EvidenceStrength.Limited, IncidentSeverity.Medium, ["faulting_module_root_cause"]),
         new("application.repeated_signature", IncidentCategory.ApplicationCrash, "Application crash",
-            "two distinct exact signatures in scan history", "version/module/exception/bucket", 300, EvidenceStrength.Moderate, IncidentSeverity.Medium, ["cause_certainty"]),
+            "two distinct crash episodes with the same signature in this scan", "version/module/exception/bucket", 300, EvidenceStrength.Moderate, IncidentSeverity.Medium, ["cause_certainty"]),
         new("application.hang", IncidentCategory.ApplicationHang, "Application Hang 1002 / typed WER hang",
             "hang type distinct from crash", "preceding exhaustion", 300, EvidenceStrength.Limited, IncidentSeverity.Low, ["application_crash"]),
         new("audio.audiodg_crash", IncidentCategory.Audio, "Application crash in audiodg.exe",

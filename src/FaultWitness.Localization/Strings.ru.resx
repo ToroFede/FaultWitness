@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="About" xml:space="preserve"><value>О программе</value></data>
-  <data name="action.ApplicationCrash.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.ApplicationHang.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Audio.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.BugCheck.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Graphics.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Hardware.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.PlugAndPlay.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Power.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Resources.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Service.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
-  <data name="action.Storage.investigate" xml:space="preserve"><value>Сравните хронологию и повторяющуюся сигнатуру, затем соберите недостающие данные, прежде чем менять оборудование или настройки.</value></data>
+  <data name="action.ApplicationCrash.investigate" xml:space="preserve"><value>Сравните версию, модуль и код исключения с прошлым сбоем. При совпадении проверьте повторяемость. Другой код требует отдельной проверки.</value></data>
+  <data name="action.ApplicationHang.investigate" xml:space="preserve"><value>Проверьте, зависает ли приложение при одном и том же действии. Это поможет выделить проблемный шаг.</value></data>
+  <data name="action.Audio.investigate" xml:space="preserve"><value>Сравните звуковой процесс и модуль в предыдущих сбоях. Повторяющийся модуль стоит проверить, но само название не указывает на причину.</value></data>
+  <data name="action.BugCheck.investigate" xml:space="preserve"><value>Сравните код остановки с предыдущим сбоем. Одинаковые коды помогут выбрать отчёты ядра для совместной проверки.</value></data>
+  <data name="action.Graphics.investigate" xml:space="preserve"><value>Сравните версии видеодрайвера в предыдущих ошибках отображения. Так вы узнаете, повторяется ли одна и та же версия.</value></data>
+  <data name="action.Hardware.investigate" xml:space="preserve"><value>Сравните тип ошибки и название компонента в предыдущих отчётах об оборудовании. Если оба совпадают, вы поймёте, что проверить в первую очередь.</value></data>
+  <data name="action.PlugAndPlay.investigate" xml:space="preserve"><value>Поищите запись об успешном запуске того же устройства после предупреждения. Она покажет, удалось ли устройству запуститься после первоначального сбоя.</value></data>
+  <data name="action.Power.investigate" xml:space="preserve"><value>Проверьте код остановки перед перезагрузкой. Он может указывать на сбой системы. Сама перезагрузка не доказывает отключение питания.</value></data>
+  <data name="action.Resources.investigate" xml:space="preserve"><value>Поищите предупреждение о нехватке памяти перед зависанием приложения. По времени предупреждения можно понять, была ли память уже на исходе.</value></data>
+  <data name="action.Service.investigate" xml:space="preserve"><value>Проверьте события сразу после остановки службы. Успешный запуск показывает, что служба восстановилась, а новая остановка может указывать на повторный сбой.</value></data>
+  <data name="action.Storage.investigate" xml:space="preserve"><value>Сравните названия дисков в записях о повторных попытках чтения или записи. Так вы узнаете, возникают ли задержки на одном и том же диске.</value></data>
   <data name="AdditionalReadiness" xml:space="preserve"><value>Дополнительные возможности</value></data>
   <data name="AdditionalReadinessUnavailable" xml:space="preserve"><value>Эти проверки пока не реализованы. Конфигурация не изменялась.</value></data>
   <data name="AdvancedSources" xml:space="preserve"><value>Дополнительно: источники</value></data>
@@ -20,7 +20,7 @@
   <data name="AllEvidence" xml:space="preserve"><value>Любая убедительность</value></data>
   <data name="Analysis" xml:space="preserve"><value>Анализ</value></data>
   <data name="AnalysisCancelled" xml:space="preserve"><value>Операция отменена. Доступные результаты сохранены.</value></data>
-  <data name="AnalysisComplete" xml:space="preserve"><value>Анализ завершён. Требуют внимания: {0}; полезно знать: {1}.</value></data>
+  <data name="AnalysisComplete" xml:space="preserve"><value>Анализ завершён. Требуют внимания {0} · Важно знать {1}</value></data>
   <data name="AnalysisError" xml:space="preserve"><value>Не удалось завершить анализ. Проверьте доступность источников и повторите попытку.</value></data>
   <data name="AnalysisHelp" xml:space="preserve"><value>Просматривайте недавние инциденты стабильности, исследуйте инцидент в известное время или импортируйте сохранённые диагностические записи.</value></data>
   <data name="AnalysisInProgress" xml:space="preserve"><value>Анализ выполняется</value></data>
@@ -33,11 +33,11 @@
   <data name="Around" xml:space="preserve"><value>Анализ времени сбоя</value></data>
   <data name="AroundHelp" xml:space="preserve"><value>Когда это произошло? Укажите примерную местную дату и время.</value></data>
   <data name="Assessment" xml:space="preserve"><value>Оценка</value></data>
-  <data name="Back" xml:space="preserve"><value>К списку событий</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="BackgroundDescription" xml:space="preserve"><value>Контекст сохранён для технического анализа.</value></data>
   <data name="BestNextStep" xml:space="preserve"><value>Рекомендуемый следующий шаг</value></data>
   <data name="Browse" xml:space="preserve"><value>Выбрать файлы</value></data>
-  <data name="BundleContents" xml:space="preserve"><value>ZIP содержит сводку и обезличенные записи. Предпросмотр показывает сводку; предпросмотр JSON — структурированные записи.</value></data>
+  <data name="BundleContents" xml:space="preserve"><value>В архиве ZIP два файла. Прочитайте сводку и разверните events.json, чтобы проверить записи со скрытыми данными.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="Cancelling" xml:space="preserve"><value>Безопасная отмена…</value></data>
   <data name="CannotConclude" xml:space="preserve"><value>Какие выводы делать нельзя</value></data>
@@ -59,7 +59,7 @@
   <data name="CheckingSources" xml:space="preserve"><value>Проверка доступа к источникам…</value></data>
   <data name="CheckReadiness" xml:space="preserve"><value>Проверить источники</value></data>
   <data name="ClearData" xml:space="preserve"><value>Очистить историю FaultWitness</value></data>
-  <data name="ClearDataWarning" xml:space="preserve"><value>Удалить историю FaultWitness и текущие результаты? Журналы Windows и импортированные файлы не будут затронуты. Язык и тема сохранятся.</value></data>
+  <data name="ClearDataWarning" xml:space="preserve"><value>Удалить историю, текущие результаты и расследование вместе с испытаниями? Настройки, журналы восстановления, системные журналы и импортированные файлы сохранятся.</value></data>
   <data name="ClearingData" xml:space="preserve"><value>Очистка локальной истории…</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>Буфер обмена недоступен. Сохраните сводку в файл.</value></data>
   <data name="ConfirmClear" xml:space="preserve"><value>Очистить историю</value></data>
@@ -67,7 +67,7 @@
   <data name="CopyForSupport" xml:space="preserve"><value>Скопировать для поддержки</value></data>
   <data name="CoverageAccessDenied" xml:space="preserve"><value>Доступ запрещён</value></data>
   <data name="CoverageComplete" xml:space="preserve"><value>Полная</value></data>
-  <data name="CoverageHelpAccessDenied" xml:space="preserve"><value>Windows запретила доступ к источнику. Его содержимое неизвестно; отсутствие событий не утверждается.</value></data>
+  <data name="CoverageHelpAccessDenied" xml:space="preserve"><value>Доступ к источнику запрещён. В недоступных записях могут быть другие события.</value></data>
   <data name="CoverageHelpComplete" xml:space="preserve"><value>Источник сообщает о полном охвате указанного проверенного интервала.</value></data>
   <data name="CoverageHelpNotSupported" xml:space="preserve"><value>Источник не поддерживается в этой среде. Из этого нельзя делать вывод об отсутствии событий.</value></data>
   <data name="CoverageHelpPartial" xml:space="preserve"><value>Часть данных доступна, но FaultWitness не может подтвердить охват всего запрошенного интервала.</value></data>
@@ -117,7 +117,7 @@
   <data name="ImportCoverageHelp" xml:space="preserve"><value>Импортированные файлы дают частичное покрытие, а не полную историю системы.</value></data>
   <data name="ImportedAnalysis" xml:space="preserve"><value>Импортированный анализ</value></data>
   <data name="ImportedData" xml:space="preserve"><value>Импортированные диагностические данные</value></data>
-  <data name="ImportHelp" xml:space="preserve"><value>Импортируйте сохранённые журналы событий Windows или отчёты об ошибках для исследования проблемы. Анализ выполняется на этом компьютере; импортированные файлы могут содержать лишь часть свидетельств.</value></data>
+  <data name="ImportHelp" xml:space="preserve"><value>Откройте отчёт для восстановления событий. Анализ использует только выбранные файлы.</value></data>
   <data name="ImportReady" xml:space="preserve"><value>Готов к импорту</value></data>
   <data name="ImportRejected" xml:space="preserve"><value>Отклонено: файл нельзя безопасно прочитать. Проверьте формат, доступ и содержимое архива.</value></data>
   <data name="ImportUnsupported" xml:space="preserve"><value>Тип файла не поддерживается.</value></data>
@@ -138,7 +138,7 @@
   <data name="Limited" xml:space="preserve"><value>Ограничено</value></data>
   <data name="LocalDestinationRequired" xml:space="preserve"><value>Выберите локальную папку для пакета поддержки.</value></data>
   <data name="LocalFirst" xml:space="preserve"><value>Локальная диагностика</value></data>
-  <data name="LocalSystem" xml:space="preserve"><value>Эта система Windows</value></data>
+  <data name="LocalSystem" xml:space="preserve"><value>Этот компьютер</value></data>
   <data name="LocalTime" xml:space="preserve"><value>Местное время</value></data>
   <data name="MoreEvidence" xml:space="preserve"><value>Все свидетельства</value></data>
   <data name="NoActionAvailable" xml:space="preserve"><value>Соберите недостающие данные перед изменением оборудования или настроек.</value></data>
@@ -188,22 +188,23 @@
   <data name="RelationSameReport" xml:space="preserve"><value>Тот же отчёт; не независимое свидетельство</value></data>
   <data name="RelationSameSignature" xml:space="preserve"><value>Совпадающая сигнатура</value></data>
   <data name="ResetFilters" xml:space="preserve"><value>Сбросить фильтры</value></data>
-  <data name="RetentionHelp" xml:space="preserve"><value>Хранятся только краткие сводки, без исходного XML. Срок применяется после следующего локального анализа.</value></data>
-  <data name="rule.application.crash_with_wer.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.application.crash_with_wer.not_established" xml:space="preserve"><value>Эти данные не устанавливают: повышенную достоверность из-за дублирующих записей.</value></data>
-  <data name="rule.application.crash_with_wer.observed" xml:space="preserve"><value>Согласующиеся представления одного сбоя без повышения убедительности.</value></data>
-  <data name="rule.application.crash.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.application.crash.not_established" xml:space="preserve"><value>Эти данные не устанавливают: указанный модуль как первопричину.</value></data>
-  <data name="rule.application.crash.observed" xml:space="preserve"><value>Зарегистрирован сбой приложения.</value></data>
-  <data name="rule.application.hang.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.application.hang.not_established" xml:space="preserve"><value>Эти данные не устанавливают: сбой с завершением приложения.</value></data>
-  <data name="rule.application.hang.observed" xml:space="preserve"><value>Зарегистрировано зависание приложения.</value></data>
-  <data name="rule.application.repeated_signature.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.application.repeated_signature.not_established" xml:space="preserve"><value>Эти данные не устанавливают: достоверную причину.</value></data>
-  <data name="rule.application.repeated_signature.observed" xml:space="preserve"><value>Повторяющаяся сигнатура сбоя; события остаются отдельными.</value></data>
-  <data name="rule.application.third_party_faulting_module.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.application.third_party_faulting_module.not_established" xml:space="preserve"><value>Эти данные не устанавливают: указанный модуль как первопричину.</value></data>
-  <data name="rule.application.third_party_faulting_module.observed" xml:space="preserve"><value>Выполнение зарегистрировано в стороннем модуле; причина не установлена.</value></data>
+  <data name="RetentionWindowWarning" xml:space="preserve"><value>При выборе этого срока будут удалены устаревшие сводки и расследование, начатое до выбранного периода.</value></data>
+  <data name="RetentionHelp" xml:space="preserve"><value>При сроке в ноль дней сохранённые сводки и журналы восстановления остаются на диске. Сохранённое расследование удаляется. Его прежние и новые испытания остаются в памяти до закрытия приложения или удаления дела, даже при повторном включении сохранения.</value></data>
+  <data name="rule.application.crash_with_wer.interpretation" xml:space="preserve"><value>По времени и названию приложения легче найти нужный сбой.</value></data>
+  <data name="rule.application.crash_with_wer.not_established" xml:space="preserve"><value>Несколько записей об одном сбое не дают большей уверенности в его причине.</value></data>
+  <data name="rule.application.crash_with_wer.observed" xml:space="preserve"><value>Служба Windows Error Reporting (WER) и другой источник зарегистрировали один и тот же сбой.</value></data>
+  <data name="rule.application.crash.interpretation" xml:space="preserve"><value>По времени и названию приложения легче найти нужный сбой.</value></data>
+  <data name="rule.application.crash.not_established" xml:space="preserve"><value>По одному отчёту нельзя установить, вызвал ли сбой указанный модуль.</value></data>
+  <data name="rule.application.crash.observed" xml:space="preserve"><value>Приложение неожиданно завершило работу.</value></data>
+  <data name="rule.application.hang.interpretation" xml:space="preserve"><value>Когда система обнаружила зависание, приложение ещё работало.</value></data>
+  <data name="rule.application.hang.not_established" xml:space="preserve"><value>Из записи неясно, закрылось ли приложение или снова начало отвечать.</value></data>
+  <data name="rule.application.hang.observed" xml:space="preserve"><value>Приложение перестало отвечать.</value></data>
+  <data name="rule.application.repeated_signature.interpretation" xml:space="preserve"><value>По времени и названию приложения легче найти нужный сбой.</value></data>
+  <data name="rule.application.repeated_signature.not_established" xml:space="preserve"><value>Даже если сведения о сбоях совпадают, причины могут различаться.</value></data>
+  <data name="rule.application.repeated_signature.observed" xml:space="preserve"><value>Во всём анализе есть как минимум ещё один сбой с такой же диагностической сигнатурой.</value></data>
+  <data name="rule.application.third_party_faulting_module.interpretation" xml:space="preserve"><value>По времени и названию приложения легче найти нужный сбой.</value></data>
+  <data name="rule.application.third_party_faulting_module.not_established" xml:space="preserve"><value>По одному отчёту нельзя установить, вызвал ли сбой указанный модуль.</value></data>
+  <data name="rule.application.third_party_faulting_module.observed" xml:space="preserve"><value>В отчёте о сбое указан сторонний модуль.</value></data>
   <data name="rule.audio.audiodg_crash.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
   <data name="rule.audio.audiodg_crash.not_established" xml:space="preserve"><value>Эти данные не устанавливают: аудиодрайвер как причину.</value></data>
   <data name="rule.audio.audiodg_crash.observed" xml:space="preserve"><value>Сбой аудиопроцесса.</value></data>
@@ -264,9 +265,9 @@
   <data name="rule.power.planned_restart.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
   <data name="rule.power.planned_restart.not_established" xml:space="preserve"><value>Эти данные не устанавливают: неожиданное выключение.</value></data>
   <data name="rule.power.planned_restart.observed" xml:space="preserve"><value>Запрошено плановое выключение или перезапуск; ожидаемый контекст.</value></data>
-  <data name="rule.power.unclean_shutdown.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
-  <data name="rule.power.unclean_shutdown.not_established" xml:space="preserve"><value>Эти данные не устанавливают: неисправность блока питания, отключение электросети, аппаратный дефект.</value></data>
-  <data name="rule.power.unclean_shutdown.observed" xml:space="preserve"><value>Зафиксировано только неожиданное выключение.</value></data>
+  <data name="rule.power.unclean_shutdown.interpretation" xml:space="preserve"><value>Время события соответствует следующему запуску системы. Работа могла прерваться раньше.</value></data>
+  <data name="rule.power.unclean_shutdown.not_established" xml:space="preserve"><value>По одной записи нельзя определить, отключалось ли электричество, вышел ли из строя блок питания или другой компонент либо причина была иной.</value></data>
+  <data name="rule.power.unclean_shutdown.observed" xml:space="preserve"><value>При запуске Windows обнаружила, что предыдущее завершение работы прошло некорректно.</value></data>
   <data name="rule.power.update_restart.interpretation" xml:space="preserve"><value>Эта оценка описывает зарегистрированные свидетельства. Близость по времени и имя модуля не устанавливают причину.</value></data>
   <data name="rule.power.update_restart.not_established" xml:space="preserve"><value>Эти данные не устанавливают: причину другого события.</value></data>
   <data name="rule.power.update_restart.observed" xml:space="preserve"><value>Обновление близко по времени к запрошенному перезапуску; причина не доказана.</value></data>
@@ -303,7 +304,7 @@
   <data name="RuleDatabase" xml:space="preserve"><value>База правил</value></data>
   <data name="SaveExport" xml:space="preserve"><value>Сохранить экспорт…</value></data>
   <data name="SavingHistory" xml:space="preserve"><value>Сохранение локальной сводки…</value></data>
-  <data name="ScanComplete" xml:space="preserve"><value>Анализ завершён. Требуют внимания: {0}; полезно знать: {1}.</value></data>
+  <data name="ScanComplete" xml:space="preserve"><value>Анализ завершён. Требуют внимания {0} · Важно знать {1}</value></data>
   <data name="Scope" xml:space="preserve"><value>Включить</value></data>
   <data name="Search" xml:space="preserve"><value>Поиск</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Поиск приложения, модуля, поставщика, устройства или оценки</value></data>
@@ -338,7 +339,7 @@
   <data name="StrengthModerate" xml:space="preserve"><value>Умеренные</value></data>
   <data name="StrengthStrong" xml:space="preserve"><value>Убедительные</value></data>
   <data name="SummaryCopied" xml:space="preserve"><value>Диагностическая сводка скопирована.</value></data>
-  <data name="SupportedFormats" xml:space="preserve"><value>Поддерживаются .evtx, .wer и ZIP FaultWitness. Импорт отдельного JSON не поддерживается.</value></data>
+  <data name="SupportedFormats" xml:space="preserve"><value>ZIP и JSON FaultWitness, .ips и .jsonl. В Windows также .evtx и .wer.</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Диагностический отчёт</value></data>
   <data name="System" xml:space="preserve"><value>Система</value></data>
   <data name="SystemDefault" xml:space="preserve"><value>Язык системы</value></data>
@@ -371,7 +372,7 @@
   <data name="InventoryNtVersion" xml:space="preserve"><value>Техническая версия NT</value></data>
   <data name="SharedReportCount" xml:space="preserve"><value>Один отчёт: {0} записей (не {0} независимо подтверждённых сбоев)</value></data>
   <data name="SharedReportHelp" xml:space="preserve"><value>Несколько записей ссылаются на один диагностический отчёт. Записи сохраняются отдельно; журналы не подтверждают отдельный сбой для каждой записи.</value></data>
-  <data name="Home" xml:space="preserve"><value>Главная</value></data><data name="Analyze" xml:space="preserve"><value>Анализ</value></data><data name="History" xml:space="preserve"><value>История</value></data><data name="HomePurpose" xml:space="preserve"><value>Изучайте данные Windows после сбоев, неожиданных перезапусков, зависаний или повторяющейся нестабильности.</value></data><data name="AnalyzeLastDay" xml:space="preserve"><value>Просмотреть инциденты за последние 24 часа</value></data><data name="AnalyzeLastWeek" xml:space="preserve"><value>Просмотреть инциденты за последние 7 дней</value></data><data name="AnalyzeLastMonth" xml:space="preserve"><value>Просмотреть инциденты за последние 30 дней</value></data><data name="AnalyzeCrashFreeze" xml:space="preserve"><value>Исследовать инцидент в известное время</value></data><data name="AnalyzeFiles" xml:space="preserve"><value>Импортировать диагностические файлы</value></data><data name="OpenHistory" xml:space="preserve"><value>Открыть историю</value></data><data name="AnalysisWorkflow" xml:space="preserve"><value>Тип анализа</value></data><data name="RunSelectedAnalysis" xml:space="preserve"><value>Запустить анализ</value></data><data name="HistoryHelp" xml:space="preserve"><value>Для прошлых локальных анализов сохраняются краткие сводки, но не необработанный XML событий.</value></data><data name="HistoryPeriodUnavailable" xml:space="preserve"><value>Запрошенный период для этого прежнего анализа не сохранён.</value></data><data name="HistoryPeriodValue" xml:space="preserve"><value>{0} — {1}</value></data><data name="HistoryIncidentCount" xml:space="preserve"><value>Сохранено инцидентов: {0}; данные по приоритетам недоступны</value></data><data name="HistoryCounts" xml:space="preserve"><value>Требуют внимания: {0} · стоит знать: {1} · контекст: {2}</value></data><data name="HistoryDuration" xml:space="preserve"><value>Длительность: {0:F2} с</value></data><data name="SavedSummary" xml:space="preserve"><value>Сохранённая сводка</value></data><data name="MoreHistoryIncidents" xml:space="preserve"><value>Ещё сохранённых инцидентов: {0}</value></data><data name="CopySavedSummary" xml:space="preserve"><value>Копировать сводку</value></data><data name="RefreshHistory" xml:space="preserve"><value>Обновить историю</value></data><data name="SelectHistory" xml:space="preserve"><value>Выберите анализ, чтобы открыть сохранённую сводку.</value></data><data name="LoadingHistory" xml:space="preserve"><value>Загрузка локальной истории…</value></data><data name="OpenReadiness" xml:space="preserve"><value>Готовность диагностики</value></data>
+  <data name="Home" xml:space="preserve"><value>Главная</value></data><data name="Analyze" xml:space="preserve"><value>Анализ</value></data><data name="History" xml:space="preserve"><value>История</value></data><data name="HomePurpose" xml:space="preserve"><value>Проверьте, что система записала во время сбоев, зависаний и неожиданных перезагрузок.</value></data><data name="AnalyzeLastDay" xml:space="preserve"><value>Просмотреть инциденты за последние 24 часа</value></data><data name="AnalyzeLastWeek" xml:space="preserve"><value>Просмотреть инциденты за последние 7 дней</value></data><data name="AnalyzeLastMonth" xml:space="preserve"><value>Просмотреть инциденты за последние 30 дней</value></data><data name="AnalyzeCrashFreeze" xml:space="preserve"><value>Исследовать инцидент в известное время</value></data><data name="AnalyzeFiles" xml:space="preserve"><value>Импортировать диагностические файлы</value></data><data name="OpenHistory" xml:space="preserve"><value>Открыть историю</value></data><data name="AnalysisWorkflow" xml:space="preserve"><value>Тип анализа</value></data><data name="RunSelectedAnalysis" xml:space="preserve"><value>Запустить анализ</value></data><data name="HistoryHelp" xml:space="preserve"><value>Для прошлых локальных анализов сохраняются краткие сводки, но не необработанный XML событий.</value></data><data name="HistoryPeriodUnavailable" xml:space="preserve"><value>Запрошенный период для этого прежнего анализа не сохранён.</value></data><data name="HistoryPeriodValue" xml:space="preserve"><value>{0} — {1}</value></data><data name="HistoryIncidentCount" xml:space="preserve"><value>Сохранено инцидентов: {0}; данные по приоритетам недоступны</value></data><data name="HistoryCounts" xml:space="preserve"><value>Требуют внимания: {0} · стоит знать: {1} · контекст: {2}</value></data><data name="HistoryDuration" xml:space="preserve"><value>Длительность: {0:F2} с</value></data><data name="SavedSummary" xml:space="preserve"><value>Сохранённая сводка</value></data><data name="MoreHistoryIncidents" xml:space="preserve"><value>Ещё сохранённых инцидентов: {0}</value></data><data name="CopySavedSummary" xml:space="preserve"><value>Копировать сводку</value></data><data name="RefreshHistory" xml:space="preserve"><value>Обновить историю</value></data><data name="SelectHistory" xml:space="preserve"><value>Выберите анализ, чтобы открыть сохранённую сводку.</value></data><data name="LoadingHistory" xml:space="preserve"><value>Загрузка локальной истории…</value></data><data name="OpenReadiness" xml:space="preserve"><value>Готовность диагностики</value></data>
   <data name="LocalAnalysisOnly" xml:space="preserve"><value>Анализ выполняется локально на этом компьютере. Ничего не отправляется автоматически.</value></data>
   <data name="SettingsPurpose" xml:space="preserve"><value>Измените параметры, влияющие на локальную диагностику.</value></data>
   <data name="SystemInformation" xml:space="preserve"><value>Сведения о системе</value></data>
@@ -436,7 +437,7 @@
   <data name="ReadinessNotObserved" xml:space="preserve"><value>Нет</value></data>
   <data name="ReadinessObserved" xml:space="preserve"><value>Да</value></data>
   <data name="ReadinessPageFileUnknown" xml:space="preserve"><value>Не удалось проверить достаточность файла подкачки. Требования зависят от типа дампа, использования памяти и настройки отдельного файла дампа.</value></data>
-  <data name="ReadinessSourceAccessDenied" xml:space="preserve"><value>Windows отказала в доступе к этому диагностическому источнику.</value></data>
+  <data name="ReadinessSourceAccessDenied" xml:space="preserve"><value>Доступ к источнику диагностических данных запрещён.</value></data>
   <data name="ReadinessSourceLimited" xml:space="preserve"><value>Удалось проверить только часть поддерживаемого источника. Некоторые расположения или записи могут быть недоступны, отсутствовать или находиться за пределами проверки.</value></data>
   <data name="ReadinessSourceNotSupported" xml:space="preserve"><value>Эта диагностическая возможность не поддерживается на данной платформе.</value></data>
   <data name="ReadinessSourceReady" xml:space="preserve"><value>Поддерживаемый источник сейчас доступен для запроса. Это не гарантирует наличие будущих свидетельств или полной истории.</value></data>
@@ -459,13 +460,13 @@
 <data name="CaptureResultSuccess" xml:space="preserve"><value>Завершено</value></data><data name="CaptureResultPending" xml:space="preserve"><value>Изменение не проверено. Обновите, чтобы проверить, можно ли восстановить предыдущую настройку.</value></data><data name="CaptureResultAccessDenied" xml:space="preserve"><value>Windows запретила доступ. Проверьте запрос прав администратора и повторите попытку.</value></data><data name="CaptureResultInvalidRequest" xml:space="preserve"><value>Недопустимый запрос</value></data><data name="CaptureResultUnexpectedCurrentState" xml:space="preserve"><value>Настройка изменилась. Обновите и проверьте её перед повторной попыткой.</value></data><data name="CaptureResultUnsupportedConfiguration" xml:space="preserve"><value>Неподдерживаемая конфигурация</value></data><data name="CaptureResultApplyFailed" xml:space="preserve"><value>Не удалось применить настройку захвата. Обновите, чтобы проверить её текущее состояние.</value></data><data name="CaptureResultVerificationFailed" xml:space="preserve"><value>Не удалось проверить получившуюся настройку. Обновите и проверьте состояние захвата перед новым изменением.</value></data><data name="CaptureResultRollbackFailed" xml:space="preserve"><value>Не удалось восстановить предыдущую настройку. Обновите, чтобы проверить её текущее состояние.</value></data><data name="CaptureResultRegistryUnavailable" xml:space="preserve"><value>Не удалось прочитать параметры захвата Windows. Обновите, чтобы повторить попытку.</value></data><data name="CaptureResultUnsupportedPlatform" xml:space="preserve"><value>Платформа не поддерживается</value></data><data name="CaptureResultCancelledByUser" xml:space="preserve"><value>Отменено</value></data><data name="CaptureResultAlreadyRestored" xml:space="preserve"><value>Уже восстановлено</value></data><data name="CaptureResultHelperUnavailable" xml:space="preserve"><value>Вспомогательный компонент захвата отсутствует или неполон. Переустановите эту сборку FaultWitness.</value></data><data name="CaptureResultHelperIncompatible" xml:space="preserve"><value>Вспомогательный компонент захвата не соответствует этой сборке или архитектуре. Переустановите эту сборку FaultWitness.</value></data>
   <data name="CaptureArchitectureConfirmation" xml:space="preserve"><value>Подтверждаю, что этот исполняемый файл соответствует нативной архитектуре компьютера. 32-разрядные приложения в 64-разрядной Windows пока не поддерживаются.</value></data>
   <data name="CaptureLastResultValue" xml:space="preserve"><value>Последнее действие: {0}</value></data><data name="CaptureNoResult" xml:space="preserve"><value>Нет текущего результата настройки или восстановления.</value></data>
-<data name="CaptureStateUnsupportedConfiguration" xml:space="preserve"><value>Неподдерживаемая конфигурация</value></data><data name="CaptureRequiresAdministrator" xml:space="preserve"><value>Для изменения этой общесистемной настройки требуются права администратора.</value></data><data name="CaptureRestoreAvailable" xml:space="preserve"><value>Можно запросить восстановление; проверки безопасности по-прежнему обязательны.</value></data><data name="CaptureRestoreUnavailable" xml:space="preserve"><value>Восстановление недоступно</value></data><data name="CaptureLastResult" xml:space="preserve"><value>Последнее действие</value></data><data name="CaptureShowMore" xml:space="preserve"><value>Показать старые изменения и варианты восстановления</value></data><data name="CaptureRestoreHelp" xml:space="preserve"><value>Восстановление возвращает записанную предыдущую настройку. Оно не удаляет захваченные файлы и блокируется, если другое изменение препятствует безопасному восстановлению.</value></data><data name="HistoryEmptyTitle" xml:space="preserve"><value>Сохранённых анализов ещё нет.</value></data><data name="RecentAnalysisGuide" xml:space="preserve"><value>Просматривайте поддерживаемые диагностические записи Windows за выбранный период. Результат зависит от записей, сохранённых Windows, и источников, которые FaultWitness смог изучить.</value></data><data name="ReadinessEmptyHelp" xml:space="preserve"><value>Выберите «Проверить источники», чтобы узнать, какие источники свидетельств доступны. Это не измеряет состояние ПК и не изменяет настройки.</value></data><data name="AroundAnalysisGuide" xml:space="preserve"><value>Выберите местную дату и примерное время сбоя или зависания. FaultWitness проверяет записи до и после этого времени, затем показывает связанные инциденты и подтверждающие свидетельства.</value></data><data name="CapturePreviewGuide" xml:space="preserve"><value>«Просмотр» читает текущую настройку. «Настроить захват» просит Windows сохранять до трёх небольших файлов дампов сбоев для этого приложения; успешный захват не гарантируется.</value></data>  <data name="AnalyzeSelectedPeriod" xml:space="preserve"><value>Просмотреть инциденты за выбранный период</value></data>
+<data name="CaptureStateUnsupportedConfiguration" xml:space="preserve"><value>Неподдерживаемая конфигурация</value></data><data name="CaptureRequiresAdministrator" xml:space="preserve"><value>Для изменения этой общесистемной настройки требуются права администратора.</value></data><data name="CaptureRestoreAvailable" xml:space="preserve"><value>Можно запросить восстановление; проверки безопасности по-прежнему обязательны.</value></data><data name="CaptureRestoreUnavailable" xml:space="preserve"><value>Восстановление недоступно</value></data><data name="CaptureLastResult" xml:space="preserve"><value>Последнее действие</value></data><data name="CaptureShowMore" xml:space="preserve"><value>Показать старые изменения и варианты восстановления</value></data><data name="CaptureRestoreHelp" xml:space="preserve"><value>Восстановление возвращает записанную предыдущую настройку. Оно не удаляет захваченные файлы и блокируется, если другое изменение препятствует безопасному восстановлению.</value></data><data name="HistoryEmptyTitle" xml:space="preserve"><value>Сохранённых анализов ещё нет.</value></data><data name="RecentAnalysisGuide" xml:space="preserve"><value>Просмотрите доступные диагностические записи за выбранный период. Результаты зависят от того, какие данные сохранила система и какие источники удалось прочитать FaultWitness.</value></data><data name="ReadinessEmptyHelp" xml:space="preserve"><value>Выберите «Проверить источники», чтобы узнать, какие источники свидетельств доступны. Это не измеряет состояние ПК и не изменяет настройки.</value></data><data name="AroundAnalysisGuide" xml:space="preserve"><value>Выберите местную дату и примерное время сбоя или зависания. FaultWitness проверяет записи до и после этого времени, затем показывает связанные инциденты и подтверждающие свидетельства.</value></data><data name="CapturePreviewGuide" xml:space="preserve"><value>«Просмотр» читает текущую настройку. «Настроить захват» просит Windows сохранять до трёх небольших файлов дампов сбоев для этого приложения; успешный захват не гарантируется.</value></data>  <data name="AnalyzeSelectedPeriod" xml:space="preserve"><value>Просмотреть инциденты за выбранный период</value></data>
   <data name="ProductScope" xml:space="preserve"><value>FaultWitness изучает поддерживаемые диагностические записи за выбранный период. Он не оценивает общее состояние ПК и его обслуживание.</value></data>
   <data name="NoSupportedIncidents" xml:space="preserve"><value>В изученных записях за период {0} не найдено поддерживаемых инцидентов стабильности.</value></data>
   <data name="NoSupportedIncidentsImported" xml:space="preserve"><value>В импортированных записях не найдено поддерживаемых инцидентов стабильности.</value></data>
   <data name="NoPriorityIncidents" xml:space="preserve"><value>За период {0} не найдено инцидентов, требующих внимания или заслуживающих упоминания.</value></data>
   <data name="NoPriorityIncidentsImported" xml:space="preserve"><value>В импортированных записях не найдено инцидентов, требующих внимания или заслуживающих упоминания.</value></data>
-  <data name="QuietResultCaution" xml:space="preserve"><value>Это не общая проверка состояния компьютера. Результат без значимых инцидентов не доказывает отсутствие нестабильности за пределами поддерживаемых записей. Ограничения источников и охвата остаются в силе.</value></data>
+  <data name="QuietResultCaution" xml:space="preserve"><value>Проверены только поддерживаемые записи. Проблема без записи может остаться незамеченной.</value></data>
   <data name="BackgroundEntriesCount" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="CoverageLimitSummary" xml:space="preserve"><value>Ограничения охвата источников:</value></data>
   <data name="ImportScope" xml:space="preserve"><value>FaultWitness изучает только поддерживаемые диагностические записи в выбранных файлах. Он не оценивает общее состояние ПК и его обслуживание.</value></data>
@@ -497,13 +498,479 @@
   <data name="IncidentComponentValue" xml:space="preserve"><value>Компонент в записи: {0}</value></data>
   <data name="IncidentIdentityUnknown" xml:space="preserve"><value>Приложение / процесс / компонент: не установлен этой записью.</value></data>
   <data name="IncidentServiceValue" xml:space="preserve"><value>Служба в записи: {0}</value></data>
-  <data name="IncidentRecordedAt" xml:space="preserve"><value>Windows зарегистрировала это событие: {0}</value></data>
+  <data name="IncidentRecordedAt" xml:space="preserve"><value>Время записи {0}</value></data>
   <data name="AnalysisCompleteLimited" xml:space="preserve"><value>Анализ завершён с ограничениями источников</value></data>
-  <data name="BackgroundProcessGuidance" xml:space="preserve"><value>Windows может регистрировать события приложений, служб и фоновых процессов, даже когда вы не пользуетесь компьютером активно. FaultWitness показывает зарегистрированное событие; он не устанавливает, что процесс был на переднем плане.</value></data>
-  <data name="BackgroundOnlyExplanation" xml:space="preserve"><value>Найдены контекстные записи, но ни одна не соответствует текущей классификации инцидента, требующего внимания или заслуживающего упоминания. Фоновый контекст не доказывает сбой.</value></data>
+  <data name="BackgroundProcessGuidance" xml:space="preserve"><value>Система может записывать действия приложений, служб и фоновых процессов даже в ваше отсутствие. Запись не доказывает, что приложение было на переднем плане.</value></data>
+  <data name="BackgroundOnlyExplanation" xml:space="preserve"><value>Эти события дают контекст. Сами по себе они не доказывают сбой.</value></data>
   <data name="IncidentProcessValue" xml:space="preserve"><value>Приложение / процесс в записи: {0}</value></data>
   <data name="QuietAnalysisComplete" xml:space="preserve"><value>Анализ завершён</value></data>
   <data name="ReduceMotion" xml:space="preserve"><value>Уменьшить анимацию</value></data>
   <data name="UseSystemBackdrop" xml:space="preserve"><value>Использовать системный фон, если доступен</value></data>
   <data name="ExportEmptyHelp" xml:space="preserve"><value>Выполните анализ, чтобы просмотреть, скопировать или экспортировать диагностическую сводку с удалёнными конфиденциальными данными.</value></data>
+  <data name="DetailDiagnosticFacts" xml:space="preserve"><value>Наблюдаемые сведения о сбое</value></data>
+  <data name="DetailSourcesAndProvenance" xml:space="preserve"><value>Источники и происхождение данных</value></data>
+  <data name="DetailApplicationExecutable" xml:space="preserve"><value>Приложение / исполняемый файл</value></data>
+  <data name="DetailFaultingModule" xml:space="preserve"><value>Модуль, указанный при сбое</value></data>
+  <data name="DetailExceptionCode" xml:space="preserve"><value>Код исключения</value></data>
+  <data name="DetailApplicationVersion" xml:space="preserve"><value>Версия приложения</value></data>
+  <data name="DetailModuleVersion" xml:space="preserve"><value>Версия модуля</value></data>
+  <data name="DetailFaultOffset" xml:space="preserve"><value>Смещение сбоя</value></data>
+  <data name="DetailProcessId" xml:space="preserve"><value>Идентификатор процесса</value></data>
+  <data name="DetailReportIdentifier" xml:space="preserve"><value>Идентификатор отчёта</value></data>
+  <data name="DetailEventVersion" xml:space="preserve"><value>Версия события</value></data>
+  <data name="DetailUtcTime" xml:space="preserve"><value>Время UTC</value></data>
+  <data name="DiagnosticExceptionAccessViolation" xml:space="preserve"><value>Windows определяет этот код как нарушение доступа. Он описывает непосредственное исключение, но не исходную причину.</value></data>
+  <data name="DiagnosticExceptionBreakpoint" xml:space="preserve"><value>Windows определяет этот код как исключение точки останова. Сам код не объясняет, почему она возникла.</value></data>
+  <data name="DiagnosticExceptionIllegalInstruction" xml:space="preserve"><value>Windows определяет этот код как недопустимую инструкцию. Сам код не указывает участвующий компонент.</value></data>
+  <data name="DiagnosticExceptionDivideByZero" xml:space="preserve"><value>Windows определяет этот код как целочисленное деление на ноль. Сам код не указывает участвующий компонент.</value></data>
+  <data name="DiagnosticExceptionUnknown" xml:space="preserve"><value>FaultWitness не распознаёт этот код исключения. По одному коду нельзя установить причину.</value></data>
+  <data name="DiagnosticStatusObserved" xml:space="preserve"><value>Наблюдение</value></data>
+  <data name="DiagnosticStatusInterpretation" xml:space="preserve"><value>Интерпретация</value></data>
+  <data name="DiagnosticStatusRecommended" xml:space="preserve"><value>Рекомендуемая проверка</value></data>
+  <data name="DiagnosticSourceRecords" xml:space="preserve"><value>Записи источников ({0})</value></data>
+  <data name="DiagnosticStatusSignificant" xml:space="preserve"><value>Зафиксирована серьёзная проблема</value></data>
+  <data name="GuidedSymptom" xml:space="preserve"><value>Что произошло?</value></data>
+  <data name="GuidedApplication" xml:space="preserve"><value>Приложение (необязательно)</value></data>
+  <data name="GuidedUnknown" xml:space="preserve"><value>Другое или неизвестно</value></data>
+  <data name="GuidedAppClosed" xml:space="preserve"><value>Приложение неожиданно закрылось</value></data>
+  <data name="GuidedAppHung" xml:space="preserve"><value>Приложение перестало отвечать</value></data>
+  <data name="GuidedGraphics" xml:space="preserve"><value>Чёрный экран или проблема с графикой</value></data>
+  <data name="GuidedBlueScreen" xml:space="preserve"><value>Синий экран</value></data>
+  <data name="GuidedRestart" xml:space="preserve"><value>Неожиданное выключение или перезагрузка</value></data>
+  <data name="GuidedResults" xml:space="preserve"><value>Ближайшие подходящие инциденты</value></data>
+  <data name="GuidedNoResults" xml:space="preserve"><value>Подходящие инциденты не найдены. Расширьте интервал или снимите фильтр по приложению.</value></data>
+  <data name="GuidedReasonTime" xml:space="preserve"><value>Записано в выбранном интервале · {0}</value></data>
+  <data name="GuidedReasonSymptom" xml:space="preserve"><value>Соответствует симптому и интервалу · {0}</value></data>
+  <data name="GuidedOpen" xml:space="preserve"><value>Открыть инцидент</value></data>
+  <data name="GuidedDumpCandidates" xml:space="preserve"><value>Возможные дампы: {0}. Их связь с инцидентом требует подтверждения.</value></data>
+  <data name="GuidedCheckDump" xml:space="preserve"><value>Перед диагностикой проверьте, какой дамп относится к инциденту.</value></data>
+  <data name="GuidedReasonApplication" xml:space="preserve"><value>Имя приложения совпадает</value></data>
+  <data name="GuidedUnassignedReports" xml:space="preserve"><value>Непривязанные отчёты о сбоях: {0}. Эти записи подходят к нескольким инцидентам.</value></data>
+  <data name="GuidedCheckReport" xml:space="preserve"><value>Сравните идентификатор отчёта и время запуска процесса, прежде чем связывать отчёт с инцидентом.</value></data>
+  <data name="DumpHeading" xml:space="preserve"><value>Локальный анализ дампа</value></data>
+  <data name="DumpAnalyze" xml:space="preserve"><value>Анализировать дамп</value></data>
+  <data name="DumpReading" xml:space="preserve"><value>Чтение метаданных…</value></data>
+  <data name="DumpNoArtifacts" xml:space="preserve"><value>В проверенных папках подходящий дамп не найден.</value></data>
+  <data name="DumpModules" xml:space="preserve"><value>Загруженные модули · локальные данные</value></data>
+  <data name="DumpTimestamp" xml:space="preserve"><value>Время дампа</value></data>
+  <data name="DumpProcessStart" xml:space="preserve"><value>Запуск процесса</value></data>
+  <data name="DumpExceptionAddress" xml:space="preserve"><value>Адрес исключения</value></data>
+  <data name="DumpThread" xml:space="preserve"><value>Поток исключения</value></data>
+  <data name="DumpFlags" xml:space="preserve"><value>Флаги записи</value></data>
+  <data name="DumpNoException" xml:space="preserve"><value>Поток исключения отсутствует.</value></data>
+  <data name="DumpModuleCount" xml:space="preserve"><value>Зарегистрировано загруженных модулей: {0}</value></data>
+  <data name="DumpNoModuleList" xml:space="preserve"><value>Список модулей отсутствует.</value></data>
+  <data name="DumpThreadList" xml:space="preserve"><value>Список потоков имеется.</value></data>
+  <data name="DumpNoThreadList" xml:space="preserve"><value>Список потоков отсутствует.</value></data>
+  <data name="DumpMemoryStream" xml:space="preserve"><value>Указан поток памяти. Содержимое памяти не анализировалось.</value></data>
+  <data name="DumpNoMemoryStream" xml:space="preserve"><value>Поток памяти не указан.</value></data>
+  <data name="DumpLimits" xml:space="preserve"><value>В минидампе может не быть записи об исключении. Наличие загруженного модуля не доказывает причину. Стек вызовов, символы и полнота данных памяти не проверялись.</value></data>
+  <data name="DumpCompareRecurrence" xml:space="preserve"><value>При повторении сравните исключение, модуль и смещение в подтверждённых дампах.</value></data>
+  <data name="DumpCheckFormat" xml:space="preserve"><value>Для дальнейшего анализа используйте инструмент, поддерживающий этот формат.</value></data>
+  <data name="DumpFormatUnknown" xml:space="preserve"><value>Формат не определён</value></data>
+  <data name="DumpFormatApplication" xml:space="preserve"><value>Минидамп приложения</value></data>
+  <data name="DumpFormatKernel" xml:space="preserve"><value>Дамп ядра</value></data>
+  <data name="DumpFormatLiveKernel" xml:space="preserve"><value>Дамп ядра из LiveKernelReports</value></data>
+  <data name="DumpStatusRead" xml:space="preserve"><value>Метаданные прочитаны локально.</value></data>
+  <data name="DumpStatusUnsupported" xml:space="preserve"><value>Извлечение метаданных для этого формата недоступно.</value></data>
+  <data name="DumpStatusCorrupt" xml:space="preserve"><value>Файл обрезан или содержит неверные структуры.</value></data>
+  <data name="DumpStatusTooLarge" xml:space="preserve"><value>Файл превышает предел 1 ГиБ.</value></data>
+  <data name="DumpStatusMissing" xml:space="preserve"><value>Файл больше недоступен.</value></data>
+  <data name="DumpStatusAccessDenied" xml:space="preserve"><value>Windows запретила чтение.</value></data>
+  <data name="DumpStatusUnavailable" xml:space="preserve"><value>Не удалось безопасно открыть файл.</value></data>
+  <data name="DumpStatusTimedOut" xml:space="preserve"><value>Превышено время чтения.</value></data>
+  <data name="DumpStatusCancelled" xml:space="preserve"><value>Анализ отменён.</value></data>
+  <data name="DumpLinkCandidate" xml:space="preserve"><value>Кандидат · связь не проверена</value></data>
+  <data name="DumpLinkSharedCandidate" xml:space="preserve"><value>Общий кандидат · подходит нескольким инцидентам</value></data>
+  <data name="DumpLinkConfirmed" xml:space="preserve"><value>Связь подтверждена</value></data>
+  <data name="DumpLinkUnrelated" xml:space="preserve"><value>Дамп не соответствует этому инциденту</value></data>
+<data name="ExpandNavigation" xml:space="preserve"><value>Развернуть навигацию</value></data>
+<data name="CollapseNavigation" xml:space="preserve"><value>Свернуть навигацию</value></data>
+  <data name="DashboardEssential" xml:space="preserve"><value>С подсказками</value></data>
+  <data name="DashboardAdvanced" xml:space="preserve"><value>Технический</value></data>
+  <data name="DashboardGuidedSearch" xml:space="preserve"><value>Поиск инцидентов</value></data>
+  <data name="DashboardRange1" xml:space="preserve"><value>24 часа</value></data>
+  <data name="DashboardRange7" xml:space="preserve"><value>7 дней</value></data>
+  <data name="DashboardRange30" xml:space="preserve"><value>30 дней</value></data>
+  <data name="DashboardRange90" xml:space="preserve"><value>90 дней</value></data>
+  <data name="DashboardAnalyzeRange" xml:space="preserve"><value>Анализировать: {0}</value></data>
+  <data name="DashboardObservedIncidents" xml:space="preserve"><value>Инциденты за период · {0}</value></data>
+  <data name="DashboardNoIncidentsObserved" xml:space="preserve"><value>За выбранный период инциденты не зарегистрированы.</value></data>
+  <data name="DashboardRangeExceedsAnalysis" xml:space="preserve"><value>Выбранный период выходит за пределы анализа ({0}–{1}). Учитываются только доступные данные.</value></data>
+  <data name="DashboardCountsSummary" xml:space="preserve"><value>Инциденты {0} · Группы {1} · Связанные записи {2}</value></data>
+  <data name="DashboardTrendHelp" xml:space="preserve"><value>Столбцы показывают число отдельных инцидентов. Подписи указывают покрытие; ноль не означает полное покрытие.</value></data>
+  <data name="DashboardTrendWindow" xml:space="preserve"><value>С {0} по {1}</value></data>
+  <data name="DashboardBucketAccessible" xml:space="preserve"><value>{0}. Число выявленных инцидентов {1}. Охват {2}</value></data>
+  <data name="DashboardTimelineTitle" xml:space="preserve"><value>Инциденты во времени</value></data>
+  <data name="DashboardIncidentUnit" xml:space="preserve"><value>Отдельные инциденты</value></data>
+  <data name="DashboardCategoryFilter" xml:space="preserve"><value>Фильтр по категории</value></data>
+  <data name="DashboardAccessibleTable" xml:space="preserve"><value>Таблица данных временной шкалы</value></data>
+  <data name="DashboardPriorityReason" xml:space="preserve"><value>Почему это требует внимания</value></data>
+  <data name="DashboardNextCheck" xml:space="preserve"><value>Следующая полезная проверка</value></data>
+  <data name="Health" xml:space="preserve"><value>Состояние</value></data>
+  <data name="HealthPurpose" xml:space="preserve"><value>Диагностические группы, повторы, охват источников и ограничения.</value></data>
+  <data name="HealthNotExamined" xml:space="preserve"><value>Не проверено</value></data>
+  <data name="HealthNotExaminedHelp" xml:space="preserve"><value>Запустите анализ, чтобы увидеть диагностические группы и охват источников.</value></data>
+  <data name="HealthProblemsObserved" xml:space="preserve"><value>Обнаружены значимые проблемы</value></data>
+  <data name="HealthAttentionObserved" xml:space="preserve"><value>Требуют внимания</value></data>
+  <data name="HealthInsufficient" xml:space="preserve"><value>Недостаточный охват источников</value></data>
+  <data name="HealthCovered" xml:space="preserve"><value>В полностью охваченных источниках значимых данных нет</value></data>
+  <data name="HealthNoGroups" xml:space="preserve"><value>В этом анализе нет диагностических групп</value></data>
+  <data name="HealthFamilies" xml:space="preserve"><value>Диагностические группы</value></data>
+  <data name="HealthObservedSeverity" xml:space="preserve"><value>Наблюдаемая серьёзность</value></data>
+  <data name="HealthLastOccurrence" xml:space="preserve"><value>Последнее появление</value></data>
+  <data name="HealthRecurrence" xml:space="preserve"><value>Наблюдаемая повторяемость</value></data>
+  <data name="HealthExpandGroup" xml:space="preserve"><value>Развернуть группу</value></data>
+  <data name="HealthCollapseGroup" xml:space="preserve"><value>Свернуть группу</value></data>
+  <data name="HealthSelectedFamily" xml:space="preserve"><value>Выбранная группа</value></data>
+  <data name="HealthOccurrenceCount" xml:space="preserve"><value>Отдельные инциденты</value></data>
+  <data name="HealthRecordCount" xml:space="preserve"><value>Связанные записи источников</value></data>
+  <data name="HealthSignificant" xml:space="preserve"><value>Значимая проблема</value></data>
+  <data name="HealthAttention" xml:space="preserve"><value>Внимание</value></data>
+  <data name="DiagnosticSources" xml:space="preserve"><value>Источники и происхождение</value></data>
+  <data name="DiagnosticLimitations" xml:space="preserve"><value>Ограничения оценки</value></data>
+  <data name="DashboardCoverageLanes" xml:space="preserve"><value>Покрытие источников по интервалам</value></data>
+  <data name="DashboardSourceBucketAccessible" xml:space="preserve"><value>Источник {0}, интервал {1}: {2}</value></data>
+  <data name="HealthTimelineSummary" xml:space="preserve"><value>Инциденты {0} · С датой {1}</value></data>
+  <data name="HealthTimelineCell" xml:space="preserve"><value>{0} · Инциденты {1}</value></data>
+  <data name="DashboardTitle" xml:space="preserve"><value>Результат анализа</value></data>
+  <data name="DashboardSelectedInterval" xml:space="preserve"><value>Выбранный интервал</value></data>
+  <data name="DashboardViewBucketIncidents" xml:space="preserve"><value>Показать инциденты за этот интервал</value></data>
+  <data name="DashboardPriorityFilter" xml:space="preserve"><value>Фильтр по приоритету</value></data>
+  <data name="DashboardSeverityDistribution" xml:space="preserve"><value>Распределение по серьёзности</value></data>
+  <data name="DashboardSelectionCurrent" xml:space="preserve"><value>Выбрано</value></data>
+  <data name="HealthCategoryFamily" xml:space="preserve"><value>Категория: {0}</value></data>
+  <data name="HealthFamilySummary" xml:space="preserve"><value>Инциденты в категории · {0}. Каждый случай указан отдельно.</value></data>
+  <data name="HealthRecurringPattern" xml:space="preserve"><value>Повторяющиеся инциденты: {0}</value></data>
+  <data name="HealthHighestSeverity" xml:space="preserve"><value>Максимальная зарегистрированная серьёзность: {0}</value></data>
+  <data name="DashboardAdvancedTitle" xml:space="preserve"><value>Технический обзор</value></data>
+  <data name="DashboardBucketPriority" xml:space="preserve"><value>Наивысший приоритет в интервале</value></data>
+  <data name="HealthAnalysisWindow" xml:space="preserve"><value>Интервал анализа: {0}</value></data>
+  <data name="HealthWindowDisplayed" xml:space="preserve"><value>Отображаемый интервал: {0}</value></data>
+  <data name="HealthWindowExtended" xml:space="preserve"><value>Инциденты вне периода анализа · {0}. Охват за это время неизвестен.</value></data>
+  <data name="HealthWindowFromOccurrences" xml:space="preserve"><value>Интервал анализа недоступен; шкала использует только время наблюдавшихся инцидентов.</value></data>
+  <data name="HealthCoverageScale" xml:space="preserve"><value>Покрытие источников на отображаемой шкале: {0}</value></data>
+  <data name="HealthOccurrenceAccessible" xml:space="preserve"><value>{0}; идентификатор инцидента {1}; UTC {2}</value></data>
+  <data name="HealthMaximumSeverity" xml:space="preserve"><value>Максимальная наблюдавшаяся серьёзность: {0}</value></data>
+  <data name="HealthCoverageOutsideWindow" xml:space="preserve"><value>Вне отображаемого интервала: {0}</value></data>
+  <data name="HealthTrendHelp" xml:space="preserve"><value>Интервалы UTC показывают число разных инцидентов. Полосы — заявленные периоды; отсутствие инцидентов не доказывает полное покрытие.</value></data>
+  <data name="HealthWindowMatches" xml:space="preserve"><value>Интервал анализа совпадает с отображаемым интервалом.</value></data>
+  <data name="HealthSourceDetails" xml:space="preserve"><value>Сведения о покрытии источников</value></data>
+  <data name="HealthCoverageSameScale" xml:space="preserve"><value>Все полосы используют временную шкалу выше.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="Maintenance" xml:space="preserve"><value>Обслуживание</value></data>
+  <data name="PortableJournal" xml:space="preserve"><value>Системный журнал</value></data>
+  <data name="PortableReports" xml:space="preserve"><value>Отчёты диагностики</value></data>
+  <data name="PortableLimited" xml:space="preserve"><value>Выборка ограничена правами и сроком хранения.</value></data>
+  <data name="PortableUnavailable" xml:space="preserve"><value>Источник недоступен</value></data>
+  <data name="PortableDenied" xml:space="preserve"><value>Доступ запрещён</value></data>
+  <data name="PortableUnsupported" xml:space="preserve"><value>Источник не поддерживается</value></data>
+  <data name="BundleTooLarge" xml:space="preserve"><value>Отчёт слишком велик. Откройте и экспортируйте один инцидент.</value></data>
+  <data name="FindProblem" xml:space="preserve"><value>Найти проблему</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Что произошло?</value></data>
+  <data name="WelcomeIntro" xml:space="preserve"><value>Приложение закрылось, экран завис или компьютер перезагрузился. Даже примерного времени достаточно, чтобы начать.</value></data>
+  <data name="OtherPaths" xml:space="preserve"><value>Другие варианты</value></data>
+  <data name="CheckRecent" xml:space="preserve"><value>Недавние события</value></data>
+  <data name="CheckRecentHelp" xml:space="preserve"><value>Выберите период для поиска сбоев, зависаний и перезагрузок.</value></data>
+  <data name="YesterdayEvening" xml:space="preserve"><value>Вчера около 21:00</value></data>
+  <data name="WidenSearch" xml:space="preserve"><value>Расширить до часа</value></data>
+  <data name="SecondOccurrence" xml:space="preserve"><value>Использовать второе вхождение этого времени</value></data>
+  <data name="NextPeriod" xml:space="preserve"><value>Следующий анализ</value></data>
+  <data name="LastRun" xml:space="preserve"><value>Последний анализ</value></data>
+  <data name="ShareScope" xml:space="preserve"><value>Перед отправкой проверьте отчёт. Имена программ и время остаются видны. Дампы исключены.</value></data>
+  <data name="SearchReport" xml:space="preserve"><value>Поиск в отчёте</value></data>
+  <data name="ShortTimeSearch" xml:space="preserve"><value>Примерное время</value></data>
+  <data name="CriticalContext" xml:space="preserve"><value>Сначала проверьте</value></data>
+  <data name="PriorityWhy" xml:space="preserve"><value>Сначала приоритет, затем время.</value></data>
+  <data name="NewReview" xml:space="preserve"><value>Новый анализ</value></data>
+  <data name="HistoryOrigin" xml:space="preserve"><value>Сохранено локально</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Нажмите {0}, чтобы найти проблему. Esc закрывает сведения об инциденте. Таблица графика доступна с клавиатуры.</value></data>
+  <data name="LicenseFiles" xml:space="preserve"><value>Условия лицензий указаны в файлах LICENSE и THIRD-PARTY-NOTICES.txt в пакете.</value></data>
+  <data name="RemoveImport" xml:space="preserve"><value>Убрать из списка</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Обзор отчёта</value></data>
+  <data name="ReportAdvanced" xml:space="preserve"><value>Анализ отчёта</value></data>
+  <data name="DashboardScopeFilters" xml:space="preserve"><value>Фильтры инцидентов</value></data>
+  <data name="SelectedOccurrencesFilter" xml:space="preserve"><value>Только выбранные инциденты</value></data>
+  <data name="TimelineCalendar" xml:space="preserve"><value>По местному времени · граница суток в полночь</value></data>
+  <data name="TimelineFixedHours" xml:space="preserve"><value>Равные интервалы · {0} × {1} ч</value></data>
+  <data name="TimelineFixed" xml:space="preserve"><value>Период разделён на {0} равных интервалов</value></data>
+  <data name="TimelinePoint" xml:space="preserve"><value>Один момент времени</value></data>
+  <data name="TimelineFiltered" xml:space="preserve"><value>Уникальные инциденты после фильтрации</value></data>
+  <data name="TimelineBarGuide" xml:space="preserve"><value>Один столбец может объединять несколько инцидентов. Ноль не гарантирует полноту данных.</value></data>
+  <data name="TimelineCoverageScale" xml:space="preserve"><value>Та же шкала времени, что на графике</value></data>
+  <data name="CompareCrashes" xml:space="preserve"><value>Сравнить два сбоя</value></data>
+  <data name="CompareNext" xml:space="preserve"><value>Сравнить со следующим сбоем</value></data>
+  <data name="ComparePrevious" xml:space="preserve"><value>Сравнить с предыдущим сбоем</value></data>
+  <data name="CompareSame" xml:space="preserve"><value>Совпадает</value></data>
+  <data name="CompareChanged" xml:space="preserve"><value>Различие</value></data>
+  <data name="CompareUnknown" xml:space="preserve"><value>Нет сравнения</value></data>
+  <data name="CompareMatch" xml:space="preserve"><value>Версии, модуль и код совпадают. Причина пока не установлена.</value></data>
+  <data name="CompareSeparate" xml:space="preserve"><value>У двух сравниваемых сбоев совпадают имена приложения и модуля, но различаются сигнатуры. Общая причина не установлена.</value></data>
+  <data name="CompareChanges" xml:space="preserve"><value>В группе есть различия. Общая причина не доказана.</value></data>
+  <data name="ComparePartial" xml:space="preserve"><value>Некоторых данных нет или они противоречат друг другу. Общая причина не доказана.</value></data>
+  <data name="CompareCheckChange" xml:space="preserve"><value>Коды исключений различаются. Проверьте источники каждого кода отдельно.</value></data>
+  <data name="CompareCheckSources" xml:space="preserve"><value>Проверьте спорные данные в источниках каждого сбоя.</value></data>
+  <data name="CompareCheckContext" xml:space="preserve"><value>Проверьте, было ли перед обоими сбоями одно и то же действие. Если да, укажите шаги в отчёте.</value></data>
+  <data name="CompareCheckVersion" xml:space="preserve"><value>Проверьте, какие действия предшествовали обоим сбоям. Сообщите службе поддержки обе версии.</value></data>
+  <data name="CompareVersionChange" xml:space="preserve"><value>{0} изменилась с {1} на {2}. Одно это не объясняет сбой.</value></data>
+  <data name="TrackSelected" xml:space="preserve"><value>Выбрано</value></data>
+  <data name="TrackPeer" xml:space="preserve"><value>Для сравнения</value></data>
+  <data name="TrackPair" xml:space="preserve"><value>То же приложение и та же сигнатура сбоя в отчёте.</value></data>
+  <data name="TrackRelated" xml:space="preserve"><value>То же приложение и модуль, разные сигнатуры.</value></data>
+  <data name="TrackOutside" xml:space="preserve"><value>Результатов поиска · {0}. Другой сбой из того же отчёта не попал в выборку.</value></data>
+  <data name="TrackInside" xml:space="preserve"><value>Оба сбоя входят в результаты поиска.</value></data>
+  <data name="TrackChoose" xml:space="preserve"><value>Выбрать другой сбой · доступно {0}</value></data>
+  <data name="TrackTimeline" xml:space="preserve"><value>Ход события</value></data>
+  <data name="TrackFor" xml:space="preserve"><value>В пользу</value></data>
+  <data name="TrackAgainst" xml:space="preserve"><value>Противоречия и ограничения</value></data>
+  <data name="TrackCriteria" xml:space="preserve"><value>Гипотезы и факты</value></data>
+  <data name="TrackFollow" xml:space="preserve"><value>Следить за проблемой</value></data>
+  <data name="TrackResume" xml:space="preserve"><value>Сравнить сеансы</value></data>
+  <data name="TrackLocalOnly" xml:space="preserve"><value>Импортированный отчёт · Наблюдение доступно только для локальных сбоев.</value></data>
+  <data name="TrackCheck" xml:space="preserve"><value>Проверить данные</value></data>
+  <data name="PolishUiBuildId" xml:space="preserve"><value>Идентификатор сборки</value></data>
+  <data name="PolishUiCopyBuild" xml:space="preserve"><value>Скопировать идентификатор</value></data>
+  <data name="PolishUiBuildCopied" xml:space="preserve"><value>Идентификатор сборки скопирован.</value></data>
+  <data name="PolishUiBuildCopyUnavailable" xml:space="preserve"><value>Буфер обмена недоступен. Выделите и скопируйте идентификатор выше.</value></data>
+  <data name="PolishUiExportVisible" xml:space="preserve"><value>В предварительном просмотре видны названия приложений и время происшествий.</value></data>
+  <data name="DxAnchor" xml:space="preserve"><value>Опорная запись этого эпизода.</value></data>
+  <data name="DxLinked" xml:space="preserve"><value>Ещё одна запись того же эпизода.</value></data>
+  <data name="DxDerived" xml:space="preserve"><value>Производная копия того же наблюдения.</value></data>
+  <data name="DxContext" xml:space="preserve"><value>Событие, близкое по времени. Его роль пока неясна.</value></data>
+  <data name="DxReportTime" xml:space="preserve"><value>Время регистрации отчёта. Сбой мог произойти раньше.</value></data>
+  <data name="DxFileTime" xml:space="preserve"><value>Время записи файла. Время сбоя неизвестно.</value></data>
+  <data name="DxDumpTime" xml:space="preserve"><value>Время захвата из дампа, связанного с этим эпизодом.</value></data>
+  <data name="DxTimeline" xml:space="preserve"><value>Хронология эпизода</value></data>
+  <data name="DxCompared" xml:space="preserve"><value>Другие сопоставимые сбои в этом отчёте: {0}</value></data>
+  <data name="DxConflict" xml:space="preserve"><value>Источники расходятся в деталях сбоя. Причина остаётся неустановленной.</value></data>
+  <data name="DxEarlierBuild" xml:space="preserve"><value>Тот же модуль, версия модуля и исключение уже встречались в прежней версии. Частота могла измениться. Причина неизвестна.</value></data>
+  <data name="DxBuildEffect" xml:space="preserve"><value>Смена версии могла повлиять на частоту сбоев.</value></data>
+  <data name="DxBuildWhy" xml:space="preserve"><value>Сопоставимые сеансы обеих версий позволяют оценить частоту. По одним отчётам о сбоях нельзя узнать число сеансов.</value></data>
+  <data name="DxSharedGraphics" xml:space="preserve"><value>Сбои разных приложений произошли около отдельных тайм-аутов графики с совпадающими кодом и производителем.</value></data>
+  <data name="DxCheckGraphics" xml:space="preserve"><value>Сравните версии драйвера и нагрузку во время этих эпизодов.</value></data>
+  <data name="DxGraphicsWhy" xml:space="preserve"><value>Повтор сигнала в разных приложениях даёт повод проверить общую графическую подсистему. Один тайм-аут не указывает на неисправный компонент.</value></data>
+  <data name="DxNoControls" xml:space="preserve"><value>В отчёте нет сопоставимых сеансов без симптомов.</value></data>
+  <data name="DxPowerWhy" xml:space="preserve"><value>Код остановки перед загрузкой сузил бы поиск. Одна лишь запись о загрузке не раскрывает причину.</value></data>
+  <data name="DxHangWhy" xml:space="preserve"><value>Последующий ответ того же процесса указал бы на восстановление. Соответствующая запись о сбое подтвердила бы последующее закрытие.</value></data>
+  <data name="DxReviewWhy" xml:space="preserve"><value>Сходные независимые эпизоды могут сузить круг объяснений. Если записи отсутствуют или противоречат друг другу, причина остаётся открытой.</value></data>
+  <data name="TrackTitle" xml:space="preserve"><value>Наблюдение за проблемой</value></data>
+  <data name="TrackOffer" xml:space="preserve"><value>Сравните сеансы до и после изменения. Повторите одно действие в выбранном приложении. Наблюдение включается только по запросу.</value></data>
+  <data name="TrackPrivacy" xml:space="preserve"><value>Ответы хранятся локально до {0} дней. В отчёте об инциденте могут быть название приложения и время.</value></data>
+  <data name="TrackEphemeral" xml:space="preserve"><value>Проверки в памяти до выхода. В отчёте могут быть приложение и время.</value></data>
+  <data name="TrackBegin" xml:space="preserve"><value>Начать наблюдение</value></data>
+  <data name="TrackBefore" xml:space="preserve"><value>До изменения</value></data>
+  <data name="TrackAfter" xml:space="preserve"><value>После изменения</value></data>
+  <data name="TrackSince" xml:space="preserve"><value>С начала наблюдения</value></data>
+  <data name="TrackRate" xml:space="preserve"><value>Сеансы хотя бы с одним совпадением / учтённые сеансы</value></data>
+  <data name="TrackInsufficient" xml:space="preserve"><value>Недостаточно данных</value></data>
+  <data name="TrackRecurs" xml:space="preserve"><value>Повторилось</value></data>
+  <data name="TrackNotObserved" xml:space="preserve"><value>Пока не наблюдалось</value></data>
+  <data name="TrackUnreliable" xml:space="preserve"><value>Сравнение ненадёжно</value></data>
+  <data name="TrackNoSession" xml:space="preserve"><value>Нет новых сеансов. Повторите то же действие.</value></data>
+  <data name="TrackShortExposure" xml:space="preserve"><value>Новый сеанс закончился раньше первого зафиксированного сбоя. Выводы преждевременны.</value></data>
+  <data name="TrackNoBaseline" xml:space="preserve"><value>Нужен сравнимый сеанс со сбоем до изменения.</value></data>
+  <data name="TrackCoverageMismatch" xml:space="preserve"><value>Проверьте действие, длительность, версию и источники. Сеансы несопоставимы.</value></data>
+  <data name="TrackMultipleChanges" xml:space="preserve"><value>Было несколько изменений. Проверяйте их по одному.</value></data>
+  <data name="TrackDifferentError" xml:space="preserve"><value>Обнаружена другая ошибка. Она учитывается отдельно.</value></data>
+  <data name="TrackMatchingError" xml:space="preserve"><value>Позднее событие совпадает с исходным сбоем. Причина неизвестна.</value></data>
+  <data name="TrackComparableSessions" xml:space="preserve"><value>В сравнимых сеансах сбой не повторился. Повторите проверку.</value></data>
+  <data name="TrackReportedSymptom" xml:space="preserve"><value>Симптом указан вами. Нет подтверждающей записи.</value></data>
+  <data name="TrackIncomplete" xml:space="preserve"><value>Неполный сеанс не подтверждает успех.</value></data>
+  <data name="TrackConflictingEvidence" xml:space="preserve"><value>Записи противоречат ответу. Проверьте время.</value></data>
+  <data name="TrackUnknownSignature" xml:space="preserve"><value>Есть ещё одно событие. Его сигнатуры недостаточно.</value></data>
+  <data name="DxCompareRuns" xml:space="preserve"><value>Сравните сеансы обеих версий в сходных условиях.</value></data>
+  <data name="DxGraphicsHypothesis" xml:space="preserve"><value>Общее состояние графической подсистемы могло повлиять на оба эпизода.</value></data>
+  <data name="DxNoPeer" xml:space="preserve"><value>В записях этого отчёта других сопоставимых сбоев не найдено.</value></data>
+  <data name="DxReviewNextRun" xml:space="preserve"><value>Сравните действия перед сбоем со следующим наблюдаемым сеансом.</value></data>
+  <data name="TrackActivity" xml:space="preserve"><value>Действие</value></data>
+  <data name="TrackUsual" xml:space="preserve"><value>Обычная работа</value></data>
+  <data name="TrackStartup" xml:space="preserve"><value>Запуск</value></data>
+  <data name="TrackWorkload" xml:space="preserve"><value>Под нагрузкой</value></data>
+  <data name="TrackNewTrial" xml:space="preserve"><value>Новый сеанс</value></data>
+  <data name="TrackGuided" xml:space="preserve"><value>Начать ручную проверку</value></data>
+  <data name="TrackManual" xml:space="preserve"><value>Ручная проверка</value></data>
+  <data name="TrackManualHelp" xml:space="preserve"><value>Включайте таймер только на время работы в приложении. Процессы не проверяются.</value></data>
+  <data name="TrackObserve" xml:space="preserve"><value>Наблюдать за следующим сеансом</value></data>
+  <data name="TrackConsent" xml:space="preserve"><value>Только новый процесс с именем {0}. Каждые 2 секунды, не дольше 30 минут. Запись начала, конца, версии и статуса выхода, если доступны. Память не читается. При уходе со страницы наблюдение прекращается.</value></data>
+  <data name="TrackStart" xml:space="preserve"><value>Начать наблюдение</value></data>
+  <data name="TrackWaiting" xml:space="preserve"><value>Ожидание запуска {0}</value></data>
+  <data name="TrackRunning" xml:space="preserve"><value>Идёт наблюдение за {0}</value></data>
+  <data name="TrackStop" xml:space="preserve"><value>Остановить наблюдение</value></data>
+  <data name="TrackFinish" xml:space="preserve"><value>Завершить проверку</value></data>
+  <data name="TrackOutcome" xml:space="preserve"><value>Как прошла проверка?</value></data>
+  <data name="TrackRecall" xml:space="preserve"><value>Что вы помните об исходном событии?</value></data>
+  <data name="TrackUnknown" xml:space="preserve"><value>Не помню</value></data>
+  <data name="TrackCompleted" xml:space="preserve"><value>Завершилось нормально</value></data>
+  <data name="TrackClosed" xml:space="preserve"><value>Закрылось только приложение</value></data>
+  <data name="TrackHung" xml:space="preserve"><value>Приложение зависло</value></data>
+  <data name="TrackRestarted" xml:space="preserve"><value>Компьютер перезапустился</value></data>
+  <data name="TrackReported" xml:space="preserve"><value>Ваш ответ</value></data>
+  <data name="TrackRegularExit" xml:space="preserve"><value>Код выхода ноль</value></data>
+  <data name="TrackNonzeroExit" xml:space="preserve"><value>Ненулевой код выхода</value></data>
+  <data name="TrackProcess" xml:space="preserve"><value>Наблюдение за процессом</value></data>
+  <data name="TrackMark" xml:space="preserve"><value>Отметить изменение</value></data>
+  <data name="TrackSettings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="TrackVersion" xml:space="preserve"><value>Версия приложения</value></data>
+  <data name="TrackOther" xml:space="preserve"><value>Другое изменение</value></data>
+  <data name="TrackMultiple" xml:space="preserve"><value>Изменилось несколько условий</value></data>
+  <data name="TrackSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="TrackRemove" xml:space="preserve"><value>Завершить и удалить наблюдение</value></data>
+  <data name="TrackDelete" xml:space="preserve"><value>Удалить данные проверок? История анализа сохранится.</value></data>
+  <data name="TrackReview" xml:space="preserve"><value>Просмотреть сеансы</value></data>
+  <data name="TrackNoRead" xml:space="preserve"><value>В сеансах нет данных о модулях. Дамп сбоя не описывает обычную работу.</value></data>
+  <data name="TrackImpact" xml:space="preserve"><value>Первый сбой через {0} · Самый долгий новый сеанс {1}</value></data>
+  <data name="TrackScan" xml:space="preserve"><value>Проверить локальные записи</value></data>
+  <data name="TrackScanHelp" xml:space="preserve"><value>В разделе анализа выберите период сеансов. Следующий локальный анализ обновит данные. Импорт учитывается отдельно.</value></data>
+  <data name="TrackBusy" xml:space="preserve"><value>Сначала завершите текущее наблюдение за другой проблемой.</value></data>
+  <data name="TrackNewer" xml:space="preserve"><value>Новые сеансы</value></data>
+  <data name="TrackOlder" xml:space="preserve"><value>Предыдущие сеансы</value></data>
+  <data name="TrackVerified" xml:space="preserve"><value>Совпадающая запись</value></data>
+  <data name="TrackChanged" xml:space="preserve"><value>Другая ошибка</value></data>
+  <data name="TrackSaveError" xml:space="preserve"><value>Не удалось сохранить. Проверьте профиль и время.</value></data>
+  <data name="TrackTimedOut" xml:space="preserve"><value>Наблюдение неполное. Попробуйте ручную проверку.</value></data>
+  <data name="TrackElapsed" xml:space="preserve"><value>Длительность</value></data>
+  <data name="TrackBoundary" xml:space="preserve"><value>С {0} · {1}</value></data>
+  <data name="DxResourceHypothesis" xml:space="preserve"><value>Нехватка доступной памяти могла способствовать появлению симптома.</value></data>
+  <data name="DxResourceCheck" xml:space="preserve"><value>Проверьте, возникало ли предупреждение о нехватке памяти в сходном сеансе без симптома.</value></data>
+  <data name="DxResourceWhy" xml:space="preserve"><value>Предупреждение появилось до симптома. Если оно встречается и в сопоставимых сеансах без симптомов, связь слабее. Нехватка доступной памяти сама по себе не указывает на неисправность ОЗУ.</value></data>
+  <data name="DxEventTime" xml:space="preserve"><value>Время события, указанное внутри отчёта об ошибке.</value></data>
+  <data name="DxStopCode" xml:space="preserve"><value>Зарегистрированный код остановки</value></data>
+  <data name="DxStopConflict" xml:space="preserve"><value>Зарегистрированные коды остановки расходятся. Проверьте, какая запись относится к этой перезагрузке.</value></data>
+  <data name="DxBeforeRestart" xml:space="preserve"><value>Изучите события непосредственно перед загрузкой.</value></data>
+  <data name="DxStopWhy" xml:space="preserve"><value>Код указывает класс системных сбоев. Совпадающий код в независимом сбое сужает круг отчётов для проверки.</value></data>
+  <data name="DxHangCheck" xml:space="preserve"><value>Проверьте, возобновил ли тот же процесс работу или впоследствии закрылся.</value></data>
+  <data name="PolishUiBarIncident" xml:space="preserve"><value>Происшествие, отмеченное на оси · {0}</value></data>
+  <data name="TrackTooBrief" xml:space="preserve"><value>Слишком коротко</value></data>
+  <data name="TrackChangeLogged" xml:space="preserve"><value>Изменение записано</value></data>
+  <data name="SignalSystemLog" xml:space="preserve"><value>Системный журнал Windows</value></data>
+  <data name="SignalInventory" xml:space="preserve"><value>Данные инвентаризации сеанса</value></data>
+  <data name="SignalModule" xml:space="preserve"><value>Наличие измеряемого модуля</value></data>
+  <data name="SignalDisplay" xml:space="preserve"><value>Восстановление видеодрайвера (4101)</value></data>
+  <data name="SignalCounts" xml:space="preserve"><value>Совпадающие сбои: сигнал в {0}/{1} измеренных сеансах. Завершённые сеансы: сигнал в {2}/{3} измеренных.</value></data>
+  <data name="SignalShared" xml:space="preserve"><value>Сигнал встречался во всех измеренных сеансах обеих групп. Его наличие слабо отличает сбойные сеансы.</value></data>
+  <data name="SignalComparable" xml:space="preserve"><value>Показаны данные сопоставимых сеансов. Они не устанавливают причину.</value></data>
+  <data name="SignalUnknown" xml:space="preserve"><value>Для групп не хватает сопоставимых измерений. Сеанс без измерения не подтверждает отсутствие сигнала.</value></data>
+  <data name="TrackSeparate" xml:space="preserve"><value>Откройте отчёты по отдельности, чтобы не смешать данные компьютеров.</value></data>
+  <data name="TrackScopeNote" xml:space="preserve"><value>Сравнение в исходном анализе. Другие эпизоды исключены из экспорта.</value></data>
+  <data name="TrackPreparing" xml:space="preserve"><value>Подготовка предпросмотра…</value></data>
+  <data name="TrackAlreadyChecked" xml:space="preserve"><value>Результат проверки</value></data>
+  <data name="TrialLive" xml:space="preserve"><value>Идёт проверка</value></data>
+  <data name="TrialLast" xml:space="preserve"><value>Последний результат · {0}</value></data>
+  <data name="TrialIn" xml:space="preserve"><value>Учтено</value></data>
+  <data name="TrialOut" xml:space="preserve"><value>Исключено</value></data>
+  <data name="TrialNoLaunch" xml:space="preserve"><value>Запуск не подтверждён</value></data>
+  <data name="TrialOther" xml:space="preserve"><value>Другой период или условия</value></data>
+  <data name="TrialSample" xml:space="preserve"><value>Малая выборка. Причина не установлена.</value></data>
+  <data name="TrialLead" xml:space="preserve"><value>Это подсказка. Предупреждение появлялось только перед сбоями. Повторите действия и проверьте, появится ли оно снова.</value></data>
+  <data name="TrialLate" xml:space="preserve"><value>В момент сбоя или позже · исключено</value></data>
+  <data name="TrialMissing" xml:space="preserve"><value>Проверьте охват журнала «Система» в штатных сеансах.</value></data>
+  <data name="TrialShared" xml:space="preserve"><value>Сравните коды исключений при сбоях.</value></data>
+  <data name="TrialDisplay" xml:space="preserve"><value>Display 4101 · до сбоя или при штатной работе</value></data>
+  <data name="SignalFailed" xml:space="preserve"><value>Со сбоем</value></data>
+  <data name="SignalRegular" xml:space="preserve"><value>Штатные</value></data>
+  <data name="SignalFirst" xml:space="preserve"><value>Первая ошибка через {0}</value></data>
+  <data name="DxStopSingle" xml:space="preserve"><value>Один сбой с кодом. Проверьте записи перед событием 41 на шкале времени.</value></data>
+  <data name="DxBootGap" xml:space="preserve"><value>Событие 41 записано при перезапуске. Время сбоя неизвестно. Близость записи WHEA не доказывает очерёдность или причину.</value></data>
+  <data name="DxBreakpointApp" xml:space="preserve"><value>Точка останова в исполняемом файле. Библиотека из дампа была загружена. Её наличие в штатных сеансах неизвестно.</value></data>
+  <data name="DxOriginAsk" xml:space="preserve"><value>Запросите сопоставимую проверку на исходном компьютере с версией, длительностью и результатом.</value></data>
+  <data name="DxPatternSize" xml:space="preserve"><value>Число сбоев с выбранной сигнатурой во всём анализе · {0}. Второй сравниваемый сбой не входит в эту группу.</value></data>
+  <data name="CopyJson" xml:space="preserve"><value>Копировать JSON</value></data>
+  <data name="RetentionResume" xml:space="preserve"><value>Старые сводки будут удалены. Проверка в памяти исчезнет при выходе.</value></data>
+  <data name="DxOriginPair" xml:space="preserve"><value>Уточните, какое действие предшествовало обоим сбоям на исходном компьютере.</value></data>
+  <data name="GuideDetailBack" xml:space="preserve"><value>К сводке</value></data>
+  <data name="GuideDetailCheck" xml:space="preserve"><value>Проверить пошагово</value></data>
+  <data name="GuideDetailPrepare" xml:space="preserve"><value>Подготовить сводку для поддержки</value></data>
+  <data name="GuideDetailOrigin" xml:space="preserve"><value>Отчёт касается исходного компьютера. Сводку можно проверить перед отправкой.</value></data>
+  <data name="GuideDetailObserve" xml:space="preserve"><value>При следующем использовании запишите свои действия и отметьте, повторилась ли проблема.</value></data>
+  <data name="GuideDetailRestart" xml:space="preserve"><value>После ошибки компьютер перезагрузился</value></data>
+  <data name="GuideDetailWarning" xml:space="preserve"><value>Windows записала предупреждение об оборудовании.</value></data>
+  <data name="GuideDetailBoot" xml:space="preserve"><value>При запуске Windows записала предыдущую системную ошибку.</value></data>
+  <data name="GuideDetailGap" xml:space="preserve"><value>Интервал между записями · {0} с</value></data>
+  <data name="GuideDetailUnknown" xml:space="preserve"><value>Точное время и причина сбоя неизвестны. Записи не доказывают неисправность оборудования.</value></data>
+  <data name="GuideDetailRepeat" xml:space="preserve"><value>Если сбой повторится, запишите свои действия и передайте сводку в поддержку.</value></data>
+  <data name="GuideDetailPair" xml:space="preserve"><value>Два сбоя приложения</value></data>
+  <data name="TrialLateCount" xml:space="preserve"><value>В {0} случаях первое предупреждение появилось во время сбоя или позже. Учитываются только предупреждения до сбоя.</value></data>
+  <data name="TrialRecheck" xml:space="preserve"><value>Проверить ещё раз</value></data>
+  <data name="TrialLogs" xml:space="preserve"><value>В разделе анализа выберите период испытаний для поиска той же проблемы в локальных журналах. Повторное чтение не добавляет испытаний.</value></data>
+  <data name="TrialChangeHelp" xml:space="preserve"><value>Отметьте изменение сразу после него. Сохраняются только время и тип. Если вы внесли его до первого сеанса, продолжайте наблюдение с этого момента.</value></data>
+  <data name="TrialRepeat" xml:space="preserve"><value>Повторите те же действия в течение похожего времени. Отметьте, закрывается ли приложение или перестаёт отвечать.</value></data>
+  <data name="GuideRestart" xml:space="preserve"><value>Компьютер перезапустился после ошибки</value></data>
+  <data name="GuideRestartWhy" xml:space="preserve"><value>Записан код остановки. Причина неясна. Сначала проверьте события в момент перезапуска.</value></data>
+  <data name="GuideRestartOpen" xml:space="preserve"><value>Изучить перезапуск</value></data>
+  <data name="GuideVerify" xml:space="preserve"><value>Проверить изменение</value></data>
+  <data name="GuideResume" xml:space="preserve"><value>Продолжить проверку</value></data>
+  <data name="GuideOther" xml:space="preserve"><value>Другие проблемы за период</value></data>
+  <data name="GuideCheckApp" xml:space="preserve"><value>Помогло ли изменение?</value></data>
+  <data name="GuideOpenTools" xml:space="preserve"><value>Найти инструмент</value></data>
+  <data name="GuideStop" xml:space="preserve"><value>Можно закончить. Если вы заметили проблему, найдите её по времени или признаку.</value></data>
+  <data name="GuideGap" xml:space="preserve"><value>Часть данных отсутствует. Проблема могла остаться незамеченной.</value></data>
+  <data name="TrialTarget" xml:space="preserve"><value>Если это безопасно, повторите действие примерно в течение {0}, как до изменения. Отметьте, закроется ли приложение или зависнет.</value></data>
+  <data name="TrialReported" xml:space="preserve"><value>Последняя проверка по вашим словам · {0}</value></data>
+  <data name="TrialCoverageGap" xml:space="preserve"><value>Нужно проверить, охватывают ли журналы весь период проверки.</value></data>
+  <data name="GuideTests" xml:space="preserve"><value>Проверки</value></data>
+  <data name="GuidePrograms" xml:space="preserve"><value>Программы</value></data>
+  <data name="GuideProcess" xml:space="preserve"><value>Сравните сеансы до и после изменения. Запись требует вашего согласия.</value></data>
+  <data name="GuideSeparate" xml:space="preserve"><value>Отдельная проверка приложения</value></data>
+  <data name="GuideTimeline" xml:space="preserve"><value>Сравните группы и даты</value></data>
+  <data name="GuideHistory" xml:space="preserve"><value>Посмотрите сохранённые локальные анализы</value></data>
+  <data name="GuideHardware" xml:space="preserve"><value>Проверьте устройства, мониторы и драйверы этого компьютера</value></data>
+  <data name="GuideApps" xml:space="preserve"><value>Найдите приложения и их версии</value></data>
+  <data name="GuideDisk" xml:space="preserve"><value>Узнайте, что занимает место в папке</value></data>
+  <data name="GuideUndo" xml:space="preserve"><value>Проверьте изменения и восстановите файлы</value></data>
+  <data name="GuidePreferences" xml:space="preserve"><value>Язык, оформление, конфиденциальность и хранение</value></data>
+  <data name="GuideNewCheck" xml:space="preserve"><value>Выберите сбой локального приложения для проверки изменения</value></data>
+  <data name="GuideReading" xml:space="preserve"><value>Чтение можно остановить в любой момент. Предыдущие результаты сохранятся.</value></data>
+  <data name="GuideSources" xml:space="preserve"><value>Проверьте доступность журналов</value></data>
+  <data name="GuideNoTool" xml:space="preserve"><value>Инструменты не найдены</value></data>
+  <data name="GuideDetailMatch" xml:space="preserve"><value>В одной версии приложения дважды возникла одна и та же ошибка. Причина пока неясна.</value></data>
+  <data name="GuideDetailLimited" xml:space="preserve"><value>Возможно, часть записей отсутствует. Другие сбои могли остаться незамеченными.</value></data>
+  <data name="CheckUnlinked" xml:space="preserve"><value>Связь сбоя приложения с перезагрузкой не установлена.</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>Проверьте, повторяется ли проблема, даже если вы уже внесли изменения.</value></data>
+  <data name="CheckSources" xml:space="preserve"><value>Каких данных не хватает</value></data>
+  <data name="CheckNoSources" xml:space="preserve"><value>Источники и периоды не указаны. Запросите исходный отчёт со списком источников.</value></data>
+  <data name="CheckLimits" xml:space="preserve"><value>Неполные источники · {0} · Подробнее внизу</value></data>
+  <data name="FindDevices" xml:space="preserve"><value>видеокарта GPU экран монитор память процессор</value></data>
+  <data name="FindSymptoms" xml:space="preserve"><value>выключается чёрный черный экран сбой зависает перезагрузка</value></data>
+  <data name="FindTrial" xml:space="preserve"><value>исправлено помогло тест повтор</value></data>
+  <data name="CheckQuestion" xml:space="preserve"><value>Вы уже внесли изменение?</value></data>
+  <data name="CheckHistory" xml:space="preserve"><value>По прошлому сбою понятно, что искать. Чтобы оценить частоту, нужны и сеансы обычной работы.</value></data>
+  <data name="CheckAlready" xml:space="preserve"><value>Да, наблюдать с этого момента</value></data>
+  <data name="CheckFromNow" xml:space="preserve"><value>Сохраните текущие настройки. Можно отслеживать повторения. Без прежних сеансов оценить эффект изменения нельзя.</value></data>
+  <data name="CheckPlan" xml:space="preserve"><value>Изменение ещё впереди?</value></data>
+  <data name="CheckFirst" xml:space="preserve"><value>Если это безопасно, засеките обычный сеанс и проверьте журналы. Зарегистрированная ошибка послужит ориентиром. Не вызывайте сбой намеренно.</value></data>
+  <data name="CheckThen" xml:space="preserve"><value>Измените что-то одно, отметьте это здесь и повторите действие в том же режиме.</value></data>
+  <data name="CheckStartBefore" xml:space="preserve"><value>Начать с исходного сеанса</value></data>
+  <data name="CheckRead" xml:space="preserve"><value>Проверить журналы сеансов</value></data>
+  <data name="CheckWindow" xml:space="preserve"><value>Проверяемый сеанс · местное время</value></data>
+  <data name="CheckAllow" xml:space="preserve"><value>Разрешить чтение</value></data>
+  <data name="CheckRepeat" xml:space="preserve"><value>Повторить сеанс · {0}</value></data>
+  <data name="CheckNotRead" xml:space="preserve"><value>Журналы ещё не проверены</value></data>
+  <data name="CheckPending" xml:space="preserve"><value>Ответ сохранён. Проверьте записи этого сеанса.</value></data>
+  <data name="CheckWindows" xml:space="preserve"><value>Чтение журналов приложений и системы и поиск событий за этот период в локальных отчётах об ошибках Windows (WER). Число сеансов не изменится.</value></data>
+  <data name="CheckPortable" xml:space="preserve"><value>Проверка местных диагностических записей за выбранный период обновит данные без добавления сеанса.</value></data>
+  <data name="CheckQuiet" xml:space="preserve"><value>В последнем сеансе ({0}) повторений не зарегистрировано. Без сопоставимых прошлых сеансов нельзя судить об эффекте изменения.</value></data>
+  <data name="CheckOnlyOne" xml:space="preserve"><value>Всего один сопоставимый сеанс без сбоя. Судить об эффекте изменения пока рано.</value></data>
+  <data name="CheckAmbiguous" xml:space="preserve"><value>Между разными ошибками · исключено</value></data>
+  <data name="CheckDone" xml:space="preserve"><value>Журналы проверены. Число сеансов не изменилось.</value></data>
+  <data name="CheckPartial" xml:space="preserve"><value>Журналы неполны. Повторный сбой исключить нельзя.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Период не проверен. Сеанс остался в дневнике.</value></data>
+  <data name="CheckTimes" xml:space="preserve"><value>Сеанс {0} · Охват источника {1}</value></data>
+  <data name="CheckUsage" xml:space="preserve"><value>Время использования приложения не измерялось</value></data>
+  <data name="CheckProcess" xml:space="preserve"><value>Время процесса, активность неизвестна</value></data>
+  <data name="CheckReady" xml:space="preserve"><value>Можно начать первый сеанс</value></data>
+  <data name="CheckFinished" xml:space="preserve"><value>Сеанс завершён</value></data>
+  <data name="CheckSaveNext" xml:space="preserve"><value>Выберите результат и сохраните ответ. Затем можно проверить журналы.</value></data>
+  <data name="CheckInProgress" xml:space="preserve"><value>Работайте в приложении как обычно. При возникновении риска остановите сеанс.</value></data>
+  <data name="ShareMinDetail" xml:space="preserve"><value>Объём данных</value></data>
+  <data name="ShareMinSummary" xml:space="preserve"><value>Краткая сводка</value></data>
+  <data name="ShareMinDetailed" xml:space="preserve"><value>Подробный отчёт</value></data>
+  <data name="ShareMinNotice" xml:space="preserve"><value>Сводка не содержит имён, времени событий и истории изменений. Чтобы открыть отчёт в FaultWitness повторно, выберите подробный отчёт в формате JSON или ZIP.</value></data>
+  <data name="ShareMinWarning" xml:space="preserve"><value>Подробный отчёт может содержать сведения о приложениях и системе, версии, точное время, историю изменений и идентификаторы записей. Перед отправкой проверьте содержимое отчёта.</value></data>
+  <data name="ShareMinBundle" xml:space="preserve"><value>В ZIP-архиве находится одна и та же сводка в форматах Markdown и JSON. Разверните events.json, чтобы проверить JSON.</value></data>
+  <data name="TrialPendingLogs" xml:space="preserve"><value>Ожидается проверка журналов</value></data>
+  <data name="TrialShortControls" xml:space="preserve"><value>Исключено слишком коротких штатных сеансов · {0}.</value></data>
+  <data name="DiagnosticExceptionCallback" xml:space="preserve"><value>Windows зарегистрировала необработанное исключение при обратном вызове в пользовательском режиме. Сам код не указывает причину или ответственный компонент.</value></data>
+  <data name="DxCallbackCheck" xml:space="preserve"><value>Если сбой повторится при запуске или обновлении, запишите версию и этап, на котором приложение остановилось. При обычной работе запишите последнее действие и сравните коды исключений.</value></data>
+  <data name="DxCallbackWhy" xml:space="preserve"><value>Код не показывает, что делало приложение. Повторяющийся этап помогает понять, когда возникает сбой.</value></data>
+  <data name="DxCallbackOrigin" xml:space="preserve"><value>Уточните версию приложения на исходном компьютере. Если сбой произошёл при запуске или обновлении, спросите, на каком этапе остановилось приложение. При обычной работе уточните последнее действие перед сбоем.</value></data>
 </root>

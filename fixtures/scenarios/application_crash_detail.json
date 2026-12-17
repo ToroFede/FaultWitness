@@ -1,0 +1,140 @@
+{
+  "Name": "application_crash_detail",
+  "Description": "Synthetic application crash records, a second distinct report, and a separate planned restart.",
+  "Events": [
+    {
+      "Id": "00000000-0000-0000-0000-000000000101",
+      "SourceType": "EventLog",
+      "Platform": "Windows",
+      "TimestampUtc": "2026-01-10T12:00:00.000Z",
+      "Channel": "Application",
+      "Provider": "Application Error",
+      "EventId": 1000,
+      "EventVersion": 0,
+      "Severity": "Medium",
+      "Process": "RenderBench.exe",
+      "ProcessId": 414,
+      "Module": "CanvasRuntime.dll",
+      "Device": null,
+      "Fields": {
+        "AppVersion": "3.4.1.0",
+        "ModuleVersion": "2.8.0.0",
+        "ExceptionCode": "c0000005",
+        "FaultingModuleOffset": "0000000000004A2B",
+        "ReportId": "synthetic-report-01",
+        "UserName": "synthetic-private-user"
+      },
+      "SourceReference": "synthetic:record-101",
+      "RawData": null
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000000102",
+      "SourceType": "Wer",
+      "Platform": "Windows",
+      "TimestampUtc": "2026-01-10T12:00:01.000Z",
+      "Channel": null,
+      "Provider": "Windows Error Reporting",
+      "EventId": 1001,
+      "EventVersion": null,
+      "Severity": "Medium",
+      "Process": "RenderBench.exe",
+      "ProcessId": 414,
+      "Module": "CanvasRuntime.dll",
+      "Device": null,
+      "Fields": {
+        "EventName": "APPCRASH",
+        "AppVersion": "3.4.1.0",
+        "ModuleVersion": "2.8.0.0",
+        "ExceptionCode": "c0000005",
+        "Sig[7].Value": "0000000000004A2B",
+        "ReportId": "synthetic-report-01"
+      },
+      "SourceReference": "C:\\Users\\synthetic-private-user\\AppData\\Local\\Microsoft\\Windows\\WER\\ReportArchive\\RenderBench\\Report.wer",
+      "RawData": null
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000000103",
+      "SourceType": "EventLog",
+      "Platform": "Windows",
+      "TimestampUtc": "2026-01-10T12:02:00.000Z",
+      "Channel": "Application",
+      "Provider": "Application Error",
+      "EventId": 1000,
+      "EventVersion": 0,
+      "Severity": "Medium",
+      "Process": "RenderBench.exe",
+      "ProcessId": 415,
+      "Module": "CanvasRuntime.dll",
+      "Device": null,
+      "Fields": {
+        "AppVersion": "3.4.1.0",
+        "ModuleVersion": "2.8.0.0",
+        "ExceptionCode": "80000003",
+        "FaultingModuleOffset": "0000000000004B10",
+        "ReportId": "synthetic-report-02"
+      },
+      "SourceReference": "synthetic:record-103",
+      "RawData": null
+    },
+    {
+      "Id": "00000000-0000-0000-0000-000000000104",
+      "SourceType": "EventLog",
+      "Platform": "Windows",
+      "TimestampUtc": "2026-01-10T12:08:00.000Z",
+      "Channel": "System",
+      "Provider": "USER32",
+      "EventId": 1074,
+      "EventVersion": 0,
+      "Severity": "Medium",
+      "Process": null,
+      "ProcessId": null,
+      "Module": null,
+      "Device": null,
+      "Fields": {},
+      "SourceReference": "synthetic:record-104",
+      "RawData": null
+    }
+  ],
+  "Coverage": [
+    {
+      "SourceType": "EventLog",
+      "State": "Complete",
+      "ExaminedFromUtc": "2026-01-10T11:30:00Z",
+      "ExaminedToUtc": "2026-01-10T12:30:00Z",
+      "DetailKey": "synthetic.complete",
+      "Channel": "Application"
+    },
+    {
+      "SourceType": "EventLog",
+      "State": "Complete",
+      "ExaminedFromUtc": "2026-01-10T11:30:00Z",
+      "ExaminedToUtc": "2026-01-10T12:30:00Z",
+      "DetailKey": "synthetic.complete",
+      "Channel": "System"
+    },
+    {
+      "SourceType": "Wer",
+      "State": "Partial",
+      "ExaminedFromUtc": "2026-01-10T11:30:00Z",
+      "ExaminedToUtc": "2026-01-10T12:30:00Z",
+      "DetailKey": "synthetic.partial",
+      "Channel": null
+    },
+    {
+      "SourceType": "Reliability",
+      "State": "Unavailable",
+      "ExaminedFromUtc": null,
+      "ExaminedToUtc": null,
+      "DetailKey": "synthetic.unavailable",
+      "Channel": null
+    },
+    {
+      "SourceType": "CrashArtifact",
+      "State": "AccessDenied",
+      "ExaminedFromUtc": null,
+      "ExaminedToUtc": null,
+      "DetailKey": "synthetic.access_denied",
+      "Channel": null
+    }
+  ]
+}

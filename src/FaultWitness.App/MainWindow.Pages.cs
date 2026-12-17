@@ -1,10 +1,7 @@
-using System.Text.Json;
 using Avalonia.Input.Platform;
 using Avalonia.Platform.Storage;
 using FaultWitness.App.Views.Pages;
 using FaultWitness.Core;
-using FaultWitness.Export;
-using FaultWitness.Storage;
 
 namespace FaultWitness.App;
 
@@ -41,25 +38,14 @@ public sealed partial class MainWindow
 
     private string HistorySummaryText(HistoryRow row)
     {
-        var scan = row.Scan;
-        return $"FaultWitness\n{row.Title}\n{row.Timestamp}\n{row.Period}\n{row.Counts}\nRules {scan.RulesVersion}\n" +
-            string.Join("\n", scan.Incidents.Select(item => $"{item.OccurredUtc:O} | {item.Category} | {item.Severity} | {SavedChangeSummary(item)}"));
-    }
-
-    private string SavedChangeSummary(StoredIncident incident)
-    {
-        try
-        {
-            using var document = JsonDocument.Parse(incident.SummaryJson);
-            var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("ChangeContext", out var context) || context.ValueKind == JsonValueKind.Null)
-                return string.Empty;
-            var savedContext = context.Deserialize<ChangeHistoryContext>();
-            var changes = root.TryGetProperty("RelatedChanges", out var related) && related.ValueKind == JsonValueKind.Array
-                ? related.Deserialize<RelatedSystemChange[]>() ?? [] : [];
-            return ChangePresentation.ToMarkdown(savedContext, changes, ViewModel.Text, new ExportPrivacyOptions());
-        }
-        catch (JsonException) { return string.Empty; }
+        // Stored summaries include timestamps, local change details and user-supplied values.
+        // Share only the built-in analysis title and counts grouped by known category.
+        var categories = row.Scan.Incidents
+            .Select(incident => Enum.TryParse<IncidentCategory>(incident.Category, true, out var category) &&
+                Enum.IsDefined(category) ? T("Category" + category) : T("NotAvailable"))
+            .GroupBy(category => category).OrderBy(group => group.Key, StringComparer.Ordinal)
+            .Select(group => $"- {group.Key} · {group.Count()}");
+        return $"# FaultWitness — {row.Title}\n{row.Counts}\n\n" + string.Join("\n", categories);
     }
 
     private async Task BrowseImportsAsync()
@@ -67,9 +53,10 @@ public sealed partial class MainWindow
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = T("Browse"), AllowMultiple = true,
-            FileTypeFilter = [new FilePickerFileType(T("DiagnosticFiles")) { Patterns = ["*.evtx", "*.wer", "*.zip"] }]
+            FileTypeFilter = [new FilePickerFileType(T("DiagnosticFiles")) { Patterns = OperatingSystem.IsWindows() ? ["*.evtx", "*.wer", "*.zip", "*.json", "*.ips", "*.jsonl"] : ["*.zip", "*.json", "*.ips", "*.jsonl"] }]
         }).ConfigureAwait(true);
-        ViewModel.AddImports(files.Select(file => file.TryGetLocalPath()).OfType<string>());
+        try { ViewModel.AddImports(files.Select(file => file.TryGetLocalPath()).OfType<string>()); }
+        finally { foreach (var file in files) file.Dispose(); }
     }
 
     private async Task ConfirmClearAsync()

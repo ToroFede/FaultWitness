@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FaultWitness.App.Views.Components.TracePoint" IsHitTestVisible="False"
+             Focusable="False">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl).signature">
+      <Setter Property="Width" Value="112"/>
+      <Setter Property="Height" Value="54"/>
+    </Style>
+    <Style Selector=":is(Window).small :is(UserControl).signature">
+      <Setter Property="Width" Value="50"/>
+      <Setter Property="Height" Value="42"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid ClipToBounds="True">
+    <Viewbox Stretch="UniformToFill" Height="54" Width="114" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Canvas Width="114" Height="54">
+        <Ellipse Canvas.Left="39" Canvas.Top="9" Width="36" Height="36" Fill="{DynamicResource AppAccent}" Opacity="0.07"/>
+        <Ellipse Canvas.Left="39" Canvas.Top="9" Width="36" Height="36" Stroke="{DynamicResource AppAccent}" StrokeThickness="1" Opacity="0.30"/>
+        <Ellipse Canvas.Left="43" Canvas.Top="13" Width="28" Height="28" Stroke="{DynamicResource AppAccent}" StrokeThickness="1" Opacity="0.55"/>
+        <Path Data="M3 42 C28 47 35 12 57 27 S87 46 111 19 M3 39 C28 43 35 15 57 27 S87 43 111 16 M3 36 C28 40 35 17 57 27 S87 40 111 13" Stroke="{DynamicResource AppAccent}" StrokeThickness="1" Opacity="0.24"/>
+        <Path Data="M3 33 C28 37 35 21 57 27 S87 37 111 10" Stroke="{DynamicResource AppAccent}" StrokeThickness="2.1" StrokeLineCap="Round"/>
+        <Path Data="M3 30 C28 34 35 25 57 27 S87 34 111 7" Stroke="{DynamicResource AppAccent}" StrokeThickness="1" Opacity="0.55"/>
+        <Ellipse Canvas.Left="48" Canvas.Top="18" Width="18" Height="18" Stroke="{DynamicResource AppAccent}" StrokeThickness="2" Fill="{DynamicResource AppSurface}"/>
+        <Ellipse Canvas.Left="53" Canvas.Top="23" Width="8" Height="8" Fill="{DynamicResource AppAccent}"/>
+      </Canvas>
+    </Viewbox>
+  </Grid>
+</UserControl>

@@ -31,6 +31,19 @@ public sealed record NormalizedEvent(
 {
     public string Field(string key) => Fields.TryGetValue(key, out var value) ? value :
         Fields.FirstOrDefault(pair => string.Equals(pair.Key, key, StringComparison.OrdinalIgnoreCase)).Value ?? string.Empty;
+
+    // Unknown origins form their own scope. Never use the machine reading the report as a fallback.
+    private static readonly string[] HostFields = ["Computer", "ComputerName", "MachineName", "HostName"];
+    public string MachineScope()
+    {
+        foreach (var key in HostFields)
+        {
+            var value = Field(key).Trim();
+            if (value.Length > 0 && !value.StartsWith('<') && !value.Equals("unknown", StringComparison.OrdinalIgnoreCase))
+                return value;
+        }
+        return "";
+    }
 }
 
 public sealed record SourceCoverage(
@@ -78,8 +91,16 @@ public sealed record Incident(
     string Signature)
 {
     public EvidenceStrength EvidenceStrength => Findings.Count == 0 ? EvidenceStrength.Insufficient : Findings.Min(static finding => finding.Strength);
+    // Import readers preserve the original event type for rule evaluation. Keep report
+    // provenance separately so extracting a single incident cannot grant local consent.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool FromImportedReport { get; internal init; }
     public bool IsHeadline => Findings.Any(static finding => finding.Disposition == FindingDisposition.Significant);
     public IReadOnlyList<EventRelation> Relations { get; init; } = [];
+    public int UnassignedReportCount { get; init; }
+    public int ArtifactCandidateCount { get; init; }
+    public IReadOnlyList<DumpArtifact> DumpArtifacts { get; init; } = [];
+    public IReadOnlyList<DumpInspection> DumpInspections { get; init; } = [];
     public ChangeHistoryContext? ChangeContext { get; init; }
 }
 
@@ -89,6 +110,10 @@ public sealed record ScanResult(
     DateTimeOffset StartedUtc,
     DateTimeOffset FinishedUtc)
 {
+    // Null means the complete event batch was unavailable for this measurement.
+    [System.Text.Json.Serialization.JsonIgnore]
+    internal IReadOnlyList<DateTimeOffset>? DisplayResetTimesUtc { get; init; }
+
     public static ScanResult Empty(DateTimeOffset now) => new([], [], now, now);
     public IReadOnlyList<RecurringPattern> Patterns { get; init; } = [];
 }
@@ -98,7 +123,7 @@ public enum SignatureMatch { Exact, Related, SameCategory, Unrelated }
 public sealed record EventRelation(Guid From, Guid To, RelationKind Kind);
 public sealed record RecurringPattern(string Signature, IncidentCategory Category, IReadOnlyList<Guid> IncidentIds);
 
-public sealed record ExportPrivacyOptions(bool RedactPersonalData = true, bool IncludeRawXml = false, bool IncludeDumps = false);
+public sealed record ExportPrivacyOptions(bool RedactPersonalData = true, bool IncludeRawXml = false, bool IncludeDumps = false, bool Detailed = false);
 public sealed record RecommendedAction(string LocalizationKey, bool Reversible, bool RequiresAdmin, int ExpectedInformationGain, int EstimatedEffort);
 public sealed record ImportResult(EventBatch Batch, IReadOnlyList<string> Errors);
 

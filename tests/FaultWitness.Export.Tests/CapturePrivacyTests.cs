@@ -23,7 +23,7 @@ public sealed class CapturePrivacyTests
                 new Dictionary<string,string> { ["DumpKind"] = "Unknown", ["DumpContents"] = "SYNTHETIC-MEMORY-SENTINEL" }, dump, "SYNTHETIC-MEMORY-SENTINEL");
             var incident = new Incident(Guid.NewGuid(), stamp, stamp, IncidentCategory.ApplicationCrash, IncidentSeverity.Low, record, [], [], [record], [], "synthetic");
             var scan = new ScanResult([incident], [], stamp, stamp);
-            var privacy = new ExportPrivacyOptions(IncludeRawXml: raw);
+            var privacy = new ExportPrivacyOptions(IncludeRawXml: raw, Detailed: true);
             Assert.DoesNotContain("SYNTHETIC-MEMORY-SENTINEL", ReportExporter.ToJson(scan, privacy), StringComparison.Ordinal);
             var bundle = Path.Combine(directory.FullName, "support.zip");
             await ReportExporter.CreateSupportBundleAsync(bundle, scan, privacy, CancellationToken.None);

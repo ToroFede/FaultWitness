@@ -1,63 +1,249 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components" x:Class="FaultWitness.App.Views.Pages.SystemView" x:DataType="p:SystemPresentation" Classes="redesigned">
-  <ScrollViewer Name="SystemScroll" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Name="SystemContent" Spacing="{DynamicResource primitive.space.4}">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:FaultWitness.App.Presentation" xmlns:c="using:FaultWitness.App.Views.Components"
+             xmlns:views="using:FaultWitness.App.Views.Pages" xmlns:conv="using:Avalonia.Data.Converters"
+             x:Class="FaultWitness.App.Views.Pages.SystemView" x:DataType="p:SystemPresentation" Classes="redesigned">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.inventory-unavailable"><Setter Property="Foreground" Value="{DynamicResource AppMuted}"/></Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <DataTemplate x:Key="InventoryFieldRow" x:DataType="p:InventoryFieldPresentation">
+      <Grid ColumnDefinitions="2*,3*" RowDefinitions="Auto,Auto" ColumnSpacing="{DynamicResource primitive.space.2}" Margin="0,4">
+        <TextBlock Classes="metadata" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" FontWeight="SemiBold" Classes.inventory-unavailable="{Binding !IsAvailable}"/>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="metadata" Text="{Binding Source}" TextWrapping="Wrap">
+          <TextBlock.IsVisible>
+            <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+              <Binding Path="HasSource"/>
+              <Binding Path="$parent[views:SystemView].((p:SystemPresentation)DataContext).ShowSources"/>
+            </MultiBinding>
+          </TextBlock.IsVisible>
+        </TextBlock>
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="InventoryDeviceRow" x:DataType="p:InventoryDevicePresentation">
       <StackPanel Spacing="{DynamicResource primitive.space.1}">
-        <TextBlock Classes="page-title" Text="{Binding Text[System]}"/>
-        <TextBlock Text="{Binding Text[SystemHelp]}"/>
+        <TextBlock Classes="row-title" Text="{Binding Title}" TextWrapping="Wrap" IsVisible="{Binding ShowProgramTitle}"/>
+        <ItemsControl ItemsSource="{Binding Fields}" ItemTemplate="{StaticResource InventoryFieldRow}"/>
+        <TextBlock Classes="metadata" Text="{Binding Source}" TextWrapping="Wrap">
+          <TextBlock.IsVisible>
+            <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+              <Binding Path="HasSource"/>
+              <Binding Path="$parent[views:SystemView].((p:SystemPresentation)DataContext).ShowSources"/>
+            </MultiBinding>
+          </TextBlock.IsVisible>
+        </TextBlock>
+        <ContentControl Content="{Binding DisplayModes}" HorizontalContentAlignment="Stretch" IsVisible="{Binding HasModes}">
+          <ContentControl.DataTemplates>
+            <DataTemplate DataType="p:InventoryModesPresentation" x:DataType="p:InventoryModesPresentation">
+              <Expander Classes="semantic-disclosure inset-row" Header="{Binding Label}" AutomationProperties.Name="{Binding Label}">
+                <TextBlock Text="{Binding Modes}" TextWrapping="Wrap"/>
+              </Expander>
+            </DataTemplate>
+          </ContentControl.DataTemplates>
+        </ContentControl>
       </StackPanel>
-      <c:SystemSubnavigation Name="SystemNavigation"/>
-      <TextBlock Classes="level-one" Text="{Binding Text[SystemInformation]}"/>
-      <Border Name="SystemInventoryStatusRegion" Classes="action-surface" IsVisible="{Binding HasInventoryStatus}">
-        <TextBlock Name="SystemInventoryStatus" IsVisible="{Binding HasInventoryStatus}" Text="{Binding InventoryStatus}" AutomationProperties.LiveSetting="Polite"/>
+    </DataTemplate>
+    <DataTemplate x:Key="ProgramDeviceRow" x:DataType="p:InventoryDevicePresentation">
+      <Border BorderBrush="{DynamicResource AppBorder}" Background="{DynamicResource AppSurfaceMuted}" BorderThickness="1"
+              CornerRadius="{DynamicResource UiSurfaceRadius}" Padding="{DynamicResource UiCompactCardPadding}">
+        <ContentControl HorizontalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource InventoryDeviceRow}"/>
       </Border>
-      <ItemsControl Name="SystemInventory" ItemsSource="{Binding Inventory.Groups}" AutomationProperties.Name="{Binding Text[SystemInformation]}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <c:IndependentColumnsPanel Name="SystemInventoryLayout" Columns="{Binding Inventory.Columns}" ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}"/>
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="p:InventoryGroupPresentation">
-            <Border Classes="action-surface" VerticalAlignment="Top" AutomationProperties.Name="{Binding AccessibleName}">
-              <StackPanel Spacing="{DynamicResource primitive.space.2}">
-                <TextBlock Classes="row-title" Text="{Binding Name}"/>
-                <TextBlock Classes="metadata" IsVisible="{Binding !HasDevices}" Text="{Binding EmptyText}"/>
-                <ItemsControl ItemsSource="{Binding Devices}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="p:InventoryDevicePresentation">
-                      <ItemsControl ItemsSource="{Binding Fields}">
+    </DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer Name="SystemScroll" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Name="SystemContent" Spacing="{DynamicResource primitive.space.3}">
+      <TextBlock Classes="page-title" Text="{Binding Text[System]}"/>
+      <c:SystemSubnavigation Name="SystemNavigation"/>
+      <Border Name="InventoryOverview" BorderBrush="{DynamicResource AppBorder}" Background="{DynamicResource AppSurface}" BorderThickness="1"
+              CornerRadius="{DynamicResource UiCardRadius}" ClipToBounds="True">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="{DynamicResource primitive.space.3}" Margin="{DynamicResource UiSurfacePadding}">
+            <StackPanel Spacing="{DynamicResource primitive.space.1}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.2}">
+                <Path Width="21" Height="21" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.6"
+                      Data="M2,4 L22,4 L22,17 L2,17 Z M12,17 L12,21 M7,21 L17,21"/>
+                <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding OverviewTitle}"/>
+              </Grid>
+              <TextBlock Text="{Binding OverviewHelp}" IsVisible="{Binding ShowOverviewHelp}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <ItemsControl Name="InventoryOverviewFacts" ItemsSource="{Binding OverviewFacts}" IsVisible="{Binding HasOverviewFacts}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:SystemOverviewFact">
+                  <Border Background="{DynamicResource AppSurfaceMuted}" CornerRadius="{DynamicResource UiSurfaceRadius}"
+                          Padding="10,6" Margin="0,0,8,6" MaxWidth="280">
+                    <StackPanel Spacing="{DynamicResource primitive.space.1}">
+                      <TextBlock Classes="metadata" Text="{Binding Label}"/>
+                      <TextBlock Text="{Binding Value}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <WrapPanel>
+              <Button Name="ReadSystem" Classes="secondary-action operation" Click="RefreshInventory" AutomationProperties.Name="{Binding RefreshLabel}"
+                      IsEnabled="{Binding !IsBusy}" Margin="{DynamicResource UiCommandMargin}">
+                <TextBlock Text="{Binding RefreshLabel}" TextWrapping="Wrap"/>
+              </Button>
+              <CheckBox Name="ShowInventorySources" IsChecked="{Binding ShowSources, Mode=TwoWay}" VerticalAlignment="Center"
+                        Margin="{DynamicResource UiCommandMargin}" IsVisible="{Binding HasInventory}"
+                        Content="{Binding Labels[InventoryShowSources]}" AutomationProperties.Name="{Binding Labels[InventoryShowSources]}"/>
+            </WrapPanel>
+          </StackPanel>
+          <Border Grid.Column="1" Width="275" Background="{DynamicResource AppSelection}" BorderBrush="{DynamicResource AppBorder}" BorderThickness="1,0,0,0"
+                  IsVisible="{Binding ShowOverviewIllustration}" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+            <Viewbox Margin="18,12" StretchDirection="DownOnly">
+              <Canvas Width="240" Height="142">
+                <Ellipse Canvas.Left="55" Canvas.Top="0" Width="142" Height="142" Stroke="{DynamicResource AppAccent}" Opacity="0.22"/>
+                <Ellipse Canvas.Left="75" Canvas.Top="20" Width="102" Height="102" Fill="{DynamicResource AppAccent}" Opacity="0.07"/>
+                <Path Data="M0,93 L41,93 L59,75 L84,75 M158,75 L184,75 L200,56 L239,56 M5,116 L58,116 L75,100 L96,100 M146,100 L183,100 L202,116 L235,116"
+                      Stroke="{DynamicResource AppAccent}" StrokeThickness="1.4" Opacity="0.34"/>
+                <Border Canvas.Left="69" Canvas.Top="32" Width="111" Height="72" CornerRadius="10"
+                        Background="{DynamicResource AppSurface}" BorderBrush="{DynamicResource AppAccent}" BorderThickness="1.5"/>
+                <Path Data="M84,48 L165,48 L165,89 L84,89 Z M124,104 L124,116 M104,116 L144,116 M97,72 L110,72 L118,63 L129,77 L138,66 L153,66"
+                      Stroke="{DynamicResource AppAccent}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round"/>
+                <Ellipse Canvas.Left="115" Canvas.Top="60" Width="6" Height="6" Fill="{DynamicResource AppSurface}" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.8"/>
+                <Ellipse Canvas.Left="38" Canvas.Top="90" Width="6" Height="6" Fill="{DynamicResource AppAccent}"/>
+                <Ellipse Canvas.Left="197" Canvas.Top="53" Width="6" Height="6" Fill="{DynamicResource AppAccent}"/>
+              </Canvas>
+            </Viewbox>
+          </Border>
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="{DynamicResource primitive.space.3}" IsVisible="{Binding !ShowPrograms}">
+        <WrapPanel IsVisible="{Binding HasInventory}">
+          <TextBox Name="InventorySearch" Width="206" Margin="{DynamicResource UiCommandMargin}"
+                   Text="{Binding InventorySearch, Mode=TwoWay}" PlaceholderText="{Binding Text[Search]}"
+                   AutomationProperties.Name="{Binding Labels[InventorySearchHint]}"/>
+          <ComboBox IsVisible="{Binding !ShowOverviewIllustration}" Name="InventoryCategory" Width="210" Margin="{DynamicResource UiCommandMargin}"
+                    ItemsSource="{Binding SystemCategories}" SelectedIndex="{Binding CategoryIndex, Mode=TwoWay}"
+                    PlaceholderText="{Binding Labels[InventoryAllCategories]}" AutomationProperties.Name="{Binding Text[Category]}"/>
+        </WrapPanel>
+        <Border Name="SystemInventoryStatusRegion" Classes="action-surface" Padding="{DynamicResource UiCompactCardPadding}"
+                IsVisible="{Binding HasInventoryStatus}">
+          <TextBlock Name="SystemInventoryStatus" IsVisible="{Binding HasInventoryStatus}" Text="{Binding InventoryStatus}"
+                     TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+        <Grid ColumnDefinitions="Auto,*">
+          <ListBox Classes="semantic-list" CornerRadius="{DynamicResource UiSurfaceRadius}" ItemsSource="{Binding SystemCategories}" SelectedIndex="{Binding CategoryIndex, Mode=TwoWay}"
+                   Width="230" VerticalAlignment="Top" Margin="0,0,14,0" IsVisible="{Binding ShowOverviewIllustration}"
+                   AutomationProperties.Name="{Binding Text[Category]}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:InventoryCategoryOption">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Count}" Foreground="{DynamicResource AppAccent}" FontWeight="SemiBold"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel Grid.Column="1">
+            <TextBlock Classes="metadata" Text="{Binding Labels[InventoryNoMatch]}" IsVisible="{Binding HasNoInventoryMatches}"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <ItemsControl Name="SystemInventory" ItemsSource="{Binding Inventory.Groups}" AutomationProperties.Name="{Binding Text[SystemInformation]}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <c:IndependentColumnsPanel Name="SystemInventoryLayout" Columns="{Binding ResultColumns}"
+                                             ColumnSpacing="{DynamicResource primitive.space.3}" RowSpacing="{DynamicResource primitive.space.3}"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:InventoryGroupPresentation">
+                  <Border Classes="action-surface" VerticalAlignment="Top" AutomationProperties.Name="{Binding AccessibleName}">
+                    <StackPanel Spacing="{DynamicResource primitive.space.2}">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.2}">
+                        <Path Data="{Binding Icon}" Width="20" Height="20" Stretch="Uniform" Stroke="{DynamicResource AppAccent}" StrokeThickness="1.5"/>
+                        <TextBlock Grid.Column="1" Classes="level-one" Text="{Binding Name}" TextWrapping="Wrap"/>
+                      </Grid>
+                      <TextBlock Classes="metadata" Text="{Binding Coverage}" TextWrapping="Wrap" IsVisible="{Binding HasCoverage}"/>
+                      <TextBlock Classes="metadata" IsVisible="{Binding HasEmptyMessage}" Text="{Binding EmptyText}" TextWrapping="Wrap"/>
+                      <ItemsControl ItemsSource="{Binding Devices}">
                         <ItemsControl.ItemTemplate>
-                          <DataTemplate x:DataType="p:InventoryFieldPresentation">
-                            <TextBlock Text="{Binding Display}"/>
+                          <DataTemplate x:DataType="p:InventoryDevicePresentation">
+                            <Expander Classes="semantic-disclosure" Margin="0,4" HorizontalAlignment="Stretch"
+                                      IsExpanded="{Binding IsExpanded, Mode=TwoWay}" AutomationProperties.Name="{Binding Heading}">
+                              <Expander.Header>
+                                <StackPanel Spacing="4">
+                                  <TextBlock Classes="row-title" Text="{Binding Heading}" TextWrapping="Wrap"/>
+                                  <TextBlock Classes="metadata" Text="{Binding Summary}" TextWrapping="Wrap">
+                                    <TextBlock.IsVisible>
+                                      <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+                                        <Binding Path="HasSummary"/>
+                                        <Binding Path="!$parent[Expander].IsExpanded"/>
+                                      </MultiBinding>
+                                    </TextBlock.IsVisible>
+                                  </TextBlock>
+                                </StackPanel>
+                              </Expander.Header>
+                              <ContentControl HorizontalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource InventoryDeviceRow}"/>
+                            </Expander>
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <Expander Classes="semantic-disclosure" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" IsVisible="{Binding HasAdditionalDevices}" Header="{Binding MoreLabel}" AutomationProperties.Name="{Binding MoreLabel}">
-                  <ItemsControl ItemsSource="{Binding AdditionalDevices}">
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="p:InventoryDevicePresentation">
-                        <ItemsControl ItemsSource="{Binding Fields}">
-                          <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="p:InventoryFieldPresentation">
-                              <TextBlock Text="{Binding Display}"/>
-                            </DataTemplate>
-                          </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
-                </Expander>
-              </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-      <Button Name="ReadSystem" Classes="secondary-action operation" Click="RefreshInventory" AutomationProperties.Name="{Binding RefreshLabel}" HorizontalAlignment="Left">
-        <TextBlock Text="{Binding RefreshLabel}"/>
-      </Button>
+                      <TextBlock Classes="metadata" Text="{Binding Note}" TextWrapping="Wrap" IsVisible="{Binding HasNote}"/>
+                      <TextBlock Classes="metadata" Text="{Binding Source}" TextWrapping="Wrap">
+                        <TextBlock.IsVisible>
+                          <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+                            <Binding Path="HasSource"/>
+                            <Binding Path="$parent[views:SystemView].((p:SystemPresentation)DataContext).ShowSources"/>
+                          </MultiBinding>
+                        </TextBlock.IsVisible>
+                      </TextBlock>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+
+      <StackPanel Name="ProgramsContent" Spacing="{DynamicResource primitive.space.3}" IsVisible="{Binding ShowPrograms}">
+        <WrapPanel>
+          <ComboBox Name="ProgramCategory" Width="210" Margin="{DynamicResource UiCommandMargin}"
+                    ItemsSource="{Binding ProgramFilters}" SelectedIndex="{Binding ProgramCategoryIndex, Mode=TwoWay}"
+                    AutomationProperties.Name="{Binding Text[Category]}"/>
+          <TextBox Name="ProgramSearch" Width="206" Margin="{DynamicResource UiCommandMargin}"
+                   Text="{Binding ProgramSearch, Mode=TwoWay}" PlaceholderText="{Binding Text[Search]}"
+                   AutomationProperties.Name="{Binding Labels[InventoryProgramSearchHint]}" IsVisible="{Binding HasProgramsSource}"/>
+        </WrapPanel>
+        <Border Classes="action-surface">
+          <StackPanel Spacing="{DynamicResource primitive.space.3}">
+            <StackPanel Spacing="{DynamicResource primitive.space.1}">
+              <TextBlock Classes="level-one" Text="{Binding ActiveProgramCategory}"/>
+              <TextBlock Classes="metadata" Text="{Binding ProgramNote}" TextWrapping="Wrap" IsVisible="{Binding HasProgramNote}"/>
+              <TextBlock Classes="metadata" Text="{Binding ProgramSource}" TextWrapping="Wrap">
+                <TextBlock.IsVisible>
+                  <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+                    <Binding Path="HasProgramsSource"/>
+                    <Binding Path="ShowSources"/>
+                  </MultiBinding>
+                </TextBlock.IsVisible>
+              </TextBlock>
+            </StackPanel>
+            <TextBlock Text="{Binding ProgramStatus}" TextWrapping="Wrap" IsVisible="{Binding HasProgramStatus}" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock Classes="metadata" Text="{Binding ProgramResults}" TextWrapping="Wrap" IsVisible="{Binding HasProgramResults}" AutomationProperties.LiveSetting="Polite"/>
+            <ItemsControl Name="ProgramResults" ItemsSource="{Binding ProgramRows}" AutomationProperties.Name="{Binding Labels[InventoryPrograms]}"
+                          IsVisible="{Binding HasProgramRows}" ItemTemplate="{StaticResource ProgramDeviceRow}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <c:IndependentColumnsPanel Columns="{Binding ProgramColumns}" ColumnSpacing="{DynamicResource primitive.space.2}" RowSpacing="{DynamicResource primitive.space.2}"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <WrapPanel IsVisible="{Binding HasProgramPages}">
+              <Button Classes="secondary-action" Name="PreviousProgramPage" Margin="{DynamicResource UiCommandMargin}"
+                      Click="ShowPreviousProgramPage" IsEnabled="{Binding CanGoBack}" Content="{Binding Labels[InventoryPreviousPage]}"/>
+              <Button Classes="secondary-action" Name="NextProgramPage" Margin="{DynamicResource UiCommandMargin}"
+                      Click="ShowNextProgramPage" IsEnabled="{Binding CanGoForward}" Content="{Binding Labels[InventoryNextPage]}"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

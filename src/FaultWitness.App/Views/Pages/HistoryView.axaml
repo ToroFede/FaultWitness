@@ -3,6 +3,10 @@
     <StackPanel Name="HistoryHeading" Grid.ColumnSpan="2" Spacing="{DynamicResource primitive.space.1}">
       <TextBlock Classes="page-title" Text="{Binding Text[History]}"/>
       <TextBlock Text="{Binding Text[HistoryHelp]}"/>
+      <Button Name="ResumeFollowUp" Classes="secondary-action" IsVisible="False" HorizontalAlignment="Left"
+              AutomationProperties.Name="{Binding Text[TrackResume]}">
+        <TextBlock Name="ResumeLabel" TextWrapping="Wrap" Foreground="{DynamicResource AppAccent}"/>
+      </Button>
       <Border Name="HistoryFeedbackSurface" Classes="action-surface" IsVisible="False" Margin="{DynamicResource UiStatusMargin}">
         <StackPanel Name="HistoryFeedbackRegion" Spacing="{DynamicResource primitive.space.2}">
           <TextBlock Name="HistoryFeedback"/>
@@ -49,6 +53,7 @@
                 <StackPanel Margin="{DynamicResource UiGroupMargin}" Spacing="{DynamicResource primitive.space.1}">
                   <TextBlock Classes="row-title" Text="{Binding Category}"/>
                   <TextBlock Classes="metadata" Text="{Binding TimestampSeverity}"/>
+                  <TextBlock IsVisible="{Binding HasAssessment}" Text="{Binding Assessment}"/>
                   <TextBlock Text="{Binding ChangeSummary}"/>
                 </StackPanel>
               </DataTemplate>

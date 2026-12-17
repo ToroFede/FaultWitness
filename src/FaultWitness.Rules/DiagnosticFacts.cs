@@ -7,6 +7,7 @@ namespace FaultWitness.Rules;
 public static class DiagnosticFacts
 {
     private static readonly string[] StorageProviders = ["storahci", "stornvme", "iaStorA", "iaStorAC", "Microsoft-Windows-StorPort"];
+    private static readonly TimeSpan ExplicitLocalWindow = TimeSpan.FromSeconds(30);
     public static bool IsEvent(NormalizedEvent item, string channel, string provider, params int[] ids) =>
         Equal(item.Platform, "Windows") && Equal(item.Channel, channel) && Equal(item.Provider, provider) &&
         item.EventVersion is null or >= 0 && ids.Contains(item.EventId);
@@ -119,8 +120,8 @@ public static class DiagnosticFacts
         var kind = Kind(item);
         var detail = kind switch
         {
-            "application" or "audio" or "hang" => string.Join("|", FileName(item.Process), item.Field("AppVersion"),
-                FileName(item.Module), item.Field("ModuleVersion"), item.Field("ExceptionCode"), First(item, "WERBucket", "Bucket")),
+            "application" or "audio" or "hang" => string.Join("|", FileName(item.Process), item.Field("AppVersion").Trim(),
+                FileName(item.Module), item.Field("ModuleVersion").Trim(), SignatureExceptionCode(item), First(item, "WERBucket", "Bucket")),
             "graphics" => $"{LiveKernelCode(item)}|{Vendor(item)}",
             "whea" => string.Join("|", IsCorrected(item) ? "Corrected" : IsUncorrected(item) ? "Uncorrected" : "Unknown",
                 item.Field("ErrorSource"), item.Field("ErrorType"), item.Field("Component"),
@@ -144,6 +145,14 @@ public static class DiagnosticFacts
         return $"{kind}|{detail}".ToUpperInvariant();
     }
 
+    private static string SignatureExceptionCode(NormalizedEvent item)
+    {
+        var code = item.Field("ExceptionCode").Trim();
+        // Application Error and WER can encode the same eight digits with or without a prefix.
+        return code.Length == 10 && code.StartsWith("0x", StringComparison.OrdinalIgnoreCase) &&
+            uint.TryParse(code.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _) ? code[2..] : code;
+    }
+
     public static SignatureMatch CompareSignatures(NormalizedEvent left, NormalizedEvent right)
     {
         if (Kind(left) != Kind(right)) return SignatureMatch.Unrelated;
@@ -157,22 +166,129 @@ public static class DiagnosticFacts
         return SignatureMatch.SameCategory;
     }
 
+    public static bool SameOccurrence(NormalizedEvent left, NormalizedEvent right, IReadOnlyList<NormalizedEvent> nearby)
+    {
+        if (!SameOccurrence(left, right)) return false;
+        if ((left.TimestampUtc - right.TimestampUtc).Duration() > ExplicitLocalWindow)
+        {
+            var report = IsWer(left) ? left : right;
+            var primary = ReferenceEquals(report, left) ? right : left;
+            return !nearby.Any(candidate => candidate.Id != primary.Id && IsApplicationError(candidate) &&
+                SameOccurrence(candidate, report) && !SameOccurrence(candidate, primary));
+        }
+        if (HasExplicitIdentity(left, right) || Kind(left) is not ("application" or "audio" or "hang")) return true;
+        return !HasCompetingMatch(left, right, nearby) && !HasCompetingMatch(right, left, nearby);
+    }
+
+    public static bool IsAmbiguousCrashMirror(NormalizedEvent source, IReadOnlyList<NormalizedEvent> nearby)
+    {
+        if (!(IsWer(source) || source.SourceType == SourceType.Reliability) || !IsCrash(source)) return false;
+        var primary = nearby.Where(candidate => IsApplicationError(candidate) &&
+            SameOccurrence(source, candidate)).ToArray();
+        return primary.Length > 1 && !primary.Any(candidate => HasExplicitIdentity(source, candidate) &&
+            (source.TimestampUtc - candidate.TimestampUtc).Duration() <= ExplicitLocalWindow) &&
+            primary.Any(candidate => primary.Any(other => !SameOccurrence(candidate, other)));
+    }
+
+    private static bool HasCompetingMatch(NormalizedEvent source, NormalizedEvent other, IReadOnlyList<NormalizedEvent> nearby) =>
+        nearby.Any(candidate => candidate.Id != source.Id && candidate.Id != other.Id &&
+            SameOccurrence(source, candidate) && (!SameOccurrence(other, candidate) ||
+                HasExplicitIdentity(source, candidate) && !HasExplicitIdentity(other, candidate)));
+
+    public static bool HasExplicitIdentity(NormalizedEvent left, NormalizedEvent right) =>
+        left.Id == right.Id || (UsableReportId(left) is { Length: > 0 } report && Equal(report, UsableReportId(right))) ||
+        SameOriginalRecord(left, right);
+
+    private static string UsableReportId(NormalizedEvent item)
+    {
+        var report = ReportId(item).Trim();
+        if (report.Length == 0 || report.StartsWith('<') || (Guid.TryParse(report, out var id) && id == Guid.Empty)) return "";
+        return Guid.TryParse(report, out id) ? id.ToString() : report;
+    }
+
+    private static bool SameOriginalRecord(NormalizedEvent left, NormalizedEvent right) =>
+        left.Field("OriginalRecordId").Length > 0 && Equal(left.Field("OriginalRecordId"), right.Field("OriginalRecordId")) &&
+        left.Field("OriginalChannel").Length > 0 && Equal(left.Field("OriginalChannel"), right.Field("OriginalChannel")) &&
+        Equal(left.Provider, right.Provider) && left.EventId == right.EventId &&
+        (left.SourceType == SourceType.Reliability) != (right.SourceType == SourceType.Reliability);
+
+    private static bool Conflicts(string? left, string? right) =>
+        !string.IsNullOrWhiteSpace(left) && !string.IsNullOrWhiteSpace(right) && !Equal(left, right);
+
+    private static bool IsApplicationError(NormalizedEvent item) => IsEvent(item, "Application", "Application Error", 1000);
+
+    internal static bool IsDelayedReportMatch(NormalizedEvent left, NormalizedEvent right, IReadOnlyList<NormalizedEvent> candidates) =>
+        (left.TimestampUtc - right.TimestampUtc).Duration() > ExplicitLocalWindow && SameOccurrence(left, right, candidates);
+
+    internal static Guid? DelayedReportIdentity(NormalizedEvent item)
+    {
+        if (!(IsApplicationError(item) || IsWer(item) && IsCrash(item)) ||
+            !Guid.TryParse(ReportId(item), out var identity) || identity == Guid.Empty)
+            return null;
+        // ReportIdentifier and ReportId describe the same report. The integrator ID is only a fallback.
+        var alternate = item.Field("ReportIdentifier");
+        if (alternate.Length > 0 && (!Guid.TryParse(alternate, out var other) || other != identity)) return null;
+        return identity;
+    }
+
+    private static bool IsDelayedCrashPair(NormalizedEvent left, NormalizedEvent right)
+    {
+        var primary = IsApplicationError(left) ? left : right;
+        var report = ReferenceEquals(primary, left) ? right : left;
+        if (!IsApplicationError(primary) || !IsWer(report) || !IsCrash(report) ||
+            report.TimestampUtc < primary.TimestampUtc || Equal(report.Field("TimestampBasis"), "FileWriteTime") ||
+            DelayedReportIdentity(primary) is not { } identity || identity != DelayedReportIdentity(report))
+            return false;
+
+        var executable = FileName(primary.Process);
+        if (!executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !Equal(executable, FileName(report.Process)))
+            return false;
+        var primaryMachine = primary.MachineScope();
+        var reportMachine = report.MachineScope();
+        if (Conflicts(NormalizedExceptionCode(primary), NormalizedExceptionCode(report))) return false;
+        return primaryMachine.Length > 0 && Equal(primaryMachine, reportMachine) ||
+            FileName(primary.Module) is { Length: > 0 } module && Equal(module, FileName(report.Module)) &&
+            NormalizedExceptionCode(primary) is { } code && Equal(code, NormalizedExceptionCode(report)) &&
+            (KnownEqual(primary.Field("AppVersion"), report.Field("AppVersion")) ||
+             KnownEqual(primary.Field("ModuleVersion"), report.Field("ModuleVersion")));
+    }
+
+    private static bool KnownEqual(string left, string right) => left.Length > 0 && Equal(left, right);
+
+    private static string? NormalizedExceptionCode(NormalizedEvent item)
+    {
+        var code = item.Field("ExceptionCode").Trim();
+        return uint.TryParse(code.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? code.AsSpan(2) : code.AsSpan(),
+            NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var value) && value != 0
+            ? value.ToString("X8", CultureInfo.InvariantCulture) : null;
+    }
+
     public static bool SameOccurrence(NormalizedEvent left, NormalizedEvent right)
     {
         if (left.Id == right.Id) return true;
-        if ((left.TimestampUtc - right.TimestampUtc).Duration() > TimeSpan.FromSeconds(30)) return false;
-        if (left.Field("OriginalRecordId").Length > 0 && Equal(left.Field("OriginalRecordId"), right.Field("OriginalRecordId")) &&
-            left.Field("OriginalChannel").Length > 0 && Equal(left.Field("OriginalChannel"), right.Field("OriginalChannel")) &&
-            Equal(left.Provider, right.Provider) && left.EventId == right.EventId &&
-            (left.SourceType == SourceType.Reliability || right.SourceType == SourceType.Reliability)) return true;
-        if (Kind(left) != Kind(right)) return false;
-        var leftReport = ReportId(left);
-        var rightReport = ReportId(right);
+        var distance = (left.TimestampUtc - right.TimestampUtc).Duration();
+        var delayed = distance > ExplicitLocalWindow;
+        if (!Equal(left.Platform, right.Platform) || Conflicts(left.MachineScope(), right.MachineScope()) ||
+            delayed && !IsDelayedCrashPair(left, right)) return false;
+        var kind = Kind(left);
+        var originalRecord = SameOriginalRecord(left, right);
+        if (!originalRecord && kind != Kind(right)) return false;
+        if (left.ProcessId is not null && right.ProcessId is not null && left.ProcessId != right.ProcessId) return false;
+        if (Conflicts(left.Field("ProcessCreationTime"), right.Field("ProcessCreationTime")) ||
+            Conflicts(left.Field("AppVersion"), right.Field("AppVersion")) ||
+            Conflicts(left.Field("ModuleVersion"), right.Field("ModuleVersion")) ||
+            Conflicts(FileName(left.Process), FileName(right.Process)) ||
+            Conflicts(FileName(left.Module), FileName(right.Module)) ||
+            Conflicts(left.Field("AppPath"), right.Field("AppPath"))) return false;
+        if (delayed) return true;
+        var leftReport = UsableReportId(left);
+        var rightReport = UsableReportId(right);
         if (leftReport.Length > 0 && rightReport.Length > 0) return Equal(leftReport, rightReport);
+        if (originalRecord) return true;
         // Two observations from the same source can be two real crashes, even one second apart.
         if (Representation(left) == Representation(right)) return false;
-        if (left.ProcessId is not null && right.ProcessId is not null && left.ProcessId != right.ProcessId) return false;
-        return (left.TimestampUtc - right.TimestampUtc).Duration() <= TimeSpan.FromSeconds(2) &&
+        if (Equal(left.Field("TimestampBasis"), "FileWriteTime") || Equal(right.Field("TimestampBasis"), "FileWriteTime")) return false;
+        return distance <= TimeSpan.FromSeconds(2) &&
             Signature(left) == Signature(right) && !string.IsNullOrWhiteSpace(left.Process) &&
             !string.IsNullOrWhiteSpace(left.Module) && left.Field("ExceptionCode").Length > 0;
     }
@@ -180,11 +296,20 @@ public static class DiagnosticFacts
     private static string Representation(NormalizedEvent item) =>
         item.SourceType == SourceType.Reliability ? "Reliability" : IsWer(item) ? "WER" : $"{item.Provider}/{item.Channel}";
 
-    public static int OccurrenceCount(IEnumerable<NormalizedEvent> records)
+    public static int OccurrenceCount(IEnumerable<NormalizedEvent> records) => OccurrenceRepresentatives(records).Count();
+
+    internal static bool HasMultipleOccurrences(IEnumerable<NormalizedEvent> records) =>
+        OccurrenceRepresentatives(records).Skip(1).Any();
+
+    private static IEnumerable<NormalizedEvent> OccurrenceRepresentatives(IEnumerable<NormalizedEvent> records)
     {
         var representatives = new List<NormalizedEvent>();
-        foreach (var item in records)
-            if (!representatives.Any(other => SameOccurrence(item, other))) representatives.Add(item);
-        return representatives.Count;
+        var candidates = records.ToArray();
+        foreach (var item in candidates)
+        {
+            if (representatives.Any(other => SameOccurrence(item, other, candidates))) continue;
+            representatives.Add(item);
+            yield return item;
+        }
     }
 }

@@ -134,7 +134,7 @@ public sealed class ImportSecurityTests
         var item = Sample();
         var batch = new EventBatch([item], []);
         var before = new IncidentAnalyzer(RuleCatalog.CreateDefault()).Analyze(batch, item.TimestampUtc, item.TimestampUtc);
-        await ReportExporter.CreateSupportBundleAsync(file.Path, before, new ExportPrivacyOptions(), CancellationToken.None);
+        await ReportExporter.CreateSupportBundleAsync(file.Path, before, new ExportPrivacyOptions(Detailed: true), CancellationToken.None);
         var imported = await WindowsImportService.ImportAsync([file.Path], CancellationToken.None);
         Assert.Empty(imported.Errors);
         var restored = Assert.Single(imported.Batch.Events);

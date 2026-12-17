@@ -24,6 +24,7 @@ jobs:
         run: |
           [xml]$props = Get-Content Directory.Build.props
           $version = [string]$props.Project.PropertyGroup.Version
+          if ($version -notlike '0.9.0-beta.*') { throw 'This workflow only composes the legacy 0.9 beta. See scripts/Build-DesktopPackages.ps1 for the local preview.' }
           if ('${{ github.ref_type }}' -eq 'tag' -and '${{ github.ref_name }}' -ne "v$version") { throw 'Release tag does not match source version.' }
           "FAULTWITNESS_VERSION=$version" >> $env:GITHUB_ENV
       - name: Restore

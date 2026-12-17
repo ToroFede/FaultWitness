@@ -201,7 +201,7 @@
         "view occurrences"
       ],
       "informationPriority": [
-        "identity / observed fact / metadata",
+        "identity / observed fact / application, module and exception details",
         "best next step",
         "interpretations",
         "distinct causal limitations",
@@ -217,6 +217,7 @@
       ],
       "regions": [
         "identity",
+        "diagnosticFacts",
         "nextStep",
         "assessment",
         "notEstablished",
@@ -260,6 +261,7 @@
       ],
       "defaultDisclosureState": {
         "identity": "visible",
+        "diagnosticFacts": "application, module and exception visible when recorded; versions, offsets, identifiers and source provenance expandable",
         "nextStep": "visible; generic rationale collapsed",
         "assessment": "visible",
         "notEstablished": "visible",

@@ -7,9 +7,9 @@ namespace FaultWitness.App.Views.Pages;
 
 public sealed partial class ExportSupportView : UserControl
 {
-    private static readonly string[] SelectorNames = ["ExportFormat", "ExportScope"];
+    private static readonly string[] SelectorNames = ["ExportFormat", "ExportDetail", "ExportScope"];
     private bool synchronizing;
-    public event Action<int, int>? OptionsChanged;
+    public event Action<int, int, int>? OptionsChanged;
     public event Action? CopyRequested;
     public event Action? SaveRequested;
 
@@ -22,6 +22,7 @@ public sealed partial class ExportSupportView : UserControl
         synchronizing = true;
         DataContext = presentation;
         SetOptions("ExportFormat", presentation.Formats, presentation.FormatIndex);
+        SetOptions("ExportDetail", presentation.DetailLevels, presentation.Detailed ? 1 : 0);
         SetOptions("ExportScope", presentation.Scopes, presentation.ScopeIndex);
         synchronizing = false;
         focused?.Focus();
@@ -40,8 +41,9 @@ public sealed partial class ExportSupportView : UserControl
     private void RaiseOptionsChanged()
     {
         if (!synchronizing && this.FindControl<ComboBox>("ExportFormat") is { SelectedIndex: >= 0 } format &&
+            this.FindControl<ComboBox>("ExportDetail") is { SelectedIndex: >= 0 } detail &&
             this.FindControl<ComboBox>("ExportScope") is { SelectedIndex: >= 0 } scope)
-            OptionsChanged?.Invoke(format.SelectedIndex, scope.SelectedIndex);
+            OptionsChanged?.Invoke(format.SelectedIndex, scope.SelectedIndex, detail.SelectedIndex);
     }
 
     private void Copy(object? sender, RoutedEventArgs args) => CopyRequested?.Invoke();

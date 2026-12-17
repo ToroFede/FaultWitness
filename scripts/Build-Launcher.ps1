@@ -16,7 +16,8 @@ if (-not (Test-Path -LiteralPath $vswhere)) { throw 'Install Visual Studio C++ B
 $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if (-not $installation) { throw 'Visual Studio C++ x64 tools are required.' }
 $dev = Join-Path $installation 'Common7/Tools/VsDevCmd.bat'
-$resource = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'launcher/launcher.rc.in') -Raw).Replace('@VERSION@', $version).Replace('@REVISION@', $SourceRevision)
+$icon = (Join-Path $repo 'src/FaultWitness.App/Assets/FaultWitness.ico').Replace('\','/')
+$resource = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'launcher/launcher.rc.in') -Raw).Replace('@VERSION@', $version).Replace('@REVISION@', $SourceRevision).Replace('@ICON@', $icon)
 Set-Content -LiteralPath (Join-Path $output 'launcher.rc') -Value $resource -Encoding utf8
 $source = Join-Path $PSScriptRoot 'launcher/launcher.c'
 $manifest = Join-Path $PSScriptRoot 'launcher/launcher.manifest'

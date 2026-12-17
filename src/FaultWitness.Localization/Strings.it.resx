@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
   <data name="About" xml:space="preserve"><value>Informazioni</value></data>
-  <data name="action.ApplicationCrash.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.ApplicationHang.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Audio.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.BugCheck.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Graphics.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Hardware.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.PlugAndPlay.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Power.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Resources.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Service.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
-  <data name="action.Storage.investigate" xml:space="preserve"><value>Confronta la sequenza temporale e la firma ricorrente, poi raccogli le evidenze mancanti prima di modificare hardware o configurazione.</value></data>
+  <data name="action.ApplicationCrash.investigate" xml:space="preserve"><value>Confronta versione dell’app, modulo e codice eccezione con un arresto precedente. Se coincidono, indaga sul problema ricorrente. Un codice diverso richiede un controllo separato.</value></data>
+  <data name="action.ApplicationHang.investigate" xml:space="preserve"><value>Verifica se l’app si blocca ripetendo la stessa azione. Se succede, hai isolato un passaggio da riprodurre.</value></data>
+  <data name="action.Audio.investigate" xml:space="preserve"><value>Confronta il processo audio e il modulo indicati negli arresti precedenti. Un modulo ricorrente merita una verifica, ma il nome da solo non prova la causa.</value></data>
+  <data name="action.BugCheck.investigate" xml:space="preserve"><value>Confronta il codice di arresto con l’ultimo blocco del sistema. Codici uguali aiutano a scegliere quali report del kernel esaminare insieme.</value></data>
+  <data name="action.Graphics.investigate" xml:space="preserve"><value>Confronta la versione del driver grafico negli errori video precedenti. Puoi capire se ricorre sempre la stessa versione.</value></data>
+  <data name="action.Hardware.investigate" xml:space="preserve"><value>Confronta il tipo di errore e il nome del componente nei rapporti hardware precedenti. Se si ripetono, sai da quale componente iniziare i controlli.</value></data>
+  <data name="action.PlugAndPlay.investigate" xml:space="preserve"><value>Cerca un avvio riuscito dello stesso dispositivo dopo l’avviso. Se lo trovi, il dispositivo è riuscito ad avviarsi nonostante il problema iniziale.</value></data>
+  <data name="action.Power.investigate" xml:space="preserve"><value>Cerca un codice di arresto subito prima del riavvio. Se presente, può indicare un arresto del sistema. Il solo riavvio non dimostra un’interruzione di corrente.</value></data>
+  <data name="action.Resources.investigate" xml:space="preserve"><value>Cerca un avviso di memoria insufficiente poco prima che l’app smettesse di rispondere. L’orario ti dice se la memoria stava già per esaurirsi.</value></data>
+  <data name="action.Service.investigate" xml:space="preserve"><value>Controlla gli eventi subito dopo l’arresto del servizio. Un avvio riuscito indica che il servizio è ripartito, un nuovo arresto suggerisce che il problema si è ripresentato.</value></data>
+  <data name="action.Storage.investigate" xml:space="preserve"><value>Controlla i tentativi ripetuti di lettura o scrittura e confronta i nomi delle unità. Puoi capire se i ritardi si ripetono sulla stessa unità.</value></data>
   <data name="AdditionalReadiness" xml:space="preserve"><value>Funzionalità aggiuntive</value></data>
   <data name="AdditionalReadinessUnavailable" xml:space="preserve"><value>Questi controlli non sono implementati in questa versione. Nessuna configurazione è stata modificata.</value></data>
   <data name="AdvancedSources" xml:space="preserve"><value>Avanzate: fonti diagnostiche</value></data>
@@ -20,7 +20,7 @@
   <data name="AllEvidence" xml:space="preserve"><value>Tutte le evidenze</value></data>
   <data name="Analysis" xml:space="preserve"><value>Analisi</value></data>
   <data name="AnalysisCancelled" xml:space="preserve"><value>Operazione annullata. I risultati disponibili sono stati mantenuti.</value></data>
-  <data name="AnalysisComplete" xml:space="preserve"><value>Analisi completata. {0} elementi richiedono attenzione; {1} sono da sapere.</value></data>
+  <data name="AnalysisComplete" xml:space="preserve"><value>Analisi completata. Da verificare {0} · Da notare {1}</value></data>
   <data name="AnalysisError" xml:space="preserve"><value>Impossibile completare l’analisi. Controlla la disponibilità delle fonti e riprova.</value></data>
   <data name="AnalysisHelp" xml:space="preserve"><value>Esamina gli incidenti recenti di stabilità, indaga su un incidente intorno a un orario noto oppure importa record diagnostici salvati.</value></data>
   <data name="AnalysisInProgress" xml:space="preserve"><value>Analisi in corso</value></data>
@@ -33,11 +33,11 @@
   <data name="Around" xml:space="preserve"><value>Analizza intorno a un arresto</value></data>
   <data name="AroundHelp" xml:space="preserve"><value>Quando è successo? Inserisci data e ora locale approssimative.</value></data>
   <data name="Assessment" xml:space="preserve"><value>Valutazione</value></data>
-  <data name="Back" xml:space="preserve"><value>Torna agli incidenti</value></data>
+  <data name="Back" xml:space="preserve"><value>Indietro</value></data>
   <data name="BackgroundDescription" xml:space="preserve"><value>Contesto conservato per l’esame tecnico.</value></data>
   <data name="BestNextStep" xml:space="preserve"><value>Prossimo passo consigliato</value></data>
   <data name="Browse" xml:space="preserve"><value>Scegli file</value></data>
-  <data name="BundleContents" xml:space="preserve"><value>Lo ZIP contiene un riepilogo e record oscurati. L’anteprima mostra il riepilogo; l’anteprima JSON mostra i record strutturati.</value></data>
+  <data name="BundleContents" xml:space="preserve"><value>Lo ZIP contiene due file. Leggi il riepilogo qui sotto ed espandi events.json per verificare i record oscurati.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
   <data name="Cancelling" xml:space="preserve"><value>Annullamento in sicurezza…</value></data>
   <data name="CannotConclude" xml:space="preserve"><value>Cosa non possiamo concludere</value></data>
@@ -59,7 +59,7 @@
   <data name="CheckingSources" xml:space="preserve"><value>Verifica dell’accesso alle fonti…</value></data>
   <data name="CheckReadiness" xml:space="preserve"><value>Verifica le fonti diagnostiche</value></data>
   <data name="ClearData" xml:space="preserve"><value>Cancella la cronologia FaultWitness</value></data>
-  <data name="ClearDataWarning" xml:space="preserve"><value>Eliminare la cronologia delle analisi FaultWitness e svuotare i risultati correnti? Registri Windows e file importati resteranno intatti. Lingua e tema saranno mantenuti.</value></data>
+  <data name="ClearDataWarning" xml:space="preserve"><value>Eliminare cronologia, risultati attuali e indagine, comprese le prove? Impostazioni, registri di ripristino, registri di sistema e file importati vengono conservati.</value></data>
   <data name="ClearingData" xml:space="preserve"><value>Cancellazione della cronologia locale…</value></data>
   <data name="ClipboardUnavailable" xml:space="preserve"><value>Appunti non disponibili. Salva il riepilogo.</value></data>
   <data name="ConfirmClear" xml:space="preserve"><value>Cancella cronologia</value></data>
@@ -67,7 +67,7 @@
   <data name="CopyForSupport" xml:space="preserve"><value>Copia per l’assistenza</value></data>
   <data name="CoverageAccessDenied" xml:space="preserve"><value>Accesso negato</value></data>
   <data name="CoverageComplete" xml:space="preserve"><value>Completa</value></data>
-  <data name="CoverageHelpAccessDenied" xml:space="preserve"><value>Windows ha negato l’accesso a questa fonte. Il contenuto resta sconosciuto; non si afferma l’assenza di eventi.</value></data>
+  <data name="CoverageHelpAccessDenied" xml:space="preserve"><value>Accesso alla fonte negato. I registri che non è stato possibile leggere potrebbero contenere altri eventi.</value></data>
   <data name="CoverageHelpComplete" xml:space="preserve"><value>Questa fonte indica copertura completa dell’intervallo esaminato dichiarato.</value></data>
   <data name="CoverageHelpNotSupported" xml:space="preserve"><value>Questa fonte non è supportata nell’ambiente attuale. Non se ne possono trarre conclusioni di assenza.</value></data>
   <data name="CoverageHelpPartial" xml:space="preserve"><value>Alcuni dati erano disponibili, ma FaultWitness non può confermare che rappresentino l’intero intervallo richiesto.</value></data>
@@ -117,7 +117,7 @@
   <data name="ImportCoverageHelp" xml:space="preserve"><value>I file importati rappresentano una copertura parziale, non la cronologia completa di un sistema.</value></data>
   <data name="ImportedAnalysis" xml:space="preserve"><value>Analisi importata</value></data>
   <data name="ImportedData" xml:space="preserve"><value>Dati diagnostici importati</value></data>
-  <data name="ImportHelp" xml:space="preserve"><value>Importa registri eventi di Windows o report di errore salvati per analizzare un problema. L’analisi resta su questo computer; i file importati possono contenere solo una parte delle prove.</value></data>
+  <data name="ImportHelp" xml:space="preserve"><value>Apri un report salvato per ricostruire gli incidenti a partire dai record. L’analisi usa soltanto i file scelti.</value></data>
   <data name="ImportReady" xml:space="preserve"><value>Pronto per l’importazione</value></data>
   <data name="ImportRejected" xml:space="preserve"><value>Rifiutato — impossibile leggere il file in sicurezza. Controlla formato, accesso e contenuto dell’archivio.</value></data>
   <data name="ImportUnsupported" xml:space="preserve"><value>Tipo di file non supportato.</value></data>
@@ -131,14 +131,14 @@
   <data name="InventoryOperatingSystem" xml:space="preserve"><value>Sistema operativo</value></data>
   <data name="InventoryProcessArchitecture" xml:space="preserve"><value>Architettura dell’applicazione</value></data>
   <data name="InventoryProcessorCount" xml:space="preserve"><value>Numero di processori logici</value></data>
-  <data name="ItemsShown" xml:space="preserve"><value>{0} di {1} elementi</value></data>
+  <data name="ItemsShown" xml:space="preserve"><value>Elementi visibili · {0} di {1}</value></data>
   <data name="Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="LastAnalysis" xml:space="preserve"><value>Ultima analisi</value></data>
   <data name="License" xml:space="preserve"><value>Licenza</value></data>
   <data name="Limited" xml:space="preserve"><value>Limitato</value></data>
   <data name="LocalDestinationRequired" xml:space="preserve"><value>Scegli una destinazione locale per il pacchetto di supporto.</value></data>
   <data name="LocalFirst" xml:space="preserve"><value>Diagnostica locale</value></data>
-  <data name="LocalSystem" xml:space="preserve"><value>Questo sistema Windows</value></data>
+  <data name="LocalSystem" xml:space="preserve"><value>Questo computer</value></data>
   <data name="LocalTime" xml:space="preserve"><value>Ora locale</value></data>
   <data name="MoreEvidence" xml:space="preserve"><value>Tutte le evidenze</value></data>
   <data name="NoActionAvailable" xml:space="preserve"><value>Raccogli le evidenze mancanti prima di cambiare hardware o impostazioni.</value></data>
@@ -163,7 +163,7 @@
   <data name="Preview" xml:space="preserve"><value>Anteprima</value></data>
   <data name="Priority" xml:space="preserve"><value>Priorità</value></data>
   <data name="PriorityAttention" xml:space="preserve"><value>Richiede attenzione</value></data>
-  <data name="PriorityBackground" xml:space="preserve"><value>Contesto generale</value></data>
+  <data name="PriorityBackground" xml:space="preserve"><value>Altri eventi di contesto</value></data>
   <data name="PriorityKnowing" xml:space="preserve"><value>Da notare</value></data>
   <data name="Privacy" xml:space="preserve"><value>Riservatezza</value></data>
   <data name="PrivacyStatement" xml:space="preserve"><value>Tutto in locale. Nessun account, telemetria o invio automatico. I dati diagnostici restano su questo computer salvo esportazione.</value></data>
@@ -188,122 +188,123 @@
   <data name="RelationSameReport" xml:space="preserve"><value>Stessa segnalazione; non è una prova indipendente</value></data>
   <data name="RelationSameSignature" xml:space="preserve"><value>Firma corrispondente</value></data>
   <data name="ResetFilters" xml:space="preserve"><value>Azzera filtri</value></data>
-  <data name="RetentionHelp" xml:space="preserve"><value>Solo riepiloghi compatti; XML grezzo non conservato. La durata si applica dopo la prossima analisi locale.</value></data>
-  <data name="rule.application.crash_with_wer.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.application.crash_with_wer.not_established" xml:space="preserve"><value>Questi dati non dimostrano: maggiore certezza dovuta a record duplicati.</value></data>
-  <data name="rule.application.crash_with_wer.observed" xml:space="preserve"><value>Rappresentazioni concordanti dello stesso arresto, senza aumento della forza delle evidenze.</value></data>
-  <data name="rule.application.crash.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.application.crash.not_established" xml:space="preserve"><value>Questi dati non dimostrano: modulo segnalato come causa primaria.</value></data>
-  <data name="rule.application.crash.observed" xml:space="preserve"><value>Registrato un arresto dell’applicazione.</value></data>
-  <data name="rule.application.hang.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.application.hang.not_established" xml:space="preserve"><value>Questi dati non dimostrano: arresto dell’applicazione.</value></data>
-  <data name="rule.application.hang.observed" xml:space="preserve"><value>Registrata una mancata risposta dell’applicazione.</value></data>
-  <data name="rule.application.repeated_signature.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.application.repeated_signature.not_established" xml:space="preserve"><value>Questi dati non dimostrano: certezza della causa.</value></data>
-  <data name="rule.application.repeated_signature.observed" xml:space="preserve"><value>Firma di arresto ricorrente, con incidenti separati.</value></data>
-  <data name="rule.application.third_party_faulting_module.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.application.third_party_faulting_module.not_established" xml:space="preserve"><value>Questi dati non dimostrano: modulo segnalato come causa primaria.</value></data>
-  <data name="rule.application.third_party_faulting_module.observed" xml:space="preserve"><value>Esecuzione registrata in un modulo di terze parti; non prova la causa.</value></data>
-  <data name="rule.audio.audiodg_crash.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.audio.audiodg_crash.not_established" xml:space="preserve"><value>Questi dati non dimostrano: driver audio come causa.</value></data>
+  <data name="RetentionWindowWarning" xml:space="preserve"><value>Applicando questo periodo verranno rimossi i riepiloghi scaduti e l’eventuale indagine iniziata prima del periodo scelto.</value></data>
+  <data name="RetentionHelp" xml:space="preserve"><value>Con zero giorni, i riepiloghi già salvati e i registri di ripristino restano su disco. L’indagine salvata viene eliminata. Le prove attuali e quelle nuove restano in memoria fino alla chiusura dell’app o alla rimozione del caso, anche se riattivi il salvataggio.</value></data>
+  <data name="rule.application.crash_with_wer.interpretation" xml:space="preserve"><value>L’orario e il nome dell’app ti aiutano a riconoscere l’episodio che stai cercando.</value></data>
+  <data name="rule.application.crash_with_wer.not_established" xml:space="preserve"><value>Più segnalazioni dello stesso arresto non rendono più certa la causa.</value></data>
+  <data name="rule.application.crash_with_wer.observed" xml:space="preserve"><value>Windows Error Reporting (WER) e un’altra fonte hanno registrato lo stesso arresto.</value></data>
+  <data name="rule.application.crash.interpretation" xml:space="preserve"><value>L’orario e il nome dell’app ti aiutano a riconoscere l’episodio che stai cercando.</value></data>
+  <data name="rule.application.crash.not_established" xml:space="preserve"><value>Il nome di un modulo nel rapporto non basta per attribuirgli la causa dell’arresto.</value></data>
+  <data name="rule.application.crash.observed" xml:space="preserve"><value>L’app si è chiusa in modo imprevisto.</value></data>
+  <data name="rule.application.hang.interpretation" xml:space="preserve"><value>Quando il sistema ha rilevato il blocco, l’app era ancora in esecuzione.</value></data>
+  <data name="rule.application.hang.not_established" xml:space="preserve"><value>Il registro non indica se l’app si sia chiusa o abbia ripreso a rispondere.</value></data>
+  <data name="rule.application.hang.observed" xml:space="preserve"><value>L’app ha smesso di rispondere.</value></data>
+  <data name="rule.application.repeated_signature.interpretation" xml:space="preserve"><value>L’orario e il nome dell’app ti aiutano a riconoscere l’episodio che stai cercando.</value></data>
+  <data name="rule.application.repeated_signature.not_established" xml:space="preserve"><value>Anche se i dettagli degli arresti coincidono, le cause possono essere diverse.</value></data>
+  <data name="rule.application.repeated_signature.observed" xml:space="preserve"><value>Nell’intera analisi, almeno un altro arresto presenta la stessa firma diagnostica di questo episodio.</value></data>
+  <data name="rule.application.third_party_faulting_module.interpretation" xml:space="preserve"><value>L’orario e il nome dell’app ti aiutano a riconoscere l’episodio che stai cercando.</value></data>
+  <data name="rule.application.third_party_faulting_module.not_established" xml:space="preserve"><value>Il nome di un modulo nel rapporto non basta per attribuirgli la causa dell’arresto.</value></data>
+  <data name="rule.application.third_party_faulting_module.observed" xml:space="preserve"><value>Il rapporto di arresto indica un modulo di terze parti.</value></data>
+  <data name="rule.audio.audiodg_crash.interpretation" xml:space="preserve"><value>Il processo audio di Windows può ospitare più moduli di elaborazione del suono.</value></data>
+  <data name="rule.audio.audiodg_crash.not_established" xml:space="preserve"><value>L’arresto del processo audio non basta per attribuire il problema al driver audio.</value></data>
   <data name="rule.audio.audiodg_crash.observed" xml:space="preserve"><value>Arresto del processo che ospita l’audio.</value></data>
-  <data name="rule.audio.audiodg_third_party_module.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.audio.audiodg_third_party_module.not_established" xml:space="preserve"><value>Questi dati non dimostrano: modulo come causa dell’arresto.</value></data>
+  <data name="rule.audio.audiodg_third_party_module.interpretation" xml:space="preserve"><value>Il processo audio di Windows può ospitare più moduli di elaborazione del suono.</value></data>
+  <data name="rule.audio.audiodg_third_party_module.not_established" xml:space="preserve"><value>Il fatto che il modulo audio fosse in esecuzione non prova che abbia causato l’arresto.</value></data>
   <data name="rule.audio.audiodg_third_party_module.observed" xml:space="preserve"><value>Esecuzione durante l’arresto in un modulo di elaborazione audio di terze parti.</value></data>
-  <data name="rule.audio.repeated_apo_failure.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.audio.repeated_apo_failure.not_established" xml:space="preserve"><value>Questi dati non dimostrano: modulo come causa dell’arresto.</value></data>
+  <data name="rule.audio.repeated_apo_failure.interpretation" xml:space="preserve"><value>Il processo audio di Windows può ospitare più moduli di elaborazione del suono.</value></data>
+  <data name="rule.audio.repeated_apo_failure.not_established" xml:space="preserve"><value>La ricorrenza della stessa firma non basta per attribuire gli arresti al modulo audio.</value></data>
   <data name="rule.audio.repeated_apo_failure.observed" xml:space="preserve"><value>Firma di arresto APO ricorrente; non prova una causa.</value></data>
-  <data name="rule.graphics.adapter_timeout.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.graphics.adapter_timeout.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto fisico della GPU.</value></data>
+  <data name="rule.graphics.adapter_timeout.interpretation" xml:space="preserve"><value>Il sistema ha rilevato un ritardo nella risposta del sottosistema grafico.</value></data>
+  <data name="rule.graphics.adapter_timeout.not_established" xml:space="preserve"><value>Il ritardo nella risposta non dimostra che la scheda grafica sia guasta.</value></data>
   <data name="rule.graphics.adapter_timeout.observed" xml:space="preserve"><value>Registrato un timeout dell’adattatore grafico.</value></data>
-  <data name="rule.graphics.engine_timeout.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.graphics.engine_timeout.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto fisico della GPU.</value></data>
+  <data name="rule.graphics.engine_timeout.interpretation" xml:space="preserve"><value>Il sistema ha rilevato un ritardo nella risposta del sottosistema grafico.</value></data>
+  <data name="rule.graphics.engine_timeout.not_established" xml:space="preserve"><value>Il ritardo nella risposta non dimostra che la scheda grafica sia guasta.</value></data>
   <data name="rule.graphics.engine_timeout.observed" xml:space="preserve"><value>Registrato un timeout del motore grafico.</value></data>
-  <data name="rule.graphics.repeated_timeout_pattern.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.graphics.repeated_timeout_pattern.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto fisico della GPU.</value></data>
+  <data name="rule.graphics.repeated_timeout_pattern.interpretation" xml:space="preserve"><value>Il sistema ha rilevato un ritardo nella risposta del sottosistema grafico.</value></data>
+  <data name="rule.graphics.repeated_timeout_pattern.not_established" xml:space="preserve"><value>Anche ritardi ripetuti possono avere cause diverse da un guasto della scheda grafica.</value></data>
   <data name="rule.graphics.repeated_timeout_pattern.observed" xml:space="preserve"><value>Timeout grafico ricorrente, con occorrenze separate.</value></data>
-  <data name="rule.graphics.tdr_with_app_crash.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.graphics.tdr_with_app_crash.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto fisico della GPU.</value></data>
+  <data name="rule.graphics.tdr_with_app_crash.interpretation" xml:space="preserve"><value>Il sistema ha rilevato un ritardo nella risposta del sottosistema grafico.</value></data>
+  <data name="rule.graphics.tdr_with_app_crash.not_established" xml:space="preserve"><value>La vicinanza tra i due eventi non dimostra che la scheda grafica sia guasta o abbia causato l’arresto dell’app.</value></data>
   <data name="rule.graphics.tdr_with_app_crash.observed" xml:space="preserve"><value>Arresto dell’applicazione vicino al timeout grafico.</value></data>
-  <data name="rule.graphics.tdr_with_driver_event.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.graphics.tdr_with_driver_event.not_established" xml:space="preserve"><value>Questi dati non dimostrano: significato universale degli eventi del produttore.</value></data>
+  <data name="rule.graphics.tdr_with_driver_event.interpretation" xml:space="preserve"><value>Il sistema ha rilevato un ritardo nella risposta del sottosistema grafico.</value></data>
+  <data name="rule.graphics.tdr_with_driver_event.not_established" xml:space="preserve"><value>Il significato dell’evento del driver dipende dal produttore e dalla versione del driver.</value></data>
   <data name="rule.graphics.tdr_with_driver_event.observed" xml:space="preserve"><value>Correlazione temporale nel percorso grafico.</value></data>
-  <data name="rule.hardware.whea_bugcheck_124.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea_bugcheck_124.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto di uno specifico componente.</value></data>
+  <data name="rule.hardware.whea_bugcheck_124.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea_bugcheck_124.not_established" xml:space="preserve"><value>Il codice 0x124 da solo non identifica un componente guasto.</value></data>
   <data name="rule.hardware.whea_bugcheck_124.observed" xml:space="preserve"><value>Errore di arresto relativo a WHEA.</value></data>
-  <data name="rule.hardware.whea.corrected.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.corrected.not_established" xml:space="preserve"><value>Questi dati non dimostrano: necessità di sostituire l’hardware.</value></data>
+  <data name="rule.hardware.whea.corrected.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.corrected.not_established" xml:space="preserve"><value>Un errore corretto dal sistema non basta per concludere che occorra sostituire un componente.</value></data>
   <data name="rule.hardware.whea.corrected.observed" xml:space="preserve"><value>Registrato un errore hardware corretto.</value></data>
-  <data name="rule.hardware.whea.memory.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.memory.not_established" xml:space="preserve"><value>Questi dati non dimostrano: memoria difettosa.</value></data>
+  <data name="rule.hardware.whea.memory.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.memory.not_established" xml:space="preserve"><value>La segnalazione non basta per stabilire se un modulo di memoria sia difettoso.</value></data>
   <data name="rule.hardware.whea.memory.observed" xml:space="preserve"><value>Segnalazione di errore relativo alla memoria.</value></data>
-  <data name="rule.hardware.whea.pcie.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.pcie.not_established" xml:space="preserve"><value>Questi dati non dimostrano: dispositivo difettoso.</value></data>
+  <data name="rule.hardware.whea.pcie.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.pcie.not_established" xml:space="preserve"><value>La segnalazione non dimostra che il dispositivo PCIe sia guasto.</value></data>
   <data name="rule.hardware.whea.pcie.observed" xml:space="preserve"><value>Errore hardware nel percorso PCIe.</value></data>
-  <data name="rule.hardware.whea.processor_mce.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.processor_mce.not_established" xml:space="preserve"><value>Questi dati non dimostrano: processore difettoso.</value></data>
+  <data name="rule.hardware.whea.processor_mce.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.processor_mce.not_established" xml:space="preserve"><value>Il processore può segnalare un errore anche quando il problema ha origine altrove.</value></data>
   <data name="rule.hardware.whea.processor_mce.observed" xml:space="preserve"><value>Machine check originato dal processore; difetto del componente non accertato.</value></data>
-  <data name="rule.hardware.whea.recurrent_corrected.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.recurrent_corrected.not_established" xml:space="preserve"><value>Questi dati non dimostrano: necessità di sostituire l’hardware.</value></data>
+  <data name="rule.hardware.whea.recurrent_corrected.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.recurrent_corrected.not_established" xml:space="preserve"><value>Anche se gli errori si ripetono, questi dati non indicano se occorra sostituire un componente.</value></data>
   <data name="rule.hardware.whea.recurrent_corrected.observed" xml:space="preserve"><value>Errori corretti ripetuti.</value></data>
-  <data name="rule.hardware.whea.uncorrected.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.hardware.whea.uncorrected.not_established" xml:space="preserve"><value>Questi dati non dimostrano: processore difettoso.</value></data>
+  <data name="rule.hardware.whea.uncorrected.interpretation" xml:space="preserve"><value>Le informazioni registrate da Windows aiutano a individuare quale parte del sistema ha segnalato l’errore.</value></data>
+  <data name="rule.hardware.whea.uncorrected.not_established" xml:space="preserve"><value>Il fatto che il sistema non sia riuscito a correggere l’errore non basta per attribuirlo a un difetto del processore.</value></data>
   <data name="rule.hardware.whea.uncorrected.observed" xml:space="preserve"><value>Registrato un errore hardware non corretto.</value></data>
-  <data name="rule.pnp.recurrent_device_failure.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.pnp.recurrent_device_failure.not_established" xml:space="preserve"><value>Questi dati non dimostrano: dispositivo USB guasto.</value></data>
+  <data name="rule.pnp.recurrent_device_failure.interpretation" xml:space="preserve"><value>Per capire se il problema è durato, conta l’esito del successivo tentativo di avvio dello stesso dispositivo.</value></data>
+  <data name="rule.pnp.recurrent_device_failure.not_established" xml:space="preserve"><value>Avvisi ripetuti non bastano per stabilire se il dispositivo sia guasto.</value></data>
   <data name="rule.pnp.recurrent_device_failure.observed" xml:space="preserve"><value>Avvisi di inizializzazione ripetuti; non provano hardware guasto.</value></data>
-  <data name="rule.pnp.umdf_transient_load_warning.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.pnp.umdf_transient_load_warning.not_established" xml:space="preserve"><value>Questi dati non dimostrano: dispositivo USB guasto.</value></data>
+  <data name="rule.pnp.umdf_transient_load_warning.interpretation" xml:space="preserve"><value>Per capire se il problema è durato, conta l’esito del successivo tentativo di avvio dello stesso dispositivo.</value></data>
+  <data name="rule.pnp.umdf_transient_load_warning.not_established" xml:space="preserve"><value>Un avviso all’avvio non dimostra che il dispositivo sia guasto.</value></data>
   <data name="rule.pnp.umdf_transient_load_warning.observed" xml:space="preserve"><value>Avviso transitorio; un avvio riuscito esclude la segnalazione prioritaria.</value></data>
-  <data name="rule.power.abrupt_restart_no_bugcheck.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.power.abrupt_restart_no_bugcheck.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’alimentatore.</value></data>
+  <data name="rule.power.abrupt_restart_no_bugcheck.interpretation" xml:space="preserve"><value>L’orario dell’evento corrisponde all’avvio successivo. L’interruzione può essere avvenuta prima.</value></data>
+  <data name="rule.power.abrupt_restart_no_bugcheck.not_established" xml:space="preserve"><value>L’assenza di un errore di arresto registrato non dimostra che l’alimentatore sia guasto.</value></data>
   <data name="rule.power.abrupt_restart_no_bugcheck.observed" xml:space="preserve"><value>Nessun errore di arresto registrato nell’intervallo completamente esaminato.</value></data>
-  <data name="rule.power.bugcheck_reboot.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.power.bugcheck_reboot.not_established" xml:space="preserve"><value>Questi dati non dimostrano: causa dell’errore di arresto.</value></data>
+  <data name="rule.power.bugcheck_reboot.interpretation" xml:space="preserve"><value>L’orario dell’evento corrisponde all’avvio successivo. L’interruzione può essere avvenuta prima.</value></data>
+  <data name="rule.power.bugcheck_reboot.not_established" xml:space="preserve"><value>Il codice di arresto da solo non spiega perché il sistema si sia fermato.</value></data>
   <data name="rule.power.bugcheck_reboot.observed" xml:space="preserve"><value>Errore di arresto associato al riavvio.</value></data>
-  <data name="rule.power.planned_restart.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.power.planned_restart.not_established" xml:space="preserve"><value>Questi dati non dimostrano: arresto imprevisto.</value></data>
+  <data name="rule.power.planned_restart.interpretation" xml:space="preserve"><value>Windows ha ricevuto una richiesta di spegnimento o riavvio. La richiesta può provenire da una persona o da un programma.</value></data>
+  <data name="rule.power.planned_restart.not_established" xml:space="preserve"><value>La richiesta di spegnimento o riavvio non dimostra che il sistema si sia spento in modo imprevisto.</value></data>
   <data name="rule.power.planned_restart.observed" xml:space="preserve"><value>Richiesto un arresto o riavvio pianificato; contesto previsto.</value></data>
-  <data name="rule.power.unclean_shutdown.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.power.unclean_shutdown.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’alimentatore, interruzione della rete elettrica, difetto hardware.</value></data>
-  <data name="rule.power.unclean_shutdown.observed" xml:space="preserve"><value>È stato registrato solo un arresto imprevisto.</value></data>
-  <data name="rule.power.update_restart.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.power.update_restart.not_established" xml:space="preserve"><value>Questi dati non dimostrano: causa di un altro incidente.</value></data>
+  <data name="rule.power.unclean_shutdown.interpretation" xml:space="preserve"><value>L’orario dell’evento corrisponde all’avvio successivo. L’interruzione può essere avvenuta prima.</value></data>
+  <data name="rule.power.unclean_shutdown.not_established" xml:space="preserve"><value>L’evento da solo non conferma un’interruzione di corrente, un guasto dell’alimentatore o un altro difetto hardware.</value></data>
+  <data name="rule.power.unclean_shutdown.observed" xml:space="preserve"><value>All’avvio, Windows ha rilevato che lo spegnimento precedente non si era concluso regolarmente.</value></data>
+  <data name="rule.power.update_restart.interpretation" xml:space="preserve"><value>Windows ha ricevuto una richiesta di spegnimento o riavvio. La richiesta può provenire da una persona o da un programma.</value></data>
+  <data name="rule.power.update_restart.not_established" xml:space="preserve"><value>La vicinanza a un aggiornamento non dimostra che questo abbia causato altri incidenti.</value></data>
   <data name="rule.power.update_restart.observed" xml:space="preserve"><value>Attività di aggiornamento vicina al riavvio richiesto; non prova una causa.</value></data>
-  <data name="rule.resources.exhaustion_with_hang_or_crash.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.resources.exhaustion_with_hang_or_crash.not_established" xml:space="preserve"><value>Questi dati non dimostrano: certezza della causa.</value></data>
+  <data name="rule.resources.exhaustion_with_hang_or_crash.interpretation" xml:space="preserve"><value>Quando la memoria disponibile si riduce, le app possono rallentare o smettere di rispondere.</value></data>
+  <data name="rule.resources.exhaustion_with_hang_or_crash.not_established" xml:space="preserve"><value>L’ordine degli eventi non basta per attribuire il problema dell’app alla carenza di risorse.</value></data>
   <data name="rule.resources.exhaustion_with_hang_or_crash.observed" xml:space="preserve"><value>L’esaurimento delle risorse precede il problema; non prova causalità.</value></data>
-  <data name="rule.resources.memory_exhaustion.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.resources.memory_exhaustion.not_established" xml:space="preserve"><value>Questi dati non dimostrano: difetto hardware.</value></data>
+  <data name="rule.resources.memory_exhaustion.interpretation" xml:space="preserve"><value>Quando la memoria disponibile si riduce, le app possono rallentare o smettere di rispondere.</value></data>
+  <data name="rule.resources.memory_exhaustion.not_established" xml:space="preserve"><value>L’esaurimento della memoria disponibile non indica di per sé un guasto hardware.</value></data>
   <data name="rule.resources.memory_exhaustion.observed" xml:space="preserve"><value>Registrato un esaurimento delle risorse.</value></data>
-  <data name="rule.service.repeated_failure.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.service.repeated_failure.not_established" xml:space="preserve"><value>Questi dati non dimostrano: causa primaria.</value></data>
+  <data name="rule.service.repeated_failure.interpretation" xml:space="preserve"><value>Un servizio può interrompersi anche quando nessuna finestra è aperta. L’orario permette di confrontare l’interruzione con altri eventi.</value></data>
+  <data name="rule.service.repeated_failure.not_established" xml:space="preserve"><value>Gli arresti ripetuti del servizio non bastano per spiegare il problema osservato nell’app.</value></data>
   <data name="rule.service.repeated_failure.observed" xml:space="preserve"><value>Errori ripetuti del servizio prima di un problema visibile all’utente.</value></data>
-  <data name="rule.service.unexpected_termination.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.service.unexpected_termination.not_established" xml:space="preserve"><value>Questi dati non dimostrano: causa primaria.</value></data>
+  <data name="rule.service.unexpected_termination.interpretation" xml:space="preserve"><value>Un servizio può interrompersi anche quando nessuna finestra è aperta. L’orario permette di confrontare l’interruzione con altri eventi.</value></data>
+  <data name="rule.service.unexpected_termination.not_established" xml:space="preserve"><value>Il registro segnala l’interruzione del servizio senza chiarirne la causa.</value></data>
   <data name="rule.service.unexpected_termination.observed" xml:space="preserve"><value>Terminazione del servizio; possibile contesto successivo al riavvio.</value></data>
-  <data name="rule.storage.io_retry.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.storage.io_retry.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’unità.</value></data>
+  <data name="rule.storage.io_retry.interpretation" xml:space="preserve"><value>Il registro segnala una difficoltà durante un’operazione di lettura o scrittura.</value></data>
+  <data name="rule.storage.io_retry.not_established" xml:space="preserve"><value>Un nuovo tentativo di lettura o scrittura non dimostra che l’unità sia guasta.</value></data>
   <data name="rule.storage.io_retry.observed" xml:space="preserve"><value>Operazione I/O ritentata; un singolo record ha significato limitato.</value></data>
-  <data name="rule.storage.io_warning.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.storage.io_warning.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’unità.</value></data>
+  <data name="rule.storage.io_warning.interpretation" xml:space="preserve"><value>Il registro segnala una difficoltà durante un’operazione di lettura o scrittura.</value></data>
+  <data name="rule.storage.io_warning.not_established" xml:space="preserve"><value>L’avviso da solo non dimostra che l’unità sia guasta.</value></data>
   <data name="rule.storage.io_warning.observed" xml:space="preserve"><value>Avviso I/O; difetto dell’unità non accertato.</value></data>
-  <data name="rule.storage.repeated_timeout_pattern.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.storage.repeated_timeout_pattern.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’unità.</value></data>
+  <data name="rule.storage.repeated_timeout_pattern.interpretation" xml:space="preserve"><value>Il registro segnala una difficoltà durante un’operazione di lettura o scrittura.</value></data>
+  <data name="rule.storage.repeated_timeout_pattern.not_established" xml:space="preserve"><value>Anche ritardi ripetuti non bastano per stabilire se l’unità sia guasta.</value></data>
   <data name="rule.storage.repeated_timeout_pattern.observed" xml:space="preserve"><value>Timeout o tentativi ripetuti sullo stesso dispositivo.</value></data>
-  <data name="rule.storage.request_timeout.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.storage.request_timeout.not_established" xml:space="preserve"><value>Questi dati non dimostrano: guasto dell’unità.</value></data>
+  <data name="rule.storage.request_timeout.interpretation" xml:space="preserve"><value>Il registro segnala una difficoltà durante un’operazione di lettura o scrittura.</value></data>
+  <data name="rule.storage.request_timeout.not_established" xml:space="preserve"><value>Il ritardo nella risposta non dimostra che l’unità sia guasta.</value></data>
   <data name="rule.storage.request_timeout.observed" xml:space="preserve"><value>Timeout di una richiesta di archiviazione.</value></data>
-  <data name="rule.system.bugcheck_with_dump.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.system.bugcheck_with_dump.not_established" xml:space="preserve"><value>Questi dati non dimostrano: analisi completa del dump.</value></data>
+  <data name="rule.system.bugcheck_with_dump.interpretation" xml:space="preserve"><value>Il codice di arresto indica il tipo di errore che ha portato Windows a interrompere l’esecuzione.</value></data>
+  <data name="rule.system.bugcheck_with_dump.not_established" xml:space="preserve"><value>La presenza del dump non implica che ne sia stato analizzato tutto il contenuto.</value></data>
   <data name="rule.system.bugcheck_with_dump.observed" xml:space="preserve"><value>Disponibilità del dump verificata; contenuto non analizzato.</value></data>
-  <data name="rule.system.bugcheck.interpretation" xml:space="preserve"><value>Questa valutazione descrive le evidenze registrate. La vicinanza temporale e il nome di un modulo coinvolto non stabiliscono una causa.</value></data>
-  <data name="rule.system.bugcheck.not_established" xml:space="preserve"><value>Questi dati non dimostrano: ntoskrnl come causa primaria.</value></data>
+  <data name="rule.system.bugcheck.interpretation" xml:space="preserve"><value>Il codice di arresto indica il tipo di errore che ha portato Windows a interrompere l’esecuzione.</value></data>
+  <data name="rule.system.bugcheck.not_established" xml:space="preserve"><value>La presenza del kernel di Windows (ntoskrnl) nel rapporto non dimostra che abbia causato l’arresto.</value></data>
   <data name="rule.system.bugcheck.observed" xml:space="preserve"><value>Registrato un errore di arresto; serve il debugger per determinarne la causa.</value></data>
   <data name="RuleDatabase" xml:space="preserve"><value>Database delle regole</value></data>
   <data name="SaveExport" xml:space="preserve"><value>Salva esportazione…</value></data>
   <data name="SavingHistory" xml:space="preserve"><value>Salvataggio del riepilogo locale…</value></data>
-  <data name="ScanComplete" xml:space="preserve"><value>Analisi completata. {0} elementi richiedono attenzione; {1} sono da sapere.</value></data>
+  <data name="ScanComplete" xml:space="preserve"><value>Analisi completata. Da verificare {0} · Da notare {1}</value></data>
   <data name="Scope" xml:space="preserve"><value>Includi</value></data>
   <data name="Search" xml:space="preserve"><value>Cerca</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Cerca applicazione, modulo, provider, dispositivo o valutazione</value></data>
@@ -338,7 +339,7 @@
   <data name="StrengthModerate" xml:space="preserve"><value>Moderate</value></data>
   <data name="StrengthStrong" xml:space="preserve"><value>Solide</value></data>
   <data name="SummaryCopied" xml:space="preserve"><value>Riepilogo diagnostico copiato.</value></data>
-  <data name="SupportedFormats" xml:space="preserve"><value>Supportati: .evtx, .wer, ZIP FaultWitness. L’importazione di JSON autonomi non è supportata.</value></data>
+  <data name="SupportedFormats" xml:space="preserve"><value>ZIP e JSON di FaultWitness, .ips e .jsonl. Su Windows anche .evtx e .wer.</value></data>
   <data name="SupportTitle" xml:space="preserve"><value>Riepilogo diagnostico</value></data>
   <data name="System" xml:space="preserve"><value>Sistema</value></data>
   <data name="SystemDefault" xml:space="preserve"><value>Predefinita di sistema</value></data>
@@ -372,10 +373,10 @@
   <data name="SharedReportCount" xml:space="preserve"><value>Stesso report: {0} record (non {0} guasti accertati indipendentemente)</value></data>
   <data name="SharedReportHelp" xml:space="preserve"><value>Più record fanno riferimento allo stesso report diagnostico. Restano record separati; i log non accertano un guasto distinto per ciascun record.</value></data>
   <data name="Home" xml:space="preserve"><value>Pagina iniziale</value></data><data name="Analyze" xml:space="preserve"><value>Analizza</value></data><data name="History" xml:space="preserve"><value>Cronologia</value></data>
-  <data name="HomePurpose" xml:space="preserve"><value>Esamina le evidenze di Windows dopo arresti anomali, riavvii imprevisti, blocchi o instabilità ricorrente.</value></data>
+  <data name="HomePurpose" xml:space="preserve"><value>Scopri cosa ha registrato il sistema in prossimità di arresti, blocchi e riavvii imprevisti.</value></data>
   <data name="AnalyzeLastDay" xml:space="preserve"><value>Esamina gli incidenti delle ultime 24 ore</value></data><data name="AnalyzeLastWeek" xml:space="preserve"><value>Esamina gli incidenti degli ultimi 7 giorni</value></data><data name="AnalyzeLastMonth" xml:space="preserve"><value>Esamina gli incidenti degli ultimi 30 giorni</value></data>
   <data name="AnalyzeCrashFreeze" xml:space="preserve"><value>Esamina un incidente intorno a un orario noto</value></data><data name="AnalyzeFiles" xml:space="preserve"><value>Importa file diagnostici</value></data><data name="OpenHistory" xml:space="preserve"><value>Apri cronologia</value></data><data name="AnalysisWorkflow" xml:space="preserve"><value>Tipo di analisi</value></data><data name="RunSelectedAnalysis" xml:space="preserve"><value>Avvia analisi</value></data>
-  <data name="HistoryHelp" xml:space="preserve"><value>Le analisi locali precedenti conservano riepiloghi compatti, mai l’XML grezzo degli eventi.</value></data><data name="HistoryPeriodUnavailable" xml:space="preserve"><value>Il periodo richiesto non è stato conservato per questa analisi precedente.</value></data><data name="HistoryPeriodValue" xml:space="preserve"><value>{0} — {1}</value></data><data name="HistoryIncidentCount" xml:space="preserve"><value>{0} incidenti conservati; conteggi per priorità non disponibili</value></data><data name="HistoryCounts" xml:space="preserve"><value>{0} richiedono attenzione · {1} da sapere · {2} di contesto</value></data><data name="HistoryDuration" xml:space="preserve"><value>Durata: {0:F2} s</value></data><data name="SavedSummary" xml:space="preserve"><value>Riepilogo salvato</value></data><data name="MoreHistoryIncidents" xml:space="preserve"><value>Altri {0} incidenti conservati</value></data><data name="CopySavedSummary" xml:space="preserve"><value>Copia il riepilogo salvato</value></data><data name="RefreshHistory" xml:space="preserve"><value>Aggiorna cronologia</value></data><data name="SelectHistory" xml:space="preserve"><value>Seleziona un’analisi per consultarne il riepilogo conservato.</value></data><data name="LoadingHistory" xml:space="preserve"><value>Caricamento della cronologia locale…</value></data><data name="OpenReadiness" xml:space="preserve"><value>Disponibilità diagnostica</value></data>
+  <data name="HistoryHelp" xml:space="preserve"><value>Le analisi locali precedenti conservano riepiloghi compatti, mai l’XML grezzo degli eventi.</value></data><data name="HistoryPeriodUnavailable" xml:space="preserve"><value>Il periodo richiesto non è stato conservato per questa analisi precedente.</value></data><data name="HistoryPeriodValue" xml:space="preserve"><value>{0} — {1}</value></data><data name="HistoryIncidentCount" xml:space="preserve"><value>Incidenti salvati · {0}. Conteggi per priorità non disponibili</value></data><data name="HistoryCounts" xml:space="preserve"><value>Da verificare {0} · Da notare {1} · Di contesto {2}</value></data><data name="HistoryDuration" xml:space="preserve"><value>Durata: {0:F2} s</value></data><data name="SavedSummary" xml:space="preserve"><value>Riepilogo salvato</value></data><data name="MoreHistoryIncidents" xml:space="preserve"><value>Altri incidenti salvati · {0}</value></data><data name="CopySavedSummary" xml:space="preserve"><value>Copia il riepilogo salvato</value></data><data name="RefreshHistory" xml:space="preserve"><value>Aggiorna cronologia</value></data><data name="SelectHistory" xml:space="preserve"><value>Seleziona un’analisi per consultarne il riepilogo conservato.</value></data><data name="LoadingHistory" xml:space="preserve"><value>Caricamento della cronologia locale…</value></data><data name="OpenReadiness" xml:space="preserve"><value>Disponibilità diagnostica</value></data>
   <data name="LocalAnalysisOnly" xml:space="preserve"><value>L’analisi viene eseguita in locale su questo computer. Nulla viene inviato automaticamente.</value></data>
   <data name="SettingsPurpose" xml:space="preserve"><value>Modifica le preferenze che regolano l’analisi locale.</value></data>
   <data name="SystemInformation" xml:space="preserve"><value>Informazioni di sistema</value></data>
@@ -440,7 +441,7 @@
   <data name="ReadinessNotObserved" xml:space="preserve"><value>Non rilevato</value></data>
   <data name="ReadinessObserved" xml:space="preserve"><value>Sì</value></data>
   <data name="ReadinessPageFileUnknown" xml:space="preserve"><value>Non è stato possibile verificare l’adeguatezza del file di paging. I requisiti dipendono dal tipo di dump, dall’uso della memoria e dalla configurazione di un file di dump dedicato.</value></data>
-  <data name="ReadinessSourceAccessDenied" xml:space="preserve"><value>Windows ha negato l’accesso a questa fonte diagnostica.</value></data>
+  <data name="ReadinessSourceAccessDenied" xml:space="preserve"><value>Accesso alla fonte diagnostica negato.</value></data>
   <data name="ReadinessSourceLimited" xml:space="preserve"><value>È stato possibile esaminare solo una parte della fonte supportata. Alcune posizioni o registrazioni potrebbero essere inaccessibili, mancanti o oltre il limite di ispezione.</value></data>
   <data name="ReadinessSourceNotSupported" xml:space="preserve"><value>Questa funzione diagnostica non è supportata su questa piattaforma.</value></data>
   <data name="ReadinessSourceReady" xml:space="preserve"><value>La fonte supportata può essere interrogata ora. Ciò non garantisce evidenze future né una cronologia completa.</value></data>
@@ -462,13 +463,13 @@
 <data name="ChangeSourceSetupApi" xml:space="preserve"><value>Cronologia Windows SetupAPI</value></data><data name="ChangeSourceWindowsUpdate" xml:space="preserve"><value>Cronologia Windows Update</value></data><data name="ChangeCoverageComplete" xml:space="preserve"><value>Completa</value></data><data name="ChangeCoveragePartial" xml:space="preserve"><value>Parziale</value></data><data name="ChangeCoverageUnavailable" xml:space="preserve"><value>Non disponibile</value></data><data name="ChangeCoverageAccessDenied" xml:space="preserve"><value>Accesso negato</value></data><data name="ChangeCoverageNotSupported" xml:space="preserve"><value>Non supportato</value></data>
   <data name="CaptureTitle" xml:space="preserve"><value>Cattura il prossimo arresto</value></data>
 <data name="CaptureHelp" xml:space="preserve"><value>Capture può configurare Windows LocalDumps per un’applicazione scelta, affinché un futuro arresto anomalo possa lasciare prove diagnostiche più utili. Non risolve gli arresti anomali e non raccoglie dump automaticamente.</value></data><data name="CaptureExecutable" xml:space="preserve"><value>Nome del file dell’applicazione (ad esempio, Example.exe)</value></data><data name="CaptureRead" xml:space="preserve"><value>Anteprima</value></data><data name="CaptureConfigure" xml:space="preserve"><value>Configura cattura</value></data><data name="CaptureConfirmConfigure" xml:space="preserve"><value>Conferma modifica amministrativa</value></data><data name="CaptureConfigureWarning" xml:space="preserve"><value>Consentire a Windows di salvare le prove dell’arresto anomalo per questo nome file dell’applicazione? Questa operazione richiede l’accesso amministratore e modifica un’impostazione per tutti gli utenti del computer.</value></data><data name="CaptureRefresh" xml:space="preserve"><value>Aggiorna</value></data><data name="CaptureCurrent" xml:space="preserve"><value>Stato della cattura degli arresti anomali</value></data><data name="CaptureActiveState" xml:space="preserve"><value>Stato: {0}</value></data><data name="CaptureStateActive" xml:space="preserve"><value>Cattura degli arresti anomali configurata</value></data><data name="CaptureStateConfigurationChanged" xml:space="preserve"><value>Configurazione modificata</value></data><data name="CaptureStateNotActive" xml:space="preserve"><value>Non configurata</value></data><data name="CaptureStateCouldNotVerify" xml:space="preserve"><value>Impossibile verificare</value></data><data name="CaptureProposed" xml:space="preserve"><value>Anteprima della cattura</value></data><data name="CapturePreviewValue" xml:space="preserve"><value>Minidump di tipo {0}, massimo {1} dump, cartella {2}.</value></data><data name="CaptureNotRead" xml:space="preserve"><value>Scegli Anteprima per controllare l’impostazione corrente prima di configurare la cattura.</value></data><data name="CaptureReadUnavailable" xml:space="preserve"><value>Stato attuale non disponibile.</value></data><data name="CaptureDefaultFolder" xml:space="preserve"><value>Cartella locale di cattura FaultWitness</value></data><data name="CaptureFolder" xml:space="preserve"><value>I dump restano su questo computer nella cartella locale di cattura FaultWitness; FaultWitness non li esporta né li carica.</value></data><data name="CapturePrivacy" xml:space="preserve"><value>La memoria del processo può contenere informazioni private, anche in un minidump.</value></data><data name="CaptureLimitations" xml:space="preserve"><value>La cattura non è garantita per strumenti di segnalazione arresti personalizzati, blocchi, servizi o applicazioni non supportate. Le impostazioni esistenti con cartelle arbitrarie sono di sola lettura.</value></data><data name="CaptureScope" xml:space="preserve"><value>L’impostazione per nome eseguibile vale per tutto il computer. Inserisci un nome come Example.exe, senza percorso.</value></data><data name="CaptureJournal" xml:space="preserve"><value>Cronologia delle modifiche alla cattura</value></data><data name="CaptureNoJournal" xml:space="preserve"><value>Non è ancora registrata alcuna modifica alla cattura. Dopo averla configurata, torna qui per esaminare la modifica o ripristinare l’impostazione precedente.</value></data><data name="CaptureJournalRow" xml:space="preserve"><value>{0} · {1} · {2} · Ripristino: {3}</value></data><data name="CaptureActionConfigure" xml:space="preserve"><value>Configura cattura</value></data><data name="CaptureActionRestore" xml:space="preserve"><value>Ripristina cattura</value></data><data name="CaptureJournalDetails" xml:space="preserve"><value>Dettagli</value></data><data name="CapturePrevious" xml:space="preserve"><value>Stato precedente</value></data><data name="CaptureRequested" xml:space="preserve"><value>Stato richiesto</value></data><data name="CaptureObserved" xml:space="preserve"><value>Stato osservato</value></data><data name="CaptureRequestedValue" xml:space="preserve"><value>Tipo {0}, massimo {1}, cartella {2}</value></data><data name="CaptureObservedValue" xml:space="preserve"><value>Tipo {0}, massimo {1}, cartella {2}</value></data><data name="CaptureObservedUnavailable" xml:space="preserve"><value>Non osservato</value></data><data name="CaptureStateValue" xml:space="preserve"><value>{0}; tipo {1}; massimo {2}</value></data><data name="CapturePresent" xml:space="preserve"><value>Presente</value></data><data name="CaptureAbsent" xml:space="preserve"><value>Assente</value></data><data name="CaptureUnavailable" xml:space="preserve"><value>I controlli di cattura non sono disponibili per questo servizio.</value></data><data name="CaptureRestore" xml:space="preserve"><value>Ripristina</value></data><data name="CaptureConfirmRestore" xml:space="preserve"><value>Conferma ripristino</value></data><data name="CaptureRestoreWarning" xml:space="preserve"><value>Ripristinare la precedente impostazione di cattura registrata? FaultWitness verificherà che l’impostazione corrente corrisponda ancora alla modifica registrata prima di ripristinare.</value></data><data name="CaptureResultSuccess" xml:space="preserve"><value>Completata</value></data><data name="CaptureResultPending" xml:space="preserve"><value>La modifica non è stata verificata. Aggiorna per controllare se l’impostazione precedente può essere ripristinata.</value></data><data name="CaptureResultAccessDenied" xml:space="preserve"><value>Windows ha negato l’autorizzazione. Controlla la richiesta di amministratore e riprova.</value></data><data name="CaptureResultInvalidRequest" xml:space="preserve"><value>Richiesta non valida</value></data><data name="CaptureResultUnexpectedCurrentState" xml:space="preserve"><value>L’impostazione è cambiata. Aggiorna ed esaminala prima di riprovare.</value></data><data name="CaptureResultUnsupportedConfiguration" xml:space="preserve"><value>Configurazione non supportata</value></data><data name="CaptureResultApplyFailed" xml:space="preserve"><value>Non è stato possibile applicare l’impostazione di cattura. Aggiorna per controllarne lo stato corrente.</value></data><data name="CaptureResultVerificationFailed" xml:space="preserve"><value>Non è stato possibile verificare l’impostazione risultante. Aggiorna ed esamina lo stato della cattura prima di apportare un’altra modifica.</value></data><data name="CaptureResultRollbackFailed" xml:space="preserve"><value>Non è stato possibile ripristinare l’impostazione precedente. Aggiorna per controllarne lo stato corrente.</value></data><data name="CaptureResultRegistryUnavailable" xml:space="preserve"><value>Non è stato possibile leggere le impostazioni di cattura di Windows. Aggiorna per riprovare.</value></data><data name="CaptureResultUnsupportedPlatform" xml:space="preserve"><value>Piattaforma non supportata</value></data><data name="CaptureResultCancelledByUser" xml:space="preserve"><value>Annullata</value></data><data name="CaptureResultAlreadyRestored" xml:space="preserve"><value>Già ripristinata</value></data><data name="CaptureArchitectureConfirmation" xml:space="preserve"><value>Confermo che questo eseguibile corrisponde all’architettura nativa del computer. Le applicazioni a 32 bit su Windows a 64 bit non sono ancora supportate.</value></data><data name="CaptureLastResultValue" xml:space="preserve"><value>Ultima azione: {0}</value></data><data name="CaptureNoResult" xml:space="preserve"><value>Nessun risultato attuale di configurazione o ripristino.</value></data>
-<data name="CaptureStateUnsupportedConfiguration" xml:space="preserve"><value>Configurazione non supportata</value></data><data name="CaptureRequiresAdministrator" xml:space="preserve"><value>Richiede autorizzazione amministratore.</value></data><data name="CaptureRestoreAvailable" xml:space="preserve"><value>È possibile richiedere il ripristino; restano necessari i controlli di sicurezza.</value></data><data name="CaptureRestoreUnavailable" xml:space="preserve"><value>Ripristino non disponibile</value></data><data name="CaptureLastResult" xml:space="preserve"><value>Ultima azione</value></data><data name="CaptureResultHelperUnavailable" xml:space="preserve"><value>Il componente di acquisizione è mancante o incompleto. Reinstallare questa versione di FaultWitness.</value></data><data name="CaptureResultHelperIncompatible" xml:space="preserve"><value>Il componente di acquisizione non corrisponde a questa versione o architettura. Reinstallare questa versione di FaultWitness.</value></data><data name="CaptureShowMore" xml:space="preserve"><value>Mostra modifiche meno recenti e opzioni di ripristino</value></data><data name="CaptureRestoreHelp" xml:space="preserve"><value>Ripristina restituisce l’impostazione precedente registrata. Non elimina i file catturati e viene bloccato se un’altra modifica impedisce un ripristino sicuro.</value></data><data name="HistoryEmptyTitle" xml:space="preserve"><value>Nessuna analisi salvata.</value></data><data name="RecentAnalysisGuide" xml:space="preserve"><value>Esamina i record diagnostici supportati di Windows nel periodo selezionato. I risultati dipendono dai record conservati da Windows e dalle fonti che FaultWitness ha potuto esaminare.</value></data><data name="ReadinessEmptyHelp" xml:space="preserve"><value>Scegli Verifica le fonti diagnostiche per vedere quali fonti di prova sono disponibili. Questa operazione non misura lo stato del PC e non modifica le impostazioni.</value></data><data name="AroundAnalysisGuide" xml:space="preserve"><value>Scegli la data locale e l’ora approssimativa dell’arresto anomalo o del blocco. FaultWitness esamina i record prima e dopo quell’ora, quindi mostra gli incidenti correlati e le prove di supporto.</value></data><data name="CapturePreviewGuide" xml:space="preserve"><value>Anteprima legge l’impostazione corrente. Configura cattura chiede a Windows di conservare fino a tre piccoli file dump dell’arresto anomalo per questa applicazione; la cattura riuscita non è garantita.</value></data>  <data name="AnalyzeSelectedPeriod" xml:space="preserve"><value>Esamina gli incidenti nel periodo selezionato</value></data>
+<data name="CaptureStateUnsupportedConfiguration" xml:space="preserve"><value>Configurazione non supportata</value></data><data name="CaptureRequiresAdministrator" xml:space="preserve"><value>Richiede autorizzazione amministratore.</value></data><data name="CaptureRestoreAvailable" xml:space="preserve"><value>È possibile richiedere il ripristino; restano necessari i controlli di sicurezza.</value></data><data name="CaptureRestoreUnavailable" xml:space="preserve"><value>Ripristino non disponibile</value></data><data name="CaptureLastResult" xml:space="preserve"><value>Ultima azione</value></data><data name="CaptureResultHelperUnavailable" xml:space="preserve"><value>Il componente di acquisizione è mancante o incompleto. Reinstallare questa versione di FaultWitness.</value></data><data name="CaptureResultHelperIncompatible" xml:space="preserve"><value>Il componente di acquisizione non corrisponde a questa versione o architettura. Reinstallare questa versione di FaultWitness.</value></data><data name="CaptureShowMore" xml:space="preserve"><value>Mostra modifiche meno recenti e opzioni di ripristino</value></data><data name="CaptureRestoreHelp" xml:space="preserve"><value>Ripristina restituisce l’impostazione precedente registrata. Non elimina i file catturati e viene bloccato se un’altra modifica impedisce un ripristino sicuro.</value></data><data name="HistoryEmptyTitle" xml:space="preserve"><value>Nessuna analisi salvata.</value></data><data name="RecentAnalysisGuide" xml:space="preserve"><value>Esamina i dati diagnostici disponibili per il periodo scelto. I risultati dipendono dai dati conservati dal sistema e dalle fonti che FaultWitness ha potuto leggere.</value></data><data name="ReadinessEmptyHelp" xml:space="preserve"><value>Scegli Verifica le fonti diagnostiche per vedere quali fonti di prova sono disponibili. Questa operazione non misura lo stato del PC e non modifica le impostazioni.</value></data><data name="AroundAnalysisGuide" xml:space="preserve"><value>Scegli la data locale e l’ora approssimativa dell’arresto anomalo o del blocco. FaultWitness esamina i record prima e dopo quell’ora, quindi mostra gli incidenti correlati e le prove di supporto.</value></data><data name="CapturePreviewGuide" xml:space="preserve"><value>Anteprima legge l’impostazione corrente. Configura cattura chiede a Windows di conservare fino a tre piccoli file dump dell’arresto anomalo per questa applicazione; la cattura riuscita non è garantita.</value></data>  <data name="AnalyzeSelectedPeriod" xml:space="preserve"><value>Esamina gli incidenti nel periodo selezionato</value></data>
   <data name="ProductScope" xml:space="preserve"><value>FaultWitness esamina i record diagnostici supportati per il periodo selezionato. Non valuta lo stato generale del PC né la manutenzione.</value></data>
   <data name="NoSupportedIncidents" xml:space="preserve"><value>Nei record esaminati per {0} non sono stati trovati incidenti di stabilità supportati.</value></data>
   <data name="NoSupportedIncidentsImported" xml:space="preserve"><value>Nei record importati non sono stati trovati incidenti di stabilità supportati.</value></data>
   <data name="NoPriorityIncidents" xml:space="preserve"><value>Per {0} non sono stati trovati incidenti che richiedano attenzione o che sia utile conoscere.</value></data>
   <data name="NoPriorityIncidentsImported" xml:space="preserve"><value>Nei record importati non sono stati trovati incidenti che richiedano attenzione o che sia utile conoscere.</value></data>
-  <data name="QuietResultCaution" xml:space="preserve"><value>Non è un controllo generale dello stato del PC. Un risultato senza incidenti rilevanti non dimostra che non si sia verificata instabilità al di fuori dei record supportati. Restano validi i limiti delle fonti e della copertura.</value></data>
+  <data name="QuietResultCaution" xml:space="preserve"><value>Il controllo riguarda solo i dati disponibili. Un problema non registrato può sfuggire.</value></data>
   <data name="BackgroundEntriesCount" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="CoverageLimitSummary" xml:space="preserve"><value>Limiti della copertura:</value></data>
   <data name="ImportScope" xml:space="preserve"><value>FaultWitness esamina solo i record diagnostici supportati nei file selezionati. Non valuta lo stato generale del PC né la manutenzione.</value></data>
@@ -500,13 +501,479 @@
   <data name="IncidentComponentValue" xml:space="preserve"><value>Componente nel record: {0}</value></data>
   <data name="IncidentIdentityUnknown" xml:space="preserve"><value>Applicazione / processo / componente: non accertato da questo record.</value></data>
   <data name="IncidentServiceValue" xml:space="preserve"><value>Servizio nel record: {0}</value></data>
-  <data name="IncidentRecordedAt" xml:space="preserve"><value>Windows ha registrato questo evento alle: {0}</value></data>
+  <data name="IncidentRecordedAt" xml:space="preserve"><value>Registrato il {0}</value></data>
   <data name="AnalysisCompleteLimited" xml:space="preserve"><value>Analisi completata con limiti nelle fonti</value></data>
-  <data name="BackgroundProcessGuidance" xml:space="preserve"><value>Windows può registrare eventi relativi ad applicazioni, servizi e processi in background anche quando non stai usando attivamente il PC. FaultWitness riporta l&apos;evento registrato; non accerta che il processo fosse in primo piano.</value></data>
-  <data name="BackgroundOnlyExplanation" xml:space="preserve"><value>Sono stati trovati record di contesto, ma nessuno corrisponde alla classificazione attuale di un incidente che richiede attenzione o merita una nota. Il contesto in background non dimostra un guasto.</value></data>
+  <data name="BackgroundProcessGuidance" xml:space="preserve"><value>Il sistema può registrare attività di app, servizi e processi in background anche quando sei assente. Una registrazione non dimostra che l’app fosse in primo piano.</value></data>
+  <data name="BackgroundOnlyExplanation" xml:space="preserve"><value>Questi eventi aiutano a ricostruire il contesto. Da soli non dimostrano un guasto.</value></data>
   <data name="IncidentProcessValue" xml:space="preserve"><value>Applicazione / processo nel record: {0}</value></data>
   <data name="QuietAnalysisComplete" xml:space="preserve"><value>Analisi completata</value></data>
   <data name="ReduceMotion" xml:space="preserve"><value>Riduci le animazioni</value></data>
   <data name="UseSystemBackdrop" xml:space="preserve"><value>Usa lo sfondo di sistema quando disponibile</value></data>
   <data name="ExportEmptyHelp" xml:space="preserve"><value>Esegui un'analisi per visualizzare l'anteprima, copiare o esportare un riepilogo diagnostico oscurato.</value></data>
+  <data name="DetailDiagnosticFacts" xml:space="preserve"><value>Dettagli osservati dell’errore</value></data>
+  <data name="DetailSourcesAndProvenance" xml:space="preserve"><value>Fonti e provenienza</value></data>
+  <data name="DetailApplicationExecutable" xml:space="preserve"><value>Applicazione / eseguibile</value></data>
+  <data name="DetailFaultingModule" xml:space="preserve"><value>Modulo registrato al momento dell’errore</value></data>
+  <data name="DetailExceptionCode" xml:space="preserve"><value>Codice eccezione</value></data>
+  <data name="DetailApplicationVersion" xml:space="preserve"><value>Versione applicazione</value></data>
+  <data name="DetailModuleVersion" xml:space="preserve"><value>Versione modulo</value></data>
+  <data name="DetailFaultOffset" xml:space="preserve"><value>Offset dell’errore</value></data>
+  <data name="DetailProcessId" xml:space="preserve"><value>ID processo</value></data>
+  <data name="DetailReportIdentifier" xml:space="preserve"><value>Identificativo rapporto</value></data>
+  <data name="DetailEventVersion" xml:space="preserve"><value>Versione evento</value></data>
+  <data name="DetailUtcTime" xml:space="preserve"><value>Ora UTC</value></data>
+  <data name="DiagnosticExceptionAccessViolation" xml:space="preserve"><value>Windows identifica questo codice come violazione di accesso. Descrive l’eccezione immediata, non la causa originaria.</value></data>
+  <data name="DiagnosticExceptionBreakpoint" xml:space="preserve"><value>Windows identifica questo codice come eccezione di breakpoint. Il codice da solo non spiega perché si sia verificata.</value></data>
+  <data name="DiagnosticExceptionIllegalInstruction" xml:space="preserve"><value>Windows identifica questo codice come eccezione di istruzione non valida. Il codice da solo non identifica il componente coinvolto.</value></data>
+  <data name="DiagnosticExceptionDivideByZero" xml:space="preserve"><value>Windows identifica questo codice come divisione intera per zero. Il codice da solo non identifica il componente coinvolto.</value></data>
+  <data name="DiagnosticExceptionUnknown" xml:space="preserve"><value>FaultWitness non riconosce questo codice di eccezione. Il codice da solo non permette di stabilire la causa.</value></data>
+  <data name="DiagnosticStatusObserved" xml:space="preserve"><value>Osservato</value></data>
+  <data name="DiagnosticStatusInterpretation" xml:space="preserve"><value>Interpretazione</value></data>
+  <data name="DiagnosticStatusRecommended" xml:space="preserve"><value>Verifica consigliata</value></data>
+  <data name="DiagnosticSourceRecords" xml:space="preserve"><value>Record di origine ({0})</value></data>
+  <data name="DiagnosticStatusSignificant" xml:space="preserve"><value>Problema significativo registrato</value></data>
+  <data name="GuidedSymptom" xml:space="preserve"><value>Che cosa è successo?</value></data>
+  <data name="GuidedApplication" xml:space="preserve"><value>Applicazione (facoltativa)</value></data>
+  <data name="GuidedUnknown" xml:space="preserve"><value>Altro o sconosciuto</value></data>
+  <data name="GuidedAppClosed" xml:space="preserve"><value>Chiusura improvvisa di un’applicazione</value></data>
+  <data name="GuidedAppHung" xml:space="preserve"><value>Blocco o mancata risposta</value></data>
+  <data name="GuidedGraphics" xml:space="preserve"><value>Schermata nera o problema grafico</value></data>
+  <data name="GuidedBlueScreen" xml:space="preserve"><value>Schermata blu (BSOD)</value></data>
+  <data name="GuidedRestart" xml:space="preserve"><value>Arresto o riavvio inatteso</value></data>
+  <data name="GuidedResults" xml:space="preserve"><value>Incidenti compatibili più vicini</value></data>
+  <data name="GuidedNoResults" xml:space="preserve"><value>Nessun incidente compatibile. Prova una finestra più ampia o rimuovi il filtro per applicazione.</value></data>
+  <data name="GuidedReasonTime" xml:space="preserve"><value>Registrato nella finestra scelta · {0}</value></data>
+  <data name="GuidedReasonSymptom" xml:space="preserve"><value>Compatibile con sintomo e orario · {0}</value></data>
+  <data name="GuidedOpen" xml:space="preserve"><value>Apri incidente</value></data>
+  <data name="GuidedDumpCandidates" xml:space="preserve"><value>Possibili dump: {0}. Il collegamento all’incidente è da verificare.</value></data>
+  <data name="GuidedCheckDump" xml:space="preserve"><value>Verifica quale dump appartiene all’incidente prima di usarlo per la diagnosi.</value></data>
+  <data name="GuidedReasonApplication" xml:space="preserve"><value>Corrisponde al nome dell’applicazione</value></data>
+  <data name="GuidedUnassignedReports" xml:space="preserve"><value>Rapporti di arresto da associare: {0}. I record sono compatibili con più incidenti.</value></data>
+  <data name="GuidedCheckReport" xml:space="preserve"><value>Confronta l’identificativo del rapporto e l’ora di avvio del processo prima di associarlo a un incidente.</value></data>
+  <data name="DumpHeading" xml:space="preserve"><value>Analisi locale del dump</value></data>
+  <data name="DumpAnalyze" xml:space="preserve"><value>Analizza dump</value></data>
+  <data name="DumpReading" xml:space="preserve"><value>Lettura dei metadati del dump…</value></data>
+  <data name="DumpNoArtifacts" xml:space="preserve"><value>Nessun dump compatibile trovato nei percorsi esaminati.</value></data>
+  <data name="DumpModules" xml:space="preserve"><value>Moduli caricati · dettagli locali</value></data>
+  <data name="DumpTimestamp" xml:space="preserve"><value>Orario del dump</value></data>
+  <data name="DumpProcessStart" xml:space="preserve"><value>Avvio del processo</value></data>
+  <data name="DumpExceptionAddress" xml:space="preserve"><value>Indirizzo dell’eccezione</value></data>
+  <data name="DumpThread" xml:space="preserve"><value>Thread dell’eccezione</value></data>
+  <data name="DumpFlags" xml:space="preserve"><value>Flag di acquisizione</value></data>
+  <data name="DumpNoException" xml:space="preserve"><value>Il dump non contiene uno stream di eccezione.</value></data>
+  <data name="DumpModuleCount" xml:space="preserve"><value>Moduli caricati registrati: {0}</value></data>
+  <data name="DumpNoModuleList" xml:space="preserve"><value>L’elenco dei moduli è assente.</value></data>
+  <data name="DumpThreadList" xml:space="preserve"><value>Elenco dei thread presente.</value></data>
+  <data name="DumpNoThreadList" xml:space="preserve"><value>L’elenco dei thread è assente.</value></data>
+  <data name="DumpMemoryStream" xml:space="preserve"><value>Stream di memoria indicato. La memoria non è stata esaminata.</value></data>
+  <data name="DumpNoMemoryStream" xml:space="preserve"><value>Nessuno stream di memoria indicato.</value></data>
+  <data name="DumpLimits" xml:space="preserve"><value>Un minidump può non contenere l’eccezione. La presenza di un modulo caricato non dimostra la causa. Lo stack delle chiamate, i simboli e la completezza dei dati in memoria non sono stati verificati.</value></data>
+  <data name="DumpCompareRecurrence" xml:space="preserve"><value>Se il problema si ripete, confronta eccezione, modulo e offset nei dump confermati.</value></data>
+  <data name="DumpCheckFormat" xml:space="preserve"><value>Per approfondire, usa uno strumento compatibile con questo formato.</value></data>
+  <data name="DumpFormatUnknown" xml:space="preserve"><value>Formato indeterminato</value></data>
+  <data name="DumpFormatApplication" xml:space="preserve"><value>Minidump applicativo</value></data>
+  <data name="DumpFormatKernel" xml:space="preserve"><value>Dump kernel</value></data>
+  <data name="DumpFormatLiveKernel" xml:space="preserve"><value>Dump kernel da LiveKernelReports</value></data>
+  <data name="DumpStatusRead" xml:space="preserve"><value>Metadati letti in locale.</value></data>
+  <data name="DumpStatusUnsupported" xml:space="preserve"><value>L’estrazione dei metadati non è disponibile per questo formato.</value></data>
+  <data name="DumpStatusCorrupt" xml:space="preserve"><value>Il file è troncato o contiene strutture non valide.</value></data>
+  <data name="DumpStatusTooLarge" xml:space="preserve"><value>Il file supera il limite di 1 GiB per l’analisi dei metadati.</value></data>
+  <data name="DumpStatusMissing" xml:space="preserve"><value>Il file non è più disponibile.</value></data>
+  <data name="DumpStatusAccessDenied" xml:space="preserve"><value>Windows ha negato l’accesso in lettura.</value></data>
+  <data name="DumpStatusUnavailable" xml:space="preserve"><value>Non è stato possibile aprire il file in sicurezza.</value></data>
+  <data name="DumpStatusTimedOut" xml:space="preserve"><value>La lettura ha superato il limite di tempo.</value></data>
+  <data name="DumpStatusCancelled" xml:space="preserve"><value>Analisi annullata.</value></data>
+  <data name="DumpLinkCandidate" xml:space="preserve"><value>Candidato · associazione da verificare</value></data>
+  <data name="DumpLinkSharedCandidate" xml:space="preserve"><value>Candidato condiviso · più incidenti compatibili</value></data>
+  <data name="DumpLinkConfirmed" xml:space="preserve"><value>Associazione confermata</value></data>
+  <data name="DumpLinkUnrelated" xml:space="preserve"><value>Il dump non corrisponde a questo incidente</value></data>
+<data name="ExpandNavigation" xml:space="preserve"><value>Espandi navigazione</value></data>
+<data name="CollapseNavigation" xml:space="preserve"><value>Riduci navigazione</value></data>
+  <data name="DashboardEssential" xml:space="preserve"><value>Guidata</value></data>
+  <data name="DashboardAdvanced" xml:space="preserve"><value>Tecnica</value></data>
+  <data name="DashboardGuidedSearch" xml:space="preserve"><value>Ricerca guidata incidenti</value></data>
+  <data name="DashboardRange1" xml:space="preserve"><value>24 ore</value></data>
+  <data name="DashboardRange7" xml:space="preserve"><value>7 giorni</value></data>
+  <data name="DashboardRange30" xml:space="preserve"><value>30 giorni</value></data>
+  <data name="DashboardRange90" xml:space="preserve"><value>90 giorni</value></data>
+  <data name="DashboardAnalyzeRange" xml:space="preserve"><value>Analizza {0}</value></data>
+  <data name="DashboardObservedIncidents" xml:space="preserve"><value>Incidenti osservati nell’intervallo · {0}</value></data>
+  <data name="DashboardNoIncidentsObserved" xml:space="preserve"><value>Nell’intervallo selezionato non risultano incidenti registrati.</value></data>
+  <data name="DashboardRangeExceedsAnalysis" xml:space="preserve"><value>L’intervallo selezionato supera quello analizzato ({0}–{1}). I conteggi si limitano ai dati disponibili.</value></data>
+  <data name="DashboardCountsSummary" xml:space="preserve"><value>Incidenti {0} · Gruppi {1} · Record associati {2}</value></data>
+  <data name="DashboardTrendHelp" xml:space="preserve"><value>Le barre contano gli incidenti distinti. Le etichette mostrano la copertura osservata; zero non implica copertura completa.</value></data>
+  <data name="DashboardTrendWindow" xml:space="preserve"><value>Da {0} a {1}</value></data>
+  <data name="DashboardBucketAccessible" xml:space="preserve"><value>{0}. Incidenti osservati {1}. Copertura {2}</value></data>
+  <data name="DashboardTimelineTitle" xml:space="preserve"><value>Incidenti nel tempo</value></data>
+  <data name="DashboardIncidentUnit" xml:space="preserve"><value>Incidenti distinti</value></data>
+  <data name="DashboardCategoryFilter" xml:space="preserve"><value>Filtra per categoria</value></data>
+  <data name="DashboardAccessibleTable" xml:space="preserve"><value>Tabella dati della cronologia</value></data>
+  <data name="DashboardPriorityReason" xml:space="preserve"><value>Perché richiede attenzione</value></data>
+  <data name="DashboardNextCheck" xml:space="preserve"><value>Prossimo controllo utile</value></data>
+  <data name="Health" xml:space="preserve"><value>Salute</value></data>
+  <data name="HealthPurpose" xml:space="preserve"><value>Famiglie diagnostiche, ricorrenze osservate, copertura delle fonti e limiti.</value></data>
+  <data name="HealthNotExamined" xml:space="preserve"><value>Non esaminato</value></data>
+  <data name="HealthNotExaminedHelp" xml:space="preserve"><value>Avvia un’analisi per visualizzare le famiglie diagnostiche osservate e la copertura delle fonti.</value></data>
+  <data name="HealthProblemsObserved" xml:space="preserve"><value>Rilevati problemi significativi</value></data>
+  <data name="HealthAttentionObserved" xml:space="preserve"><value>Elementi da verificare</value></data>
+  <data name="HealthInsufficient" xml:space="preserve"><value>Copertura delle fonti insufficiente</value></data>
+  <data name="HealthCovered" xml:space="preserve"><value>Nessun rilievo significativo nelle fonti coperte completamente</value></data>
+  <data name="HealthNoGroups" xml:space="preserve"><value>Nessuna famiglia diagnostica in questa analisi</value></data>
+  <data name="HealthFamilies" xml:space="preserve"><value>Famiglie diagnostiche</value></data>
+  <data name="HealthObservedSeverity" xml:space="preserve"><value>Gravità osservata</value></data>
+  <data name="HealthLastOccurrence" xml:space="preserve"><value>Ultima occorrenza</value></data>
+  <data name="HealthRecurrence" xml:space="preserve"><value>Ricorrenza osservata</value></data>
+  <data name="HealthExpandGroup" xml:space="preserve"><value>Espandi gruppo</value></data>
+  <data name="HealthCollapseGroup" xml:space="preserve"><value>Comprimi gruppo</value></data>
+  <data name="HealthSelectedFamily" xml:space="preserve"><value>Famiglia selezionata</value></data>
+  <data name="HealthOccurrenceCount" xml:space="preserve"><value>Incidenti distinti</value></data>
+  <data name="HealthRecordCount" xml:space="preserve"><value>Record associati</value></data>
+  <data name="HealthSignificant" xml:space="preserve"><value>Problema significativo</value></data>
+  <data name="HealthAttention" xml:space="preserve"><value>Attenzione</value></data>
+  <data name="DiagnosticSources" xml:space="preserve"><value>Fonti e provenienza</value></data>
+  <data name="DiagnosticLimitations" xml:space="preserve"><value>Limiti della valutazione</value></data>
+  <data name="DashboardCoverageLanes" xml:space="preserve"><value>Copertura delle fonti per intervallo</value></data>
+  <data name="DashboardSourceBucketAccessible" xml:space="preserve"><value>{0} alle {1}: {2}</value></data>
+  <data name="HealthTimelineSummary" xml:space="preserve"><value>Incidenti {0} · Occorrenze con data {1}</value></data>
+  <data name="HealthTimelineCell" xml:space="preserve"><value>{0} · Incidenti {1}</value></data>
+  <data name="DashboardTitle" xml:space="preserve"><value>Esito dell’analisi</value></data>
+  <data name="DashboardSelectedInterval" xml:space="preserve"><value>Intervallo temporale selezionato</value></data>
+  <data name="DashboardViewBucketIncidents" xml:space="preserve"><value>Vedi gli incidenti nell’intervallo</value></data>
+  <data name="DashboardPriorityFilter" xml:space="preserve"><value>Filtra per priorità</value></data>
+  <data name="DashboardSeverityDistribution" xml:space="preserve"><value>Distribuzione per gravità</value></data>
+  <data name="DashboardSelectionCurrent" xml:space="preserve"><value>Selezionato</value></data>
+  <data name="HealthCategoryFamily" xml:space="preserve"><value>Famiglia: {0}</value></data>
+  <data name="HealthFamilySummary" xml:space="preserve"><value>Incidenti nella categoria · {0}. Ogni episodio resta distinto.</value></data>
+  <data name="HealthRecurringPattern" xml:space="preserve"><value>{0} · eventi ricorrenti</value></data>
+  <data name="HealthHighestSeverity" xml:space="preserve"><value>Gravità massima registrata: {0}</value></data>
+  <data name="DashboardAdvancedTitle" xml:space="preserve"><value>Panoramica tecnica</value></data>
+  <data name="DashboardBucketPriority" xml:space="preserve"><value>Priorità massima nell’intervallo</value></data>
+  <data name="HealthAnalysisWindow" xml:space="preserve"><value>Intervallo di analisi: {0}</value></data>
+  <data name="HealthWindowDisplayed" xml:space="preserve"><value>Intervallo visualizzato: {0}</value></data>
+  <data name="HealthWindowExtended" xml:space="preserve"><value>Incidenti oltre il periodo di analisi · {0}. La copertura in quel tratto è sconosciuta.</value></data>
+  <data name="HealthWindowFromOccurrences" xml:space="preserve"><value>Intervallo di analisi non disponibile; la scala usa solo gli orari degli incidenti osservati.</value></data>
+  <data name="HealthCoverageScale" xml:space="preserve"><value>Copertura delle fonti sulla scala visualizzata: {0}</value></data>
+  <data name="HealthOccurrenceAccessible" xml:space="preserve"><value>{0}; ID incidente {1}; UTC {2}</value></data>
+  <data name="HealthMaximumSeverity" xml:space="preserve"><value>Gravità massima osservata: {0}</value></data>
+  <data name="HealthCoverageOutsideWindow" xml:space="preserve"><value>Fuori dal periodo visualizzato: {0}</value></data>
+  <data name="HealthTrendHelp" xml:space="preserve"><value>Intervalli UTC: incidenti distinti. Corsie: periodi dichiarati; zero incidenti non prova copertura completa.</value></data>
+  <data name="HealthWindowMatches" xml:space="preserve"><value>Intervallo di analisi coincidente con quello visualizzato.</value></data>
+  <data name="HealthSourceDetails" xml:space="preserve"><value>Dettagli sulla copertura delle fonti</value></data>
+  <data name="HealthCoverageSameScale" xml:space="preserve"><value>Tutte le corsie usano la scala temporale qui sopra.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Archiviazione</value></data>
+  <data name="Maintenance" xml:space="preserve"><value>Manutenzione</value></data>
+  <data name="PortableJournal" xml:space="preserve"><value>Journal di sistema</value></data>
+  <data name="PortableReports" xml:space="preserve"><value>Report diagnostici</value></data>
+  <data name="PortableLimited" xml:space="preserve"><value>Il campione dipende dai permessi e dai dati conservati.</value></data>
+  <data name="PortableUnavailable" xml:space="preserve"><value>Fonte non disponibile</value></data>
+  <data name="PortableDenied" xml:space="preserve"><value>Accesso negato</value></data>
+  <data name="PortableUnsupported" xml:space="preserve"><value>Fonte non supportata</value></data>
+  <data name="BundleTooLarge" xml:space="preserve"><value>Il report supera il limite di importazione. Apri un incidente ed esportalo singolarmente.</value></data>
+  <data name="FindProblem" xml:space="preserve"><value>Cerca un problema</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Che cosa è successo?</value></data>
+  <data name="WelcomeIntro" xml:space="preserve"><value>Un’app si è chiusa, lo schermo si è bloccato o il computer si è riavviato. Parti da quello che ricordi, anche solo l’orario.</value></data>
+  <data name="OtherPaths" xml:space="preserve"><value>Altri punti di partenza</value></data>
+  <data name="CheckRecent" xml:space="preserve"><value>Esamina gli ultimi giorni</value></data>
+  <data name="CheckRecentHelp" xml:space="preserve"><value>Scegli un periodo per cercare arresti, blocchi e riavvii.</value></data>
+  <data name="YesterdayEvening" xml:space="preserve"><value>Ieri verso le 21</value></data>
+  <data name="WidenSearch" xml:space="preserve"><value>Cerca entro un’ora</value></data>
+  <data name="SecondOccurrence" xml:space="preserve"><value>Usa il secondo passaggio a quest’ora</value></data>
+  <data name="NextPeriod" xml:space="preserve"><value>Prossima analisi</value></data>
+  <data name="LastRun" xml:space="preserve"><value>Ultima analisi</value></data>
+  <data name="ShareScope" xml:space="preserve"><value>Controlla l’anteprima prima di condividere. Nomi delle app e orari restano visibili. I dump grezzi sono esclusi.</value></data>
+  <data name="SearchReport" xml:space="preserve"><value>Cerca in questo report</value></data>
+  <data name="ShortTimeSearch" xml:space="preserve"><value>Orario indicativo</value></data>
+  <data name="CriticalContext" xml:space="preserve"><value>Da verificare per primo</value></data>
+  <data name="PriorityWhy" xml:space="preserve"><value>Prima gli eventi con priorità più alta, poi i più recenti.</value></data>
+  <data name="NewReview" xml:space="preserve"><value>Nuova analisi</value></data>
+  <data name="HistoryOrigin" xml:space="preserve"><value>Salvato su questo computer</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Premi {0} per cercare un problema. Con Esc torni dal dettaglio. Puoi usare la tabella del grafico con la tastiera.</value></data>
+  <data name="LicenseFiles" xml:space="preserve"><value>Consulta LICENSE e THIRD-PARTY-NOTICES.txt nella cartella del pacchetto per i termini delle licenze.</value></data>
+  <data name="RemoveImport" xml:space="preserve"><value>Rimuovi dall’elenco</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Panoramica del report</value></data>
+  <data name="ReportAdvanced" xml:space="preserve"><value>Analisi del report</value></data>
+  <data name="DashboardScopeFilters" xml:space="preserve"><value>Filtri degli incidenti</value></data>
+  <data name="SelectedOccurrencesFilter" xml:space="preserve"><value>Solo incidenti selezionati</value></data>
+  <data name="TimelineCalendar" xml:space="preserve"><value>Per giorno locale · cambio a mezzanotte</value></data>
+  <data name="TimelineFixedHours" xml:space="preserve"><value>Durata fissa · {0} intervalli da {1} h</value></data>
+  <data name="TimelineFixed" xml:space="preserve"><value>Periodo diviso in {0} intervalli uguali</value></data>
+  <data name="TimelinePoint" xml:space="preserve"><value>Un solo istante</value></data>
+  <data name="TimelineFiltered" xml:space="preserve"><value>Incidenti distinti dopo i filtri</value></data>
+  <data name="TimelineBarGuide" xml:space="preserve"><value>Una barra può riunire più incidenti. Zero non garantisce una copertura completa.</value></data>
+  <data name="TimelineCoverageScale" xml:space="preserve"><value>Stessa scala temporale del grafico</value></data>
+  <data name="CompareCrashes" xml:space="preserve"><value>Confronta i due arresti</value></data>
+  <data name="CompareNext" xml:space="preserve"><value>Confronta con l’arresto successivo</value></data>
+  <data name="ComparePrevious" xml:space="preserve"><value>Confronta con l’arresto precedente</value></data>
+  <data name="CompareSame" xml:space="preserve"><value>Uguale</value></data>
+  <data name="CompareChanged" xml:space="preserve"><value>Diverso</value></data>
+  <data name="CompareUnknown" xml:space="preserve"><value>Non confrontabile</value></data>
+  <data name="CompareMatch" xml:space="preserve"><value>Versioni, modulo e codice coincidono nei due arresti. La causa resta da accertare.</value></data>
+  <data name="CompareSeparate" xml:space="preserve"><value>Nei due arresti a confronto, i nomi dell’app e del modulo coincidono, ma le firme sono diverse. Una causa comune resta da dimostrare.</value></data>
+  <data name="CompareChanges" xml:space="preserve"><value>Alcuni dati del gruppo differiscono. Una causa comune resta da dimostrare.</value></data>
+  <data name="ComparePartial" xml:space="preserve"><value>Alcuni valori mancano o sono discordanti. Una causa comune resta da dimostrare.</value></data>
+  <data name="CompareCheckChange" xml:space="preserve"><value>I codici eccezione sono diversi. Verifica separatamente le fonti di ciascun codice.</value></data>
+  <data name="CompareCheckSources" xml:space="preserve"><value>Apri le fonti dei singoli arresti per verificare i campi incerti.</value></data>
+  <data name="CompareCheckContext" xml:space="preserve"><value>Verifica se la stessa azione ha preceduto entrambi gli arresti. In tal caso, indica i passaggi nel report.</value></data>
+  <data name="CompareCheckVersion" xml:space="preserve"><value>Verifica quali passaggi si ripetono prima dei due arresti. Segnala entrambe le versioni all’assistenza.</value></data>
+  <data name="CompareVersionChange" xml:space="preserve"><value>{0} diversa, da {1} a {2}. La variazione da sola non spiega l’arresto.</value></data>
+  <data name="TrackSelected" xml:space="preserve"><value>Selezionato</value></data>
+  <data name="TrackPeer" xml:space="preserve"><value>A confronto</value></data>
+  <data name="TrackPair" xml:space="preserve"><value>Stessa app e stessa firma di arresto nel report.</value></data>
+  <data name="TrackRelated" xml:space="preserve"><value>Stessa app e stesso modulo, firme distinte.</value></data>
+  <data name="TrackOutside" xml:space="preserve"><value>Risultati della ricerca · {0}. L’altro arresto è nello stesso report, fuori dai risultati.</value></data>
+  <data name="TrackInside" xml:space="preserve"><value>Entrambi gli arresti rientrano nella ricerca.</value></data>
+  <data name="TrackChoose" xml:space="preserve"><value>Scegli un altro arresto · {0} disponibili</value></data>
+  <data name="TrackTimeline" xml:space="preserve"><value>Ricostruisci l’episodio</value></data>
+  <data name="TrackFor" xml:space="preserve"><value>Indizi a favore</value></data>
+  <data name="TrackAgainst" xml:space="preserve"><value>Indizi contrari e limiti</value></data>
+  <data name="TrackCriteria" xml:space="preserve"><value>Ipotesi e prove</value></data>
+  <data name="TrackFollow" xml:space="preserve"><value>Segui questo problema</value></data>
+  <data name="TrackResume" xml:space="preserve"><value>Confronta le sessioni</value></data>
+  <data name="TrackLocalOnly" xml:space="preserve"><value>Report importato · Puoi seguire solo problemi osservati su questo computer.</value></data>
+  <data name="TrackCheck" xml:space="preserve"><value>Esamina le prove</value></data>
+  <data name="PolishUiBuildId" xml:space="preserve"><value>Identificativo della build</value></data>
+  <data name="PolishUiCopyBuild" xml:space="preserve"><value>Copia identificativo</value></data>
+  <data name="PolishUiBuildCopied" xml:space="preserve"><value>Identificativo della build copiato.</value></data>
+  <data name="PolishUiBuildCopyUnavailable" xml:space="preserve"><value>Appunti non disponibili. Seleziona e copia l’identificativo qui sopra.</value></data>
+  <data name="PolishUiExportVisible" xml:space="preserve"><value>Nell’anteprima restano visibili i nomi delle app e gli orari degli incidenti.</value></data>
+  <data name="DxAnchor" xml:space="preserve"><value>Registrazione di riferimento per questo episodio.</value></data>
+  <data name="DxLinked" xml:space="preserve"><value>Altra registrazione dello stesso episodio.</value></data>
+  <data name="DxDerived" xml:space="preserve"><value>Copia derivata dalla stessa osservazione.</value></data>
+  <data name="DxContext" xml:space="preserve"><value>Evento di contesto vicino all’episodio. Il suo ruolo resta incerto.</value></data>
+  <data name="DxReportTime" xml:space="preserve"><value>Ora di registrazione del rapporto. Il guasto può essere precedente.</value></data>
+  <data name="DxFileTime" xml:space="preserve"><value>Ora di scrittura del file. L’ora del guasto è ignota.</value></data>
+  <data name="DxDumpTime" xml:space="preserve"><value>Ora di acquisizione da un dump associato a questo episodio.</value></data>
+  <data name="DxTimeline" xml:space="preserve"><value>Cronologia dell’episodio</value></data>
+  <data name="DxCompared" xml:space="preserve"><value>Altri arresti confrontabili nel rapporto: {0}</value></data>
+  <data name="DxConflict" xml:space="preserve"><value>Le fonti discordano sui dettagli dell’arresto. L’attribuzione resta aperta.</value></data>
+  <data name="DxEarlierBuild" xml:space="preserve"><value>Stesso modulo, versione del modulo ed eccezione già nella versione precedente dell’app. La frequenza può essere cambiata. La causa resta aperta.</value></data>
+  <data name="DxBuildEffect" xml:space="preserve"><value>Il cambio di versione potrebbe influire sulla frequenza degli arresti.</value></data>
+  <data name="DxBuildWhy" xml:space="preserve"><value>Prove comparabili con entrambe le versioni possono rivelare una variazione della frequenza. I soli arresti non indicano il numero di sessioni.</value></data>
+  <data name="DxSharedGraphics" xml:space="preserve"><value>Applicazioni diverse si sono arrestate vicino a timeout grafici distinti con lo stesso codice e produttore.</value></data>
+  <data name="DxCheckGraphics" xml:space="preserve"><value>Confronta le versioni del driver e il carico di lavoro in questi episodi.</value></data>
+  <data name="DxGraphicsWhy" xml:space="preserve"><value>Un segnale ripetuto in app diverse giustifica un controllo della parte grafica condivisa. Un singolo timeout non identifica un componente guasto.</value></data>
+  <data name="DxNoControls" xml:space="preserve"><value>Il rapporto non documenta sessioni comparabili senza sintomi.</value></data>
+  <data name="DxPowerWhy" xml:space="preserve"><value>Un codice di arresto precedente all’avvio restringerebbe la ricerca. Il solo record di avvio lascia aperta la causa.</value></data>
+  <data name="DxHangWhy" xml:space="preserve"><value>Una risposta successiva dallo stesso processo indicherebbe una ripresa. Un arresto corrispondente documenterebbe una chiusura successiva.</value></data>
+  <data name="DxReviewWhy" xml:space="preserve"><value>Episodi indipendenti concordanti possono restringere le spiegazioni. Dati mancanti o discordanti lasciano aperta la causa.</value></data>
+  <data name="TrackTitle" xml:space="preserve"><value>Verifica nel tempo</value></data>
+  <data name="TrackOffer" xml:space="preserve"><value>Confronta le prove prima e dopo una modifica. Scegli una sola app e ripeti la stessa attività. L’osservazione parte solo se la richiedi.</value></data>
+  <data name="TrackPrivacy" xml:space="preserve"><value>Le risposte restano private fino a {0} giorni. Il report dell’incidente può mostrare app e orario.</value></data>
+  <data name="TrackEphemeral" xml:space="preserve"><value>Prove solo in memoria fino alla chiusura. Il report dell’incidente può mostrare app e orario.</value></data>
+  <data name="TrackBegin" xml:space="preserve"><value>Inizia la verifica</value></data>
+  <data name="TrackBefore" xml:space="preserve"><value>Prima della modifica</value></data>
+  <data name="TrackAfter" xml:space="preserve"><value>Dopo la modifica</value></data>
+  <data name="TrackSince" xml:space="preserve"><value>Dall’inizio della verifica</value></data>
+  <data name="TrackRate" xml:space="preserve"><value>Prove con almeno un riscontro / prove valutabili</value></data>
+  <data name="TrackInsufficient" xml:space="preserve"><value>Dati insufficienti</value></data>
+  <data name="TrackRecurs" xml:space="preserve"><value>Ricorre</value></data>
+  <data name="TrackNotObserved" xml:space="preserve"><value>Finora non osservato</value></data>
+  <data name="TrackUnreliable" xml:space="preserve"><value>Confronto non attendibile</value></data>
+  <data name="TrackNoSession" xml:space="preserve"><value>Manca una nuova prova. Ripeti la stessa attività.</value></data>
+  <data name="TrackShortExposure" xml:space="preserve"><value>La nuova prova è finita prima del primo errore osservato. È presto per dire se il problema è risolto.</value></data>
+  <data name="TrackNoBaseline" xml:space="preserve"><value>Serve una prova comparabile con un errore registrato prima della modifica.</value></data>
+  <data name="TrackCoverageMismatch" xml:space="preserve"><value>Controlla attività, durata, versione e fonti disponibili. Le prove non sono confrontabili.</value></data>
+  <data name="TrackMultipleChanges" xml:space="preserve"><value>Sono cambiate più cose insieme. Prova una modifica alla volta.</value></data>
+  <data name="TrackDifferentError" xml:space="preserve"><value>È comparso un errore diverso. Lo teniamo distinto dal problema iniziale.</value></data>
+  <data name="TrackMatchingError" xml:space="preserve"><value>Un record successivo corrisponde al problema iniziale. La causa resta da accertare.</value></data>
+  <data name="TrackComparableSessions" xml:space="preserve"><value>Lo stesso errore non è riapparso nelle prove comparabili. Ripeti la prova per verificarlo ancora.</value></data>
+  <data name="TrackReportedSymptom" xml:space="preserve"><value>Hai segnalato un sintomo. Manca ancora un riscontro tecnico compatibile.</value></data>
+  <data name="TrackIncomplete" xml:space="preserve"><value>Una prova incompleta non conferma che tutto abbia funzionato.</value></data>
+  <data name="TrackConflictingEvidence" xml:space="preserve"><value>I record e la tua risposta non concordano. Controlla gli orari.</value></data>
+  <data name="TrackUnknownSignature" xml:space="preserve"><value>È stato registrato un altro episodio. La firma non basta per identificarlo.</value></data>
+  <data name="DxCompareRuns" xml:space="preserve"><value>Confronta le sessioni con le due versioni dell’app in condizioni simili.</value></data>
+  <data name="DxGraphicsHypothesis" xml:space="preserve"><value>Una condizione grafica comune potrebbe contribuire a entrambi gli episodi.</value></data>
+  <data name="DxNoPeer" xml:space="preserve"><value>Nei record di questo rapporto non sono stati trovati altri arresti confrontabili.</value></data>
+  <data name="DxReviewNextRun" xml:space="preserve"><value>Confronta i passaggi prima dell’arresto con quelli della prossima sessione osservata.</value></data>
+  <data name="TrackActivity" xml:space="preserve"><value>Attività</value></data>
+  <data name="TrackUsual" xml:space="preserve"><value>Uso abituale</value></data>
+  <data name="TrackStartup" xml:space="preserve"><value>Avvio dell’app</value></data>
+  <data name="TrackWorkload" xml:space="preserve"><value>Sotto carico</value></data>
+  <data name="TrackNewTrial" xml:space="preserve"><value>Nuova prova</value></data>
+  <data name="TrackGuided" xml:space="preserve"><value>Inizia prova guidata</value></data>
+  <data name="TrackManual" xml:space="preserve"><value>Prova guidata</value></data>
+  <data name="TrackManualHelp" xml:space="preserve"><value>Tieni attivo il timer solo mentre usi l’app. Nessun accesso ai processi.</value></data>
+  <data name="TrackObserve" xml:space="preserve"><value>Osserva la prossima sessione</value></data>
+  <data name="TrackConsent" xml:space="preserve"><value>Solo un nuovo processo con nome {0}. Controllo ogni 2 secondi per 30 minuti al massimo. Registra inizio, fine, versione e stato di uscita se disponibili. Nessuna lettura della memoria. Uscendo dalla pagina interrompi l’osservazione.</value></data>
+  <data name="TrackStart" xml:space="preserve"><value>Avvia osservazione</value></data>
+  <data name="TrackWaiting" xml:space="preserve"><value>In attesa che tu avvii {0}</value></data>
+  <data name="TrackRunning" xml:space="preserve"><value>Osservazione di {0} in corso</value></data>
+  <data name="TrackStop" xml:space="preserve"><value>Interrompi osservazione</value></data>
+  <data name="TrackFinish" xml:space="preserve"><value>Termina prova</value></data>
+  <data name="TrackOutcome" xml:space="preserve"><value>Com’è andata la prova?</value></data>
+  <data name="TrackRecall" xml:space="preserve"><value>Cosa ricordi dell’episodio iniziale?</value></data>
+  <data name="TrackUnknown" xml:space="preserve"><value>Non ricordo</value></data>
+  <data name="TrackCompleted" xml:space="preserve"><value>Conclusa regolarmente</value></data>
+  <data name="TrackClosed" xml:space="preserve"><value>Si è chiusa solo l’app</value></data>
+  <data name="TrackHung" xml:space="preserve"><value>L’app si è bloccata</value></data>
+  <data name="TrackRestarted" xml:space="preserve"><value>Il computer si è riavviato</value></data>
+  <data name="TrackReported" xml:space="preserve"><value>La tua risposta</value></data>
+  <data name="TrackRegularExit" xml:space="preserve"><value>Uscita con codice zero</value></data>
+  <data name="TrackNonzeroExit" xml:space="preserve"><value>Codice di uscita diverso da zero</value></data>
+  <data name="TrackProcess" xml:space="preserve"><value>Osservazione del processo</value></data>
+  <data name="TrackMark" xml:space="preserve"><value>Annota una modifica</value></data>
+  <data name="TrackSettings" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="TrackVersion" xml:space="preserve"><value>Versione dell’app</value></data>
+  <data name="TrackOther" xml:space="preserve"><value>Altra modifica</value></data>
+  <data name="TrackMultiple" xml:space="preserve"><value>Ho cambiato più cose insieme</value></data>
+  <data name="TrackSave" xml:space="preserve"><value>Salva</value></data>
+  <data name="TrackRemove" xml:space="preserve"><value>Termina e rimuovi l’indagine</value></data>
+  <data name="TrackDelete" xml:space="preserve"><value>Rimuovere i dati delle prove? La cronologia delle analisi rimane disponibile.</value></data>
+  <data name="TrackReview" xml:space="preserve"><value>Rivedi le prove</value></data>
+  <data name="TrackNoRead" xml:space="preserve"><value>Nessuna rilevazione dei moduli nelle prove. Un dump di arresto da solo non rivela quali fossero presenti durante l’uso normale.</value></data>
+  <data name="TrackImpact" xml:space="preserve"><value>Primo errore dopo {0} · Prova più lunga dopo la modifica {1}</value></data>
+  <data name="TrackScan" xml:space="preserve"><value>Verifica i record locali</value></data>
+  <data name="TrackScanHelp" xml:space="preserve"><value>In Analizza scegli il periodo delle prove. La prossima analisi locale aggiorna l’indagine. I dati importati restano separati.</value></data>
+  <data name="TrackBusy" xml:space="preserve"><value>Stai già seguendo un altro problema. Termina l’indagine prima di iniziarne una nuova.</value></data>
+  <data name="TrackNewer" xml:space="preserve"><value>Prove più recenti</value></data>
+  <data name="TrackOlder" xml:space="preserve"><value>Prove precedenti</value></data>
+  <data name="TrackVerified" xml:space="preserve"><value>Riscontro compatibile</value></data>
+  <data name="TrackChanged" xml:space="preserve"><value>Errore diverso</value></data>
+  <data name="TrackSaveError" xml:space="preserve"><value>Passaggio non salvato. Controlla il profilo e gli orari delle prove.</value></data>
+  <data name="TrackTimedOut" xml:space="preserve"><value>Osservazione incompleta. Puoi usare la prova guidata.</value></data>
+  <data name="TrackElapsed" xml:space="preserve"><value>Durata</value></data>
+  <data name="TrackBoundary" xml:space="preserve"><value>Dal {0} · {1}</value></data>
+  <data name="DxResourceHypothesis" xml:space="preserve"><value>La memoria disponibile ridotta potrebbe aver contribuito al sintomo.</value></data>
+  <data name="DxResourceCheck" xml:space="preserve"><value>Verifica se in una sessione simile senza il sintomo è comparso lo stesso avviso di memoria insufficiente.</value></data>
+  <data name="DxResourceWhy" xml:space="preserve"><value>L’avviso ha preceduto questo sintomo. Se compare anche in sessioni comparabili senza sintomi, il legame si indebolisce. La pressione sulla memoria da sola non identifica RAM difettosa.</value></data>
+  <data name="DxEventTime" xml:space="preserve"><value>Ora dell’evento indicata nel rapporto di errore.</value></data>
+  <data name="DxStopCode" xml:space="preserve"><value>Codice di arresto registrato</value></data>
+  <data name="DxStopConflict" xml:space="preserve"><value>I codici di arresto registrati sono discordanti. Verifica quale record appartiene a questo riavvio.</value></data>
+  <data name="DxBeforeRestart" xml:space="preserve"><value>Esamina gli eventi immediatamente precedenti all’avvio.</value></data>
+  <data name="DxStopWhy" xml:space="preserve"><value>Il codice identifica una classe di arresti di sistema. Un codice corrispondente in un arresto indipendente restringe i rapporti da esaminare.</value></data>
+  <data name="DxHangCheck" xml:space="preserve"><value>Verifica se lo stesso processo ha ripreso a rispondere o si è chiuso in seguito.</value></data>
+  <data name="PolishUiBarIncident" xml:space="preserve"><value>Incidente indicato sull’asse · {0}</value></data>
+  <data name="TrackTooBrief" xml:space="preserve"><value>Troppo breve</value></data>
+  <data name="TrackChangeLogged" xml:space="preserve"><value>Modifica annotata</value></data>
+  <data name="SignalSystemLog" xml:space="preserve"><value>Registro Sistema di Windows</value></data>
+  <data name="SignalInventory" xml:space="preserve"><value>Inventario della sessione</value></data>
+  <data name="SignalModule" xml:space="preserve"><value>Presenza del modulo rilevato</value></data>
+  <data name="SignalDisplay" xml:space="preserve"><value>Ripristino del driver video (4101)</value></data>
+  <data name="SignalCounts" xml:space="preserve"><value>Arresti o blocchi corrispondenti: presente in {0}/{1} sessioni misurate. Sessioni completate: presente in {2}/{3} misurate.</value></data>
+  <data name="SignalShared" xml:space="preserve"><value>Era presente in tutte le sessioni misurate di entrambi i gruppi, quindi la sua presenza distingue poco i guasti.</value></data>
+  <data name="SignalComparable" xml:space="preserve"><value>I conteggi riguardano sessioni comparabili. Non dimostrano una causa.</value></data>
+  <data name="SignalUnknown" xml:space="preserve"><value>Mancano misurazioni comparabili nei due gruppi. Una sessione non misurata non documenta l’assenza del segnale.</value></data>
+  <data name="TrackSeparate" xml:space="preserve"><value>Apri un report alla volta per tenere separati i dati di computer diversi.</value></data>
+  <data name="TrackScopeNote" xml:space="preserve"><value>Confronto nell’analisi originale. Gli altri episodi sono esclusi da questa esportazione.</value></data>
+  <data name="TrackPreparing" xml:space="preserve"><value>Preparazione dell’anteprima…</value></data>
+  <data name="TrackAlreadyChecked" xml:space="preserve"><value>Verifica eseguita</value></data>
+  <data name="TrialLive" xml:space="preserve"><value>Prova in corso</value></data>
+  <data name="TrialLast" xml:space="preserve"><value>Ultimo esito consolidato · {0}</value></data>
+  <data name="TrialIn" xml:space="preserve"><value>Inclusa</value></data>
+  <data name="TrialOut" xml:space="preserve"><value>Esclusa</value></data>
+  <data name="TrialNoLaunch" xml:space="preserve"><value>Avvio non verificato</value></data>
+  <data name="TrialOther" xml:space="preserve"><value>Periodo o condizioni diversi</value></data>
+  <data name="TrialSample" xml:space="preserve"><value>Campione ridotto. La causa resta aperta.</value></data>
+  <data name="TrialLead" xml:space="preserve"><value>È un indizio, presente solo prima dei guasti. Ripeti l’attività e controlla se l’avviso ricompare.</value></data>
+  <data name="TrialLate" xml:space="preserve"><value>Al momento del guasto o dopo · escluso</value></data>
+  <data name="TrialMissing" xml:space="preserve"><value>Verifica la copertura del registro Sistema nelle sessioni regolari.</value></data>
+  <data name="TrialShared" xml:space="preserve"><value>Confronta i codici eccezione degli arresti.</value></data>
+  <data name="TrialDisplay" xml:space="preserve"><value>Display 4101 · prima del guasto o durante l’uso regolare</value></data>
+  <data name="SignalFailed" xml:space="preserve"><value>Con guasto</value></data>
+  <data name="SignalRegular" xml:space="preserve"><value>Regolari</value></data>
+  <data name="SignalFirst" xml:space="preserve"><value>Primo errore dopo {0}</value></data>
+  <data name="DxStopSingle" xml:space="preserve"><value>Un solo arresto con codice nel report. Apri la sequenza e controlla i record precedenti all’evento 41.</value></data>
+  <data name="DxBootGap" xml:space="preserve"><value>L’evento 41 è registrato al riavvio. L’ora esatta del guasto è ignota. La vicinanza del record WHEA non prova che lo abbia preceduto o causato.</value></data>
+  <data name="DxBreakpointApp" xml:space="preserve"><value>Il breakpoint è nell’eseguibile. Una libreria elencata nel dump era caricata. Non sappiamo se fosse presente anche nelle sessioni regolari.</value></data>
+  <data name="DxOriginAsk" xml:space="preserve"><value>Chiedi al computer d’origine una prova comparabile con versione dell’app, durata ed esito.</value></data>
+  <data name="DxPatternSize" xml:space="preserve"><value>Arresti con la firma selezionata nell’intera analisi · {0}. L’altro arresto a confronto è fuori da questo gruppo.</value></data>
+  <data name="CopyJson" xml:space="preserve"><value>Copia JSON</value></data>
+  <data name="RetentionResume" xml:space="preserve"><value>I riepiloghi scaduti saranno eliminati. L’indagine in memoria non verrà salvata e si perderà alla chiusura.</value></data>
+  <data name="DxOriginPair" xml:space="preserve"><value>Chiedi quale azione ha preceduto entrambi gli arresti sul computer d’origine.</value></data>
+  <data name="GuideDetailBack" xml:space="preserve"><value>Torna alla sintesi</value></data>
+  <data name="GuideDetailCheck" xml:space="preserve"><value>Guidami nella verifica</value></data>
+  <data name="GuideDetailPrepare" xml:space="preserve"><value>Prepara il riepilogo per l’assistenza</value></data>
+  <data name="GuideDetailOrigin" xml:space="preserve"><value>Il report riguarda il computer di origine. Puoi rileggere il riepilogo prima di condividerlo.</value></data>
+  <data name="GuideDetailObserve" xml:space="preserve"><value>Al prossimo utilizzo annota i passaggi e se lo stesso problema si ripresenta.</value></data>
+  <data name="GuideDetailRestart" xml:space="preserve"><value>Il PC si è riavviato dopo un errore</value></data>
+  <data name="GuideDetailWarning" xml:space="preserve"><value>Windows ha registrato un avviso relativo all’hardware.</value></data>
+  <data name="GuideDetailBoot" xml:space="preserve"><value>All’avvio Windows ha registrato l’errore di sistema precedente.</value></data>
+  <data name="GuideDetailGap" xml:space="preserve"><value>Distanza tra le registrazioni · {0} s</value></data>
+  <data name="GuideDetailUnknown" xml:space="preserve"><value>L’ora esatta del guasto e la causa restano incerte. Queste registrazioni non dimostrano un difetto hardware.</value></data>
+  <data name="GuideDetailRepeat" xml:space="preserve"><value>Se ricapita, annota cosa stavi facendo e condividi il riepilogo con l’assistenza.</value></data>
+  <data name="GuideDetailPair" xml:space="preserve"><value>Due arresti dell’app</value></data>
+  <data name="TrialLateCount" xml:space="preserve"><value>In {0} prove il primo avviso è arrivato al momento del guasto o dopo. Contano solo gli avvisi precedenti.</value></data>
+  <data name="TrialRecheck" xml:space="preserve"><value>Verifica di nuovo</value></data>
+  <data name="TrialLogs" xml:space="preserve"><value>In Analizza scegli il periodo delle prove per ricercare lo stesso problema nei registri locali. Rileggere gli stessi dati non aggiunge prove.</value></data>
+  <data name="TrialChangeHelp" xml:space="preserve"><value>Annota la modifica appena fatta. Si salvano solo ora e tipo. Se avevi già cambiato qualcosa prima della prima prova, continua a osservare da oggi.</value></data>
+  <data name="TrialRepeat" xml:space="preserve"><value>Ripeti la stessa attività per una durata simile. Nota se l’app si chiude o smette di rispondere.</value></data>
+  <data name="GuideRestart" xml:space="preserve"><value>Il computer si è riavviato dopo un errore</value></data>
+  <data name="GuideRestartWhy" xml:space="preserve"><value>Il sistema ha registrato un errore di arresto. La causa è incerta. Inizia dagli eventi vicini al riavvio.</value></data>
+  <data name="GuideRestartOpen" xml:space="preserve"><value>Esamina il riavvio</value></data>
+  <data name="GuideVerify" xml:space="preserve"><value>Verifica una modifica</value></data>
+  <data name="GuideResume" xml:space="preserve"><value>Riprendi la verifica</value></data>
+  <data name="GuideOther" xml:space="preserve"><value>Altri problemi nel periodo</value></data>
+  <data name="GuideCheckApp" xml:space="preserve"><value>Una modifica è servita?</value></data>
+  <data name="GuideOpenTools" xml:space="preserve"><value>Cerca strumenti</value></data>
+  <data name="GuideStop" xml:space="preserve"><value>Puoi fermarti qui. Se hai notato un problema, cercalo per orario o sintomo.</value></data>
+  <data name="GuideGap" xml:space="preserve"><value>Mancano alcuni dati. Un problema potrebbe essere sfuggito al controllo.</value></data>
+  <data name="TrialTarget" xml:space="preserve"><value>Se è sicuro, ripeti l’attività per circa {0}, come prima della modifica. Nota se l’app si chiude o si blocca.</value></data>
+  <data name="TrialReported" xml:space="preserve"><value>Ultima prova, secondo la tua risposta · {0}</value></data>
+  <data name="TrialCoverageGap" xml:space="preserve"><value>Resta da verificare se i registri coprono tutta la prova.</value></data>
+  <data name="GuideTests" xml:space="preserve"><value>Verifiche</value></data>
+  <data name="GuidePrograms" xml:space="preserve"><value>Programmi</value></data>
+  <data name="GuideProcess" xml:space="preserve"><value>Confronta le sessioni prima e dopo la modifica. La registrazione richiede il tuo consenso.</value></data>
+  <data name="GuideSeparate" xml:space="preserve"><value>Verifica separata per l’app</value></data>
+  <data name="GuideTimeline" xml:space="preserve"><value>Confronta gruppi e date</value></data>
+  <data name="GuideHistory" xml:space="preserve"><value>Rivedi le analisi locali salvate</value></data>
+  <data name="GuideHardware" xml:space="preserve"><value>Consulta dispositivi, monitor e driver di questo computer</value></data>
+  <data name="GuideApps" xml:space="preserve"><value>Trova applicazioni installate e versioni</value></data>
+  <data name="GuideDisk" xml:space="preserve"><value>Scopri cosa occupa spazio in una cartella</value></data>
+  <data name="GuideUndo" xml:space="preserve"><value>Controlla le modifiche e ripristina i file</value></data>
+  <data name="GuidePreferences" xml:space="preserve"><value>Lingua, aspetto, privacy e conservazione</value></data>
+  <data name="GuideNewCheck" xml:space="preserve"><value>Scegli un arresto di un’app locale per verificare una modifica</value></data>
+  <data name="GuideReading" xml:space="preserve"><value>Puoi interrompere la lettura in qualsiasi momento. I risultati precedenti restano disponibili.</value></data>
+  <data name="GuideSources" xml:space="preserve"><value>Verifica quali registri sono accessibili qui</value></data>
+  <data name="GuideNoTool" xml:space="preserve"><value>Nessuno strumento corrispondente</value></data>
+  <data name="GuideDetailMatch" xml:space="preserve"><value>La stessa versione dell’app ha segnalato lo stesso errore due volte. La causa resta incerta.</value></data>
+  <data name="GuideDetailLimited" xml:space="preserve"><value>Potrebbero mancare alcune registrazioni e altri episodi potrebbero sfuggire al controllo.</value></data>
+  <data name="CheckUnlinked" xml:space="preserve"><value>Non ci sono prove che il problema dell’app sia legato al riavvio.</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>Controlla se il problema si ripresenta, anche se hai già fatto una modifica.</value></data>
+  <data name="CheckSources" xml:space="preserve"><value>Controlla quali dati mancano</value></data>
+  <data name="CheckNoSources" xml:space="preserve"><value>L’analisi non indica quali fonti sono state lette né per quali orari. Chiedi il report originale con l’elenco delle fonti.</value></data>
+  <data name="CheckLimits" xml:space="preserve"><value>Fonti incomplete · {0} · Dettagli a fondo pagina</value></data>
+  <data name="FindDevices" xml:space="preserve"><value>scheda video grafica GPU schermo monitor memoria processore</value></data>
+  <data name="FindSymptoms" xml:space="preserve"><value>si spegne schermo nero blocco si chiude crash riavvio si blocca</value></data>
+  <data name="FindTrial" xml:space="preserve"><value>risolto funzionato prova test riprova ricompare</value></data>
+  <data name="CheckQuestion" xml:space="preserve"><value>Hai già fatto la modifica?</value></data>
+  <data name="CheckHistory" xml:space="preserve"><value>L’episodio precedente ci dice cosa cercare. Per sapere quanto spesso si ripeteva servono anche prove di uso normale.</value></data>
+  <data name="CheckAlready" xml:space="preserve"><value>Sì, segui da ora</value></data>
+  <data name="CheckFromNow" xml:space="preserve"><value>Mantieni le impostazioni attuali. Puoi controllare se il problema ritorna. Mancano prove precedenti per valutare l’effetto della modifica.</value></data>
+  <data name="CheckPlan" xml:space="preserve"><value>Devi ancora farla?</value></data>
+  <data name="CheckFirst" xml:space="preserve"><value>Se è sicuro, misura una normale sessione e controlla i registri. Un errore rilevato durante la prova offre un riferimento. Non provocare guasti.</value></data>
+  <data name="CheckThen" xml:space="preserve"><value>Cambia una sola cosa, annotala qui e ripeti l’attività con la stessa modalità.</value></data>
+  <data name="CheckStartBefore" xml:space="preserve"><value>Parti da una prova iniziale</value></data>
+  <data name="CheckRead" xml:space="preserve"><value>Cerca nei registri delle prove</value></data>
+  <data name="CheckWindow" xml:space="preserve"><value>Prova da controllare · ora locale</value></data>
+  <data name="CheckAllow" xml:space="preserve"><value>Consenti la lettura</value></data>
+  <data name="CheckRepeat" xml:space="preserve"><value>Ripeti la prova · {0}</value></data>
+  <data name="CheckNotRead" xml:space="preserve"><value>Registri da controllare</value></data>
+  <data name="CheckPending" xml:space="preserve"><value>Risposta salvata. Ora puoi controllare i registri di questa prova.</value></data>
+  <data name="CheckWindows" xml:space="preserve"><value>Leggi i registri Applicazione e Sistema e cerca nei report errori locali di Windows (WER) gli eventi di questo intervallo. Il numero di prove resta invariato.</value></data>
+  <data name="CheckPortable" xml:space="preserve"><value>Controlla i dati diagnostici locali per l’intervallo scelto. Aggiorna il caso senza aggiungere una prova.</value></data>
+  <data name="CheckQuiet" xml:space="preserve"><value>Nessuna ricomparsa registrata nell’ultima prova ({0}). Senza prove precedenti comparabili non sappiamo se la modifica abbia funzionato.</value></data>
+  <data name="CheckOnlyOne" xml:space="preserve"><value>Una sola prova confrontabile senza il guasto. È presto per dire se la modifica abbia funzionato.</value></data>
+  <data name="CheckAmbiguous" xml:space="preserve"><value>Tra errori diversi · escluso</value></data>
+  <data name="CheckDone" xml:space="preserve"><value>Registri controllati. Numero di prove invariato.</value></data>
+  <data name="CheckPartial" xml:space="preserve"><value>Registri incompleti. Non si può escludere una ricomparsa.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Intervallo non verificato. La prova rimane nel diario.</value></data>
+  <data name="CheckTimes" xml:space="preserve"><value>Prova {0} · Copertura della fonte {1}</value></data>
+  <data name="CheckUsage" xml:space="preserve"><value>Tempo d’uso dell’app non misurato</value></data>
+  <data name="CheckProcess" xml:space="preserve"><value>Durata del processo, uso attivo sconosciuto</value></data>
+  <data name="CheckReady" xml:space="preserve"><value>Puoi iniziare la prima prova</value></data>
+  <data name="CheckFinished" xml:space="preserve"><value>Prova terminata</value></data>
+  <data name="CheckSaveNext" xml:space="preserve"><value>Scegli com’è andata e salva la risposta. Potrai controllare i registri nel passaggio successivo.</value></data>
+  <data name="CheckInProgress" xml:space="preserve"><value>Usa l’app come al solito. Interrompi la prova se non è sicuro continuare.</value></data>
+  <data name="ShareMinDetail" xml:space="preserve"><value>Livello di dettaglio</value></data>
+  <data name="ShareMinSummary" xml:space="preserve"><value>Riepilogo minimo</value></data>
+  <data name="ShareMinDetailed" xml:space="preserve"><value>Rapporto dettagliato</value></data>
+  <data name="ShareMinNotice" xml:space="preserve"><value>Il riepilogo esclude nomi, orari e cronologia delle modifiche. Per riaprire il rapporto in FaultWitness, scegli un rapporto dettagliato in formato JSON o ZIP.</value></data>
+  <data name="ShareMinWarning" xml:space="preserve"><value>I dettagli possono rivelare informazioni sulle app e sul sistema, versioni, orari esatti, cronologia delle modifiche e identificativi dei record. Controlla l’anteprima prima di condividere.</value></data>
+  <data name="ShareMinBundle" xml:space="preserve"><value>Lo ZIP contiene lo stesso riepilogo in Markdown e JSON. Espandi events.json per controllare il JSON.</value></data>
+  <data name="TrialPendingLogs" xml:space="preserve"><value>In attesa del controllo dei registri</value></data>
+  <data name="TrialShortControls" xml:space="preserve"><value>Prove regolari escluse perché troppo brevi · {0}.</value></data>
+  <data name="DiagnosticExceptionCallback" xml:space="preserve"><value>Windows ha registrato un’eccezione non gestita durante una callback in modalità utente. Il codice da solo non identifica la causa o il componente responsabile.</value></data>
+  <data name="DxCallbackCheck" xml:space="preserve"><value>Se l’arresto si ripete all’avvio o durante un aggiornamento, annota la versione e il passaggio in cui l’app si ferma. Se succede durante l’uso normale, annota l’ultima azione e confronta i codici di eccezione.</value></data>
+  <data name="DxCallbackWhy" xml:space="preserve"><value>Il codice non indica cosa stesse facendo l’app. Un passaggio ricorrente aiuta a capire quando si verifica l’arresto.</value></data>
+  <data name="DxCallbackOrigin" xml:space="preserve"><value>Chiedi quale versione era in uso sul computer d’origine. Per un arresto all’avvio o durante un aggiornamento, chiedi a quale passaggio si è fermata l’app. Durante l’uso normale, chiedi quale azione ha preceduto l’arresto.</value></data>
 </root>

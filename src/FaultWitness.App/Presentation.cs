@@ -1,5 +1,6 @@
 using System.Globalization;
 using FaultWitness.Core;
+using FaultWitness.Export;
 using FaultWitness.Localization;
 using FaultWitness.Rules;
 using FaultWitness.Storage;
@@ -8,8 +9,9 @@ namespace FaultWitness.App;
 
 public enum AttentionLevel { Attention, Knowing, Background }
 public enum AnalysisPeriod { Day, Week, Month, Custom }
-public enum AppPage { Home, Analyze, Incidents, Detail, History, Readiness, System, Settings, Export, Capture }
+public enum AppPage { Home, Health, Analyze, Incidents, Detail, History, Readiness, System, Settings, Export, Capture, Storage, Maintenance, FollowUp }
 public enum AnalysisMode { Recent, Around, Files }
+public enum DashboardMode { Essential, Advanced }
 public enum AppTheme { System, Light, Dark }
 public enum ExportFormat { Summary, Html, Json, Bundle }
 public sealed record ImportRow(string Path, string StatusKey);
@@ -20,9 +22,12 @@ public sealed class HistoryRow
     public StoredScan Scan { get; }
     private StoredScan scan => Scan;
     public string Title => text.Get(scan.Metadata?.AnalysisType switch { "around" => "AnalyzeCrashFreeze", "imported" => "AnalyzeFiles", _ => "AnalyzeRecent" });
-    public string Timestamp => scan.FinishedUtc.ToLocalTime().ToString("G", text.Culture);
+    public string Timestamp => scan.SavedUtc.ToLocalTime().ToString("G", text.Culture);
     public string Period => scan.Metadata?.RequestedFromUtc is null ? text.Get("HistoryPeriodUnavailable") : text.Format("HistoryPeriodValue", scan.Metadata.RequestedFromUtc.Value.ToLocalTime().ToString("g", text.Culture), scan.Metadata.RequestedToUtc?.ToLocalTime().ToString("g", text.Culture) ?? text.Get("NotAvailable"));
-    public string Counts => scan.Metadata?.NeedsAttention is null ? text.Format("HistoryIncidentCount", scan.Incidents.Count) : text.Format("HistoryCounts", scan.Metadata.NeedsAttention ?? 0, scan.Metadata.WorthKnowing ?? 0, scan.Metadata.Background ?? 0);
+    public string Counts => scan.Metadata?.NeedsAttention is null ? text.Format("HistoryIncidentCount", scan.Incidents.Count) :
+        text.Culture.Name == "en" && scan.Metadata.NeedsAttention == 1
+            ? $"1 needs attention · {scan.Metadata.WorthKnowing ?? 0} worth knowing · {scan.Metadata.Background ?? 0} background"
+            : text.Format("HistoryCounts", scan.Metadata.NeedsAttention ?? 0, scan.Metadata.WorthKnowing ?? 0, scan.Metadata.Background ?? 0);
     public override string ToString() => $"{Title} · {Timestamp} · {Counts}";
 }
 
@@ -42,7 +47,9 @@ public static class PresentationPolicy
         var report = DiagnosticFacts.ReportId(incident.AnchorEvent).Trim();
         if (report.Length == 0 || report.Contains("redacted", StringComparison.OrdinalIgnoreCase) ||
             (Guid.TryParse(report, out var id) && id == Guid.Empty)) return null;
-        return incident.AnchorEvent.Platform + "|" + incident.Category + "|" + report.ToUpperInvariant();
+        var scope = incident.AnchorEvent.MachineScope().ToUpperInvariant();
+        var key = incident.AnchorEvent.Platform + "|" + incident.Category + "|" + scope.Length + "|" + scope + "|" + report.ToUpperInvariant();
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(key)));
     }
     public static AttentionLevel Classify(Incident incident, int exactOccurrenceCount = 1)
     {
@@ -61,12 +68,7 @@ public static class PresentationPolicy
             "storage.repeated_timeout_pattern" or "service.repeated_failure" or "resources.exhaustion_with_hang_or_crash")
             ? AttentionLevel.Knowing : AttentionLevel.Background;
     }
-    public static string SourceKey(SourceCoverage source) => source.SourceType switch
-    {
-        SourceType.EventLog => source.Channel == "System" ? "SourceSystem" : source.Channel == "Application" ? "SourceApplication" : "SourceEventLog",
-        SourceType.Wer => "SourceWer", SourceType.Reliability => "SourceReliability", SourceType.CrashArtifact => "SourceArtifacts",
-        SourceType.Imported => "ImportedData", _ => "SourceUnavailable"
-    };
+    public static string SourceKey(SourceCoverage source) => IncidentDiagnosticSummary.SourceKey(source);
     public static DateTimeOffset LocalTime(DateTimeOffset utc, TimeZoneInfo zone) => TimeZoneInfo.ConvertTime(utc, zone);
 }
 
@@ -81,15 +83,15 @@ public sealed class IncidentRow
         Title = Identity.Type;
         Timestamp = incident.StartTimeUtc.ToLocalTime().ToString("G", text.Culture);
         Strength = text.Format("EvidenceValue", text.Get("Strength" + incident.EvidenceStrength));
-        var primary = incident.Findings.Where(item => item.Disposition != FindingDisposition.Suppressed)
-            .OrderBy(item => item.Disposition).ThenBy(item => item.Strength).FirstOrDefault();
-        Assessment = primary is null ? text.Get("BackgroundDescription") : text.Get(primary.ObservedKey);
+        Assessment = IncidentDiagnosticSummary.SelectObservedSummary(incident, text);
         Context = Identity.Subject;
         DevelopmentContext = PresentationPolicy.HasDevelopmentExecutableName(incident.AnchorEvent.Process) ? text.Get("DevelopmentProcessContext") : string.Empty;
         RecurrenceCount = recurrenceCount;
         Recurrence = recurrenceCount > 1 ? text.Format("RecurringCount", recurrenceCount) : string.Empty;
         SharedReportCount = sharedReportCount;
         SharedReport = sharedReportCount > 1 ? text.Format("SharedReportCount", sharedReportCount) : string.Empty;
+        HealthAccessibleName = text.Format("HealthOccurrenceAccessible", AccessibleName, incident.Id.ToString("D"),
+            incident.StartTimeUtc.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture));
         SearchText = string.Join(" ", incident.SourceEvents.SelectMany(item => new[] { item.Process, item.Module, item.Provider, item.Device })
             .Concat(incident.Findings.SelectMany(item => new[] { item.RuleId, text.Get(item.ObservedKey), text.Get(item.InterpretationKey) }))
             .Append(Title));
@@ -113,6 +115,8 @@ public sealed class IncidentRow
     public bool HasDevelopmentContext => DevelopmentContext.Length > 0;
     public string SummaryMetadata => Strength + "   ·   " + PriorityText;
     public string AccessibleName => Title + " · " + Context + " · " + Timestamp + " · " + Assessment + " · " + SummaryMetadata;
+    /// <summary>Health's occurrence list keeps the stable incident identity and exact UTC instant available to assistive technology.</summary>
+    public string HealthAccessibleName { get; }
     public string SearchText { get; }
     public override string ToString() => Title + " · " + Timestamp + " · " + Strength;
 }

@@ -21,6 +21,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\src\FaultWitness.Localization\Strings*.resx" Link="resources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\fixtures\scenarios\application_crash_detail.json" Link="fixtures\application_crash_detail.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

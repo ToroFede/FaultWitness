@@ -8,9 +8,43 @@ internal sealed class ProviderAwareRule(RuleDefinition definition) : IDiagnostic
     public string RuleId => definition.Id;
     public string Version => definition.Version;
     public IncidentCategory Category => definition.Category;
+    public bool RequiresRecurringPattern => RuleId == "application.repeated_signature";
     public TimeSpan CorrelationWindow => TimeSpan.FromSeconds(definition.WindowSeconds);
     public string BuildSignature(NormalizedEvent diagnosticEvent) => Signature(diagnosticEvent);
     public bool SameOccurrence(NormalizedEvent left, NormalizedEvent right) => DiagnosticFacts.SameOccurrence(left, right);
+    public bool SameOccurrence(NormalizedEvent left, NormalizedEvent right, IReadOnlyList<NormalizedEvent> nearby) =>
+        DiagnosticFacts.SameOccurrence(left, right, nearby);
+
+    public Guid? CorrelationReportIdentity(NormalizedEvent item) =>
+        Category is IncidentCategory.ApplicationCrash or IncidentCategory.Audio ? DelayedReportIdentity(item) : null;
+
+    public bool IsRelatedByReportIdentity(NormalizedEvent anchor, NormalizedEvent other, IReadOnlyList<NormalizedEvent> candidates) =>
+        Category is IncidentCategory.ApplicationCrash or IncidentCategory.Audio && IsDelayedReportMatch(anchor, other, candidates);
+
+    public bool IsUnassignedReport(NormalizedEvent anchor, NormalizedEvent other, IReadOnlyList<NormalizedEvent> nearby) =>
+        Category is IncidentCategory.ApplicationCrash or IncidentCategory.Audio && anchor.Id != other.Id &&
+        SameOccurrence(anchor, other) && IsAmbiguousCrashMirror(other, nearby);
+
+    public bool IsArtifactCandidate(NormalizedEvent anchor, NormalizedEvent other)
+    {
+        if (other.SourceType != SourceType.CrashArtifact || !Equal(anchor.Platform, other.Platform)) return false;
+        var seconds = (other.TimestampUtc - anchor.TimestampUtc).TotalSeconds;
+        if (Category == IncidentCategory.Graphics)
+            return Equal(other.Field("DumpOrigin"), "LiveKernel") && Math.Abs(seconds) <= 120;
+        if (Category == IncidentCategory.BugCheck)
+            return Equal(other.Field("DumpOrigin"), "Kernel") && Math.Abs(seconds) <= 120 &&
+                !IsRelated(anchor, other);
+        if (Category is not (IncidentCategory.ApplicationCrash or IncidentCategory.ApplicationHang or IncidentCategory.Audio) ||
+            Equal(other.Field("DumpKind"), "Kernel") || anchor.Process is null || seconds is < -10 or > 120) return false;
+        var process = FileName(anchor.Process);
+        var file = other.Field("FileName");
+        if (Equal(file, process + ".dmp")) return true;
+        var prefix = process + ".";
+        return file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) &&
+            file.EndsWith(".dmp", StringComparison.OrdinalIgnoreCase) &&
+            uint.TryParse(file.AsSpan(prefix.Length, Math.Max(0, file.Length - prefix.Length - 4)), out var pid) &&
+            (anchor.ProcessId is null || anchor.ProcessId == pid);
+    }
 
     public bool AppliesTo(NormalizedEvent item) => RuleId switch
     {
@@ -43,10 +77,17 @@ internal sealed class ProviderAwareRule(RuleDefinition definition) : IDiagnostic
 
     public bool RequirementsMet(NormalizedEvent anchor, RuleContext context)
     {
+        if (IsAmbiguousCrashMirror(anchor, context.OccurrenceCandidates)) return false;
+        // A delayed WER representation contributes to its crash, without adding context around the later timestamp.
+        if (IsWer(anchor) && context.ReportCandidates.Any(item => IsRelatedByReportIdentity(anchor, item, context.OccurrenceCandidates)))
+            return false;
         // A sparse Reliability mirror must not become a second, differently classified anchor.
         if (anchor.SourceType == SourceType.Reliability && context.Nearby.Any(item =>
-            item.SourceType != SourceType.Reliability && IsCrash(item) && SameOccurrence(anchor, item))) return false;
-        var related = context.Nearby.Where(item => IsRelated(anchor, item)).ToArray();
+            item.SourceType != SourceType.Reliability && IsCrash(item) && SameOccurrence(anchor, item, context.Nearby))) return false;
+        var related = context.Nearby.Where(item => IsRelated(anchor, item) &&
+            (!SameOccurrence(anchor, item) || SameOccurrence(anchor, item, context.OccurrenceCandidates)))
+            .Concat(context.ReportCandidates.Where(item => IsRelatedByReportIdentity(anchor, item, context.OccurrenceCandidates)))
+            .ToArray();
         return RuleId switch
         {
             "power.bugcheck_reboot" => BugcheckCode(anchor) > 0 || related.Any(IsBugcheck),
@@ -57,7 +98,7 @@ internal sealed class ProviderAwareRule(RuleDefinition definition) : IDiagnostic
             "graphics.tdr_with_driver_event" => related.Any(IsVendor),
             "graphics.tdr_with_app_crash" => related.Any(IsCrash),
             "application.crash_with_wer" => related.Any(IsWer) && related.Any(item => IsCrash(item) && !IsWer(item)),
-            "application.repeated_signature" or "audio.repeated_apo_failure" =>
+            "audio.repeated_apo_failure" =>
                 Repeated(anchor, context.History),
             "graphics.repeated_timeout_pattern" => Vendor(anchor).Length > 0 && Repeated(anchor, context.History),
             "hardware.whea.recurrent_corrected" or "storage.repeated_timeout_pattern" => Repeated(anchor, related),
@@ -71,7 +112,7 @@ internal sealed class ProviderAwareRule(RuleDefinition definition) : IDiagnostic
     }
 
     private bool Repeated(NormalizedEvent anchor, IEnumerable<NormalizedEvent> candidates) =>
-        OccurrenceCount(candidates.Where(item => AppliesTo(item) && Signature(item) == Signature(anchor))) >= 2;
+        HasMultipleOccurrences(candidates.Where(item => AppliesTo(item) && Signature(item) == Signature(anchor)));
 
     public bool IsRelated(NormalizedEvent anchor, NormalizedEvent other)
     {
@@ -86,7 +127,7 @@ internal sealed class ProviderAwareRule(RuleDefinition definition) : IDiagnostic
                   ((IsWhea(other) || IsTdr(other) || IsStorage(other) || IsExhaustion(other) || IsPlanned(other)) && seconds <= 0) ||
                   (IsService(other) && seconds is >= 0 and <= 120),
             IncidentCategory.Graphics => SameOccurrence(anchor, other) ||
-                (IsVendor(other) && VendorMatches(anchor, other)) || IsCrash(other),
+                (IsVendor(other) && other.Severity != IncidentSeverity.Informational && VendorMatches(anchor, other)) || IsCrash(other),
             IncidentCategory.ApplicationCrash or IncidentCategory.ApplicationHang or IncidentCategory.Audio =>
                 SameOccurrence(anchor, other) || (IsExhaustion(other) && seconds is >= -120 and <= 0),
             IncidentCategory.Hardware => IsWhea(other) && Signature(anchor) == Signature(other),

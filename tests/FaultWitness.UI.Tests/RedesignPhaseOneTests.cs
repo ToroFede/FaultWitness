@@ -83,11 +83,14 @@ public sealed class RedesignPhaseOneTests
             vm.SetResult(SyntheticResults.Create(3));
             foreach (var page in new[] { AppPage.Home, AppPage.Analyze, AppPage.Detail })
             {
-                if (page==AppPage.Detail)vm.Select(vm.AllRows[0]); else vm.Navigate(page);
+                if (page == AppPage.Detail) { vm.SetDashboardMode(DashboardMode.Advanced); vm.Select(vm.AllRows[0]); } else vm.Navigate(page);
                 window.UpdateLayout();
                 Assert.Single(window.GetVisualDescendants(), c=>c is HomeView or AnalyzeView or IncidentDetailView);
                 Assert.All(window.GetVisualDescendants().OfType<ScrollViewer>().Where(v=>v.Viewport.Width>0),v=>Assert.True(v.Extent.Width<=v.Viewport.Width+2,$"{page}/{width}/{language}"));
-                Assert.NotEmpty(window.GetVisualDescendants().OfType<SurfaceCard>());
+                if (page == AppPage.Home)
+                    Assert.NotNull(window.GetVisualDescendants().OfType<HomeView>().Single().FindControl<Grid>("DashboardTotals"));
+                else
+                    Assert.NotEmpty(window.GetVisualDescendants().OfType<SurfaceCard>());
             }
             var projection=(IncidentDetailPresentation)window.GetVisualDescendants().OfType<IncidentDetailView>().Single().DataContext!;
             var texts=window.GetVisualDescendants().OfType<TextBlock>().Select(t=>t.Text).ToArray();
@@ -110,13 +113,15 @@ public sealed class RedesignPhaseOneTests
             vm.SetResult(SyntheticResults.Create(3));
             vm.Navigate(AppPage.Settings);window.UpdateLayout();
             vm.ChangeSettings(vm.Settings with { Theme=AppTheme.Light,ReduceMotion=reduced });
+            vm.SetDashboardMode(DashboardMode.Advanced);
             vm.Navigate(AppPage.Home);window.UpdateLayout();
             var home=window.GetVisualDescendants().OfType<HomeView>().Single();
             Assert.Contains("redesigned",home.Classes);
+            home.FindControl<Expander>("PriorityShortcuts")!.IsExpanded = true; window.UpdateLayout();
             var metric=home.FindControl<Button>("CountKnowing")!;
-            Assert.Equal(96,metric.MinHeight);
+            Assert.Equal(54,metric.MinHeight);
             Assert.Equal(new CornerRadius(16),metric.CornerRadius);
-            Assert.Equal(new Thickness(20),metric.Padding);
+            Assert.Equal(new Thickness(12,8),metric.Padding);
             Assert.IsType<MetricCard>(metric);
             var presenter=metric.GetVisualDescendants().OfType<ContentPresenter>().Single(c=>c.Name=="PART_ContentPresenter");
             Assert.Equal(metric.CornerRadius,presenter.CornerRadius);

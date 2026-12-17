@@ -1,10 +1,25 @@
-<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" x:Class="FaultWitness.App.Views.Components.CoverageSummary" x:DataType="p:IncidentDetailPresentation">
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:FaultWitness.App.Presentation" xmlns:e="using:FaultWitness.Export" x:Class="FaultWitness.App.Views.Components.CoverageSummary" x:DataType="p:IncidentDetailPresentation">
   <StackPanel Spacing="{DynamicResource primitive.space.1}" IsVisible="{Binding HasCoverageLimitations}">
     <TextBlock Classes="row-title" Text="{Binding Text[DetailCoverageLimits]}"/>
-    <ItemsControl ItemsSource="{Binding CoverageLimitations}">
+    <TextBlock Classes="metadata" IsVisible="{Binding HasNoCoverage}" Text="{Binding Text[CoverageNotChecked]}"/>
+    <ItemsControl ItemsSource="{Binding CoverageRows}">
       <ItemsControl.ItemTemplate>
-        <DataTemplate x:DataType="x:String">
-          <TextBlock Classes="metadata" Text="{Binding}"/>
+        <DataTemplate x:DataType="e:DiagnosticCoverageProjection">
+          <Expander Classes="semantic-disclosure" IsVisible="{Binding IsLimited}" AutomationProperties.Name="{Binding Name}">
+            <Expander.Header>
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource primitive.space.2}">
+                <Ellipse Classes="diagnostic-status-dot unknown" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Classes="row-title" Text="{Binding Name}" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding State}"/>
+                </StackPanel>
+              </Grid>
+            </Expander.Header>
+            <StackPanel Spacing="{DynamicResource primitive.space.1}">
+              <TextBlock Text="{Binding Help}" TextWrapping="Wrap"/>
+              <TextBlock Classes="metadata" Text="{Binding Interval}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Expander>
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>

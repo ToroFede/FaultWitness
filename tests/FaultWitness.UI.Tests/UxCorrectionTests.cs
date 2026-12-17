@@ -16,7 +16,7 @@ namespace FaultWitness.UI.Tests;
 public sealed class UxCorrectionTests
 {
     private static readonly string[] SummaryMetricNames = ["CountAttention", "CountKnowing", "CountBackground"];
-    private static readonly string[] MainNavigationNames = ["NavHome", "NavAnalyze", "NavIncidents", "NavHistory", "NavSystem", "NavSettings"];
+    private static readonly string[] MainNavigationNames = ["NavHome", "NavHealth", "NavAnalyze", "NavIncidents", "NavHistory", "NavSystem", "NavSettings"];
 
     [AvaloniaTheory]
     [InlineData(639)]
@@ -61,10 +61,17 @@ public sealed class UxCorrectionTests
 
             window.ViewModel.SetResult(SyntheticResults.Create(3));
             window.ViewModel.Select(window.ViewModel.AllRows[0]);
+            AssertMainNavigation(window, "NavHome");
+
+            window.ViewModel.Navigate(AppPage.Incidents);
+            window.ViewModel.Select(window.ViewModel.AllRows[0]);
             AssertMainNavigation(window, "NavIncidents");
 
             window.ViewModel.Navigate(AppPage.Readiness);
             AssertMainNavigation(window, "NavSystem");
+
+            window.ViewModel.Navigate(AppPage.Health);
+            AssertMainNavigation(window, "NavHealth");
         }
         finally
         {
@@ -86,6 +93,10 @@ public sealed class UxCorrectionTests
         try
         {
             window.ViewModel.SetResult(SyntheticResults.Create(3));
+            window.UpdateLayout();
+            window.ViewModel.SetDashboardMode(DashboardMode.Advanced);
+            window.UpdateLayout();
+            Find<Expander>(window, "PriorityShortcuts").IsExpanded = true;
             window.UpdateLayout();
             var summary = Find<Grid>(window, "HomeSummary");
             var buttons = SummaryMetricNames.Select(name => Find<Button>(window, name)).ToArray();
@@ -225,13 +236,15 @@ public sealed class UxCorrectionTests
     }
 
     [AvaloniaFact]
-    public void SystemNavigation_AutoLoadsInventoryAndMarksItsTwoDestinations()
+    public async Task SystemNavigation_WaitsForRequestAndMarksItsTwoDestinations()
     {
         var window = Open();
         try
         {
             window.ViewModel.Navigate(AppPage.System);
             window.UpdateLayout();
+            Assert.Empty(window.ViewModel.Inventory);
+            await window.ViewModel.RefreshInventoryAsync();
             Assert.NotEmpty(window.ViewModel.Inventory);
             AssertSubnavigation(window, "SystemInformationTab", "SystemReadinessTab");
 
