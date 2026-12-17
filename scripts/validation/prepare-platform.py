@@ -45,6 +45,13 @@ def prepare(product, work, rid, revision):
     lab.mkdir()
     output.mkdir()
     api['pack'](SimpleNamespace(rid=rid, version=VERSION, revision=SOURCE, lab=lab, output=output), stage, manifest)
+    # A Windows CR in the filename column is a literal character to shasum on Unix.
+    extension = '.zip' if rid.startswith('win-') else '.tar.gz'
+    archive = output / (stage.name + extension)
+    checksum = output / (archive.name + '.sha256')
+    line = api['digest'](archive) + '  ' + archive.name + '\n'
+    require(checksum.read_text(encoding='ascii') == line, 'Packaging checksum mismatch')
+    checksum.write_text(line, encoding='ascii', newline='\n')
     print(f'{rid} application {SOURCE}, instructions {revision}')
 
 
