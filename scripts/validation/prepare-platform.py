@@ -44,7 +44,7 @@ def prepare(product, work, rid, revision):
     lab, output = work / 'verify', work / 'verified'
     lab.mkdir()
     output.mkdir()
-    api['pack'](SimpleNamespace(rid=rid, lab=lab, output=output), stage, manifest)
+    api['pack'](SimpleNamespace(rid=rid, version=VERSION, revision=SOURCE, lab=lab, output=output), stage, manifest)
     print(f'{rid} application {SOURCE}, instructions {revision}')
 
 

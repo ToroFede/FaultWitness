@@ -109,13 +109,16 @@ jobs:
           if ((Get-Content -Raw -LiteralPath "$archive.sha256").Trim() -ne "$hash  $env:ARCHIVE") { throw 'Checksum mismatch' }
           ./scripts/validation/Test-ArmPreview.ps1 -Archive $archive -Revision $env:SOURCE -Examples "$env:GITHUB_WORKSPACE/examples"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        if: ${{ !cancelled() }}
         with:
           dotnet-version: 10.0.405
       - name: Test native inventory and synthetic diagnostic providers
+        if: ${{ !cancelled() }}
         env:
           FW_PROBE_RUNNER: ${{ runner.environment }}
         run: dotnet run --project scripts/validation/NativeProbe -c Release -- ${{ matrix.rid }}
       - name: Run common test suites
+        if: ${{ !cancelled() }}
         shell: pwsh
         run: |
           foreach ($suite in 'Core','Rules','Export') {
@@ -126,5 +129,5 @@ jobs:
             if ([int]$counts.total -lt 1 -or $counts.passed -ne $counts.total) { throw "Incomplete $suite suite" }
           }
       - name: Test Windows readers on ARM64 without exporting host logs
-        if: runner.os == 'Windows'
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
         run: dotnet test tests/FaultWitness.Windows.Tests -c Release --filter "FullyQualifiedName!~Evtx_EmptyExportWithImpossibleRecordId_IsReadable"
