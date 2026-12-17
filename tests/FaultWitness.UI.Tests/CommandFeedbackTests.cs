@@ -311,24 +311,32 @@ public sealed class CommandFeedbackTests
     }
 
     [AvaloniaTheory]
-    [InlineData(false, false)]
-    [InlineData(false, true)]
-    [InlineData(true, false)]
-    [InlineData(true, true)]
-    public async Task DelayedExportFeedbackKeepsItsOriginAndCannotReplaceANewerCommand(bool fail, bool newerCommand)
+    [InlineData(false, false, false)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, false)]
+    public async Task DelayedExportRespectsNavigationAndNewerCommands(bool fail, bool newerCommand, bool leaveBeforeSelection)
     {
         var window = Open(new TestServices());
         using var stream = new MemoryStream();
         var picker = new TaskCompletionSource<IStorageFile?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var write = new TaskCompletionSource<Stream>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var opened = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         try
         {
             var vm = window.ViewModel;
             vm.SetResult(SyntheticResults.Create(2));
             vm.Navigate(AppPage.Export);
+            await window.ExportReady;
             var file = DispatchProxy.Create<IStorageFile, FeedbackStorageProxy>();
-            ((FeedbackStorageProxy)file).InvokeMethod = (method, _) => method.Name == "OpenWriteAsync"
-                ? fail ? Task.FromException<Stream>(new IOException("delayed synthetic error")) : Task.FromResult<Stream>(stream)
-                : method.Name == "Dispose" ? null : throw new NotSupportedException(method.Name);
+            ((FeedbackStorageProxy)file).InvokeMethod = (method, _) =>
+            {
+                if (method.Name == "Dispose") return null;
+                if (method.Name != "OpenWriteAsync") throw new NotSupportedException(method.Name);
+                opened.SetResult();
+                return write.Task;
+            };
             var storage = DispatchProxy.Create<IStorageProvider, FeedbackStorageProxy>();
             ((FeedbackStorageProxy)storage).InvokeMethod = (method, _) => method.Name == "SaveFilePickerAsync" ? picker.Task : throw new NotSupportedException(method.Name);
             typeof(TopLevel).GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
@@ -336,10 +344,20 @@ public sealed class CommandFeedbackTests
             var guarded = typeof(MainWindow).GetMethod("RunGuardedAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
             var save = typeof(MainWindow).GetMethod("SaveExportAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
             var pending = (Task)guarded.Invoke(window, [new Func<Task>(() => (Task)save.Invoke(window, null)!)])!;
-            if (newerCommand) await window.CopySupportAsync();
-            else vm.Navigate(AppPage.History);
+            Assert.False(pending.IsCompleted);
+            if (leaveBeforeSelection) vm.Navigate(AppPage.History);
             picker.SetResult(file);
+            if (!leaveBeforeSelection)
+            {
+                await opened.Task.WaitAsync(TimeSpan.FromSeconds(5));
+                if (newerCommand) await window.CopySupportAsync();
+                else vm.Navigate(AppPage.History);
+            }
+            if (fail && !leaveBeforeSelection) write.SetException(new IOException("delayed synthetic error"));
+            else write.SetResult(stream);
             await pending.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.Equal(!leaveBeforeSelection, opened.Task.IsCompleted);
+            Assert.Equal(!leaveBeforeSelection && !fail, stream.ToArray().Length > 0);
             if (newerCommand)
             {
                 Assert.Equal("SummaryCopied", vm.StatusKey);
@@ -348,13 +366,13 @@ public sealed class CommandFeedbackTests
             }
             else
             {
-                Assert.Equal(fail ? "OperationError" : "ExportSaved", vm.StatusKey);
+                Assert.Equal(leaveBeforeSelection ? "Ready" : fail ? "OperationError" : "ExportSaved", vm.StatusKey);
                 Assert.False(vm.HasVisibleStatus);
                 Assert.False(vm.HasLocalFeedback);
                 Assert.False(Current<HistoryView>(window).FindControl<StackPanel>("HistoryFeedbackRegion")!.IsVisible);
             }
         }
-        finally { picker.TrySetResult(null); window.Close(); }
+        finally { write.TrySetResult(stream); picker.TrySetResult(null); window.Close(); }
     }
 
     [AvaloniaFact]
