@@ -39,8 +39,18 @@ def check_runner(rid):
             ["/usr/sbin/sysctl", "-in", "sysctl.proc_translated"], timeout=10, text=True)
         check(translated.strip() != "1", "Run on native hardware without Rosetta translation")
     else:
-        for tool in ("xvfb-run", "Xvfb", "xauth"):
-            check(shutil.which(tool), f"Missing {tool}")
+        check(os.environ.get("DISPLAY") and os.environ.get("XAUTHORITY"),
+              "Start the test with xvfb-run on a disposable Linux runner")
+        check(Path(os.environ["XAUTHORITY"]).is_file(), "Missing X11 authority file")
+        import ctypes
+        x11 = ctypes.CDLL("libX11.so.6")
+        x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+        x11.XOpenDisplay.restype = ctypes.c_void_p
+        x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        display = x11.XOpenDisplay(None)
+        check(display, "The runner could not connect to its Xvfb server")
+        x11.XCloseDisplay(display)
+        print("X11 display connection verified", flush=True)
 
 
 def read_json(path):
@@ -158,7 +168,9 @@ def launch(executable, sample, output, home, env, expected, bundle=False):
     else:
         command = [str(executable), *args]
         if platform.system() == "Linux":
-            command = ["xvfb-run", "-a", "-s", "-screen 0 1440x900x24", *command]
+            # Use the authenticated server started by CI. Keep the application profile
+            # (including paths with spaces) separate from Xvfb's own temporary files.
+            env.update(DISPLAY=os.environ["DISPLAY"], XAUTHORITY=os.environ["XAUTHORITY"])
     with subprocess.Popen(command, cwd=home, env=env, start_new_session=True, stdin=subprocess.DEVNULL) as child:
         try:
             status = child.wait(timeout=90)

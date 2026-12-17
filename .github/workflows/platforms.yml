@@ -98,7 +98,11 @@ jobs:
         run: |
           set -euo pipefail
           (cd "$RUNNER_TEMP/payload" && shasum -a 256 -c "$ARCHIVE.sha256")
-          python3 -I scripts/validation/test-unix-preview.py --archive "$RUNNER_TEMP/payload/$ARCHIVE" \
+          session=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            session=(xvfb-run -a -e /dev/stderr -s "-screen 0 1440x900x24")
+          fi
+          "${session[@]}" python3 -I scripts/validation/test-unix-preview.py --archive "$RUNNER_TEMP/payload/$ARCHIVE" \
             --rid "$RID" --revision "$SOURCE" --examples "$GITHUB_WORKSPACE/examples"
       - name: Check the portable application on Windows 11 ARM64
         if: runner.os == 'Windows'
