@@ -63,7 +63,10 @@ $summary = foreach ($project in 'Core','Design','Rules','Export','Windows','UI')
         default { @() }
     }
     dotnet test "tests/FaultWitness.$project.Tests" -c Release --no-build @extra --logger "trx;LogFileName=$project.trx" --results-directory $result *> "$result/$project.log"
-    if ($LASTEXITCODE) { Get-Content "$result/$project.log" -Tail 30; $failed = $true }
+    if ($LASTEXITCODE) {
+        Get-Content "$result/$project.log" -Tail 40 | ForEach-Object { Write-Host $_ }
+        $failed = $true
+    }
     [xml] $report = Get-Content -LiteralPath "$result/$project.trx" -Raw
     $totals = $report.TestRun.ResultSummary.Counters
     if ([int]$totals.total -lt 1 -or $totals.total -ne $totals.passed) { $failed = $true }

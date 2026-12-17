@@ -29,7 +29,8 @@ public sealed partial class PreviewVisualTests
     {
         var services = new TestServices { Settings = new("it") };
         using var vm = new MainViewModel(services);
-        vm.SetResult(UnifiedEvidenceTests.Create());
+        var original = UnifiedEvidenceTests.Create();
+        vm.SetResult(original);
         var home = new HomePresentation(vm);
         vm.SelectDashboardBucket(0);
         vm.SetDashboardRange(1);
@@ -39,7 +40,12 @@ public sealed partial class PreviewVisualTests
         Assert.Equal(8, home.AssociatedRecordCount);
         Assert.Equal(1, home.TrendBuckets[0].Count);
         Assert.Equal(3, home.TrendBuckets.Sum(item => item.Count));
-        Assert.Contains("11:05", home.TrendBuckets[^1].Interval, StringComparison.Ordinal);
+        var lastBucket = home.TrendBuckets[^1];
+        Assert.Equal(original.FinishedUtc, lastBucket.EndUtc);
+        var localEnd = TimeZoneInfo.ConvertTime(original.FinishedUtc, TimeZoneInfo.Local);
+        var suffix = localEnd.ToString("t", vm.Text.Culture) + " UTC" +
+            localEnd.ToString("zzz", System.Globalization.CultureInfo.InvariantCulture);
+        Assert.EndsWith(suffix, lastBucket.Interval, StringComparison.Ordinal);
         Assert.Equal(0, services.AnalysisCalls);
     }
 
